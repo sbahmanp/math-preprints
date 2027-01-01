@@ -1,0 +1,295 @@
+\section{Main results}\label{sec:results}
+
+\subsection{The realized diagonal}
+\begin{theorem}[Realized column lengths]\label{thm:main}
+Assume \eqref{eq:model} with mutually independent measurable columns.
+For every bounded deterministic set $T\subseteq\R^n$ both suprema in
+the following inequality are measurable and integrable, and
+\begin{equation}\label{eq:main}
+ \boxed{\displaystyle
+ \E\sup_{x\in T}\ab{\norm{Ax}-\norm{Dx}}\le C_* K\gamma(T).}
+\end{equation}
+Here $C_*$ is a universal constant, independent of the dimensions,
+column laws and coefficient set.
+For every deterministic set $T$, including unbounded sets, the same
+inequality holds for measurable, nonnegative extended suprema and
+extended expectations, with $0\cdot\infty=0$.
+\end{theorem}
+
+For completeness, the proof supplies explicit, nonoptimized constants.
+The constants for the product estimate and Gaussian partition are
+\[
+ \cp=140000,\qquad
+ \cg=32768+\frac{64\cdot768}{\sqrt{\log 2}}.
+\]
+One may take $C_*=46\cdot9\cp\cg$; their values are retained in the
+proof for reproducibility, not as a claim of optimality.
+
+This proves Conjecture~6.1 of Plan and Vershynin
+\cite[Section~6, p.~17]{pv}.
+The estimate holds for each fixed set. Within the supremum one may
+choose a vector using the observed matrix, but the theorem does not
+allow the set itself to be chosen this way. The set may be empty and
+need not be closed, Borel, convex, symmetric or contain the origin.
+
+The finite bound is of interest for bounded sets because
+$\gamma(T)\ge\sqrt{2/\pi}\norm x$ at every $x\in T$ by
+\eqref{eq:two}. Thus an unbounded set has infinite absolute complexity.
+At $K=0$ every column is zero almost surely by the coordinate tests
+in Section~\ref{sec:model}, which explains the extended convention.
+Rescaling all columns by a scalar multiplies both the error and the
+directional bound by its absolute value. Section~\ref{sec:limits}
+gives an example that attains the order of the complexity term.
+
+\subsection{A common scale for two endpoints}
+For a nonempty bounded deterministic $S\subseteq\R^n$, set
+\begin{equation}\label{eq:N}
+ N_S=\sup_{x,y\in S}\frac{|Q_x-Q_y|}{\max(e_x,e_y)} .
+\end{equation}
+At a common zero we use $0/0=0$. The denominator is chosen so that
+one endpoint can be fixed at zero while both endpoints can play
+symmetric roles in the proof.
+
+\begin{theorem}[Normalized quadratic increments]\label{thm:osc}
+Under the assumptions of Theorem~\ref{thm:main}, for every fixed
+nonempty bounded $S\subseteq\R^n$ the variable $N_S$ is measurable
+and for every $u\ge0$,
+\begin{equation}\label{eq:tail}
+ \Prb\{N_S>16\cdot9\cp K(\cg w(S)+u\delta_S)\}\le64e^{-u^2}.
+\end{equation}
+Consequently, for every $1\le p<\infty$, the following hold for each
+nonempty bounded deterministic $S$ and each bounded deterministic
+$T\subseteq\R^n$:
+\begin{align}
+ \norm{N_S}_p&\le CK\big(w(S)+\sqrt p\,\delta_S\big),\label{eq:moment}\\
+ \left\|\sup_{x\in T}|Z_x|\right\|_p
+ &\le CK\big(\gamma(T)+\sqrt p\,\rad T\big).\label{eq:pinmoment}
+\end{align}
+\end{theorem}
+
+In \eqref{eq:moment} the right side is unchanged by translating $S$.
+The random variable $N_S$ need not be unchanged. For instance, to
+control changes around a prescribed $x\in\R^n$, take any bounded
+deterministic $H\subseteq\R^n$ and put $S=x+(H\cup\{0\})$. The
+pairs $(x+h,x)$ are among those in \eqref{eq:N}. Translation
+invariance of the width and diameter, followed by \eqref{eq:addzero},
+gives
+\begin{equation}\label{eq:fixed}
+ \left\|\sup_{h\in H}\frac{|Q_{x+h}-Q_x|}{\max(e_{x+h},e_x)}\right\|_p
+ \le CK\big(\gamma(H)+\sqrt p\,\rad H\big).
+\end{equation}
+The bound holds at any fixed location $x$ with the same constant.
+
+\subsection{Consequences for a prescribed measurement set}\label{sec:applications}
+
+Theorem~\ref{thm:main} is an expectation of the maximum error, not a
+maximum of pointwise expectations. It therefore also controls
+simultaneous comparisons on a fixed collection of differences.
+For a nonempty bounded deterministic $T$, use
+$S=T\cup\{0\}$ in \eqref{eq:tail} and retain the pairs $(x,0)$.
+The relation $Q_x=e_xZ_x$ shows that $N_S$ bounds
+$\sup_{x\in T}|Z_x|$. From \eqref{eq:addzero}, for every
+$u\ge0$ the latter random variable is at most
+\[
+ \eta=16\cdot9\cp K
+       \big(\cg\gamma(T)+2u\rad(T)\big)
+\]
+except on an event of probability at most $64e^{-u^2}$.
+For a prescribed failure probability $0<\varepsilon<1$ one may
+take $u=\sqrt{\log(64/\varepsilon)}$. This is an explicit,
+though not optimized, high-probability error bound.
+
+\medskip\noindent
+\emph{Distance comparison.}
+Let $\mathcal X\subset\R^n$ be a fixed nonempty bounded signal class
+and take $T=\mathcal X-\mathcal X$ before drawing the matrix.
+On an outcome where $\sup_{x\in T}|Z_x|\le\eta$, any $p,q\in\mathcal X$
+satisfy
+\[
+ \big|\norm{Ap-Aq}-\norm{D(p-q)}\big|\le\eta.
+\]
+The proof is simply to substitute $x=p-q$. If a pair satisfies
+$\norm{D(p-q)}>0$, division yields
+\[
+ \left|\frac{\norm{Ap-Aq}}{\norm{D(p-q)}}-1\right|
+ \le\frac{\eta}{\norm{D(p-q)}}.
+\]
+The map $(p,q)\mapsto\norm{D(p-q)}$ is a distance in weighted
+coordinates when all diagonal entries are positive. If some
+column vanishes, distinct signals can have weighted distance
+zero, so it is in general only a pseudometric: it obeys the
+triangle inequality but zero distance need not imply equality.
+An additive error bound does not give a small relative error
+for pairs with very small weighted distance. For example, if
+every observed gain is at least $a>0$, and we only consider pairs
+with $\norm{p-q}\ge\rho>0$, the displayed relative error is at
+most $\eta/(a\rho)$. This is a conditional consequence on an
+outcome satisfying both inequalities, not a new probability
+estimate for the lower bound on the gains.
+
+\medskip\noindent
+\emph{Comparison with a common Euclidean scale.}
+Suppose that on an outcome there is a reference gain
+$\lambda\ge0$ and that
+$|\norm{A_i}-\lambda|\le b$ for all columns, with $b\ge0$.
+Then for every vector $x$,
+\[
+ \big|\norm{Dx}-\lambda\norm x\big|
+ \le\norm{(D-\lambda I)x}\le b\norm x.
+\]
+The first inequality is the reverse triangle inequality. The second
+follows by expanding the diagonal matrix on each coordinate and
+using $|D_{ii}-\lambda|\le b$. On the additional event of the main
+norm comparison we therefore obtain
+\[
+ \sup_{x\in T}\big|\norm{Ax}-\lambda\norm x\big|
+ \le\eta+b\rad(T).
+\]
+This separates two sources of error: the new theorem addresses the
+interaction between columns through $\eta$, and a separate estimate
+on the lengths would address the gain term $b\rad(T)$. No
+concentration of the gains is assumed here, so the second term has
+not been assigned a probability.
+
+The explicit constants in the theorem establish a dimension-free
+mathematical estimate. They are too large to interpret as optimized
+engineering tolerances. In particular, neither exact reconstruction
+of sparse vectors nor a sharp dimension-reduction rate follows
+without additional assumptions and analysis of the chosen model.
+The theorem is not applied directly to a transformed set such as
+$D^{-1}T$: that set depends on the random matrix, and $D^{-1}$ may
+not exist. Such a substitution would change the order of
+quantifiers in the statement.
+
+\subsection{The estimate for independent products}
+We state the result that drives both matrix bounds. Let $S$ be a
+nonempty finite subset of $\R^n$. Let $(U_x)_{x\in S}$ and
+$(V_x)_{x\in S}$ be two families of measurable random vectors in
+the same Euclidean space. Independence of these families means
+independence of the two \emph{entire tuples}. Within a family the
+vectors can have arbitrary dependence. Define
+\[
+ C_x=\ip{U_x}{V_x},\qquad m_x=\norm{U_x}+\norm{V_x},\qquad
+ B_S=\max_{x,y\in S}\frac{|C_x-C_y|}{m_x+m_y}.
+\]
+Again a vanishing denominator gives value zero. The sum $m_x+m_y$
+retains the sizes of all four vectors in a pair.
+
+For use throughout the proof define the following deterministic
+quantities for every such $S$, writing $s=\delta_S$,
+\begin{equation}\label{eq:potential}
+ \begin{aligned}
+ L(S)&=\max\{w(A):\varnothing\ne A\subseteq S,\ \delta_A\le s/16\},\\
+ F(S)&=16384\big(w(S)+L(S)\big)+64s,\qquad
+ G(S,z)=F(S)+sz\quad(z\ge0).
+ \end{aligned}
+\end{equation}
+A singleton is always eligible in $L(S)$. This local width records
+how much width can remain in a small subset even after its diameter
+has decreased. The combination $F$ will control the total cost of
+successive approximations, while $sz$ controls their random fluctuation.
+
+\begin{theorem}[Independent products]\label{thm:product}
+Let $S\subseteq\R^n$ be nonempty and finite. Suppose the two
+families are independent and $\kappa>0$. Assume that
+$U_x-U_y$ and $V_x-V_y$ each have weak scale $\kappa\norm{x-y}$ for
+every fixed $x,y\in S$. There is a budget $R$ with
+\begin{equation}\label{eq:product}
+ B_S\le\cp\kappa G(S,R),\qquad
+ 64\delta_S\le F(S)\le\cg w(S).
+\end{equation}
+In particular $\norm{B_S}_p\le C\kappa(w(S)+\sqrt p\,\delta_S)$
+for every $1\le p<\infty$. The values of either process at a fixed
+base point need neither centering nor a moment bound.
+\end{theorem}
+
+\subsubsection*{How local division survives the approximation}
+For fixed points $x,y$ the identity
+\[
+ C_x-C_y=\ip{U_x-U_y}{V_x}+\ip{U_y}{V_x-V_y}
+\]
+already has independent factors in each term. Equation~\eqref{eq:opposite}
+uses just the lengths $\norm{V_x}$ and $\norm{U_y}$ of the multipliers.
+To control many points, we will approximate each point through a
+sequence of nested subsets called cells. The identity will then involve
+\emph{intermediate} multipliers. Large intermediate lengths would be
+a problem when we divide by small endpoint lengths.
+
+In a cell $S$, select a value $Y$ among the $U_x$ of least norm.
+Section~\ref{sec:selection} gives a correction that Section~\ref{sec:products}
+uses to construct a representative $P$ depending only on the $U$ family.
+It satisfies two estimates with different quantifiers,
+\[
+ \begin{aligned}
+ &\norm P\le\norm{U_x}+32\kappa G(S,R_U)
+       &&\text{simultaneously for all }x\in S,\\
+ &P-U_x\text{ has weak scale }32\kappa s
+       &&\text{for each fixed }x\in S .
+ \end{aligned}
+\]
+Here $R_U$ is a single random variable with the exponential
+moment bound in Section~\ref{sec:model}. The first estimate controls
+the size of the multiplier in the product identity. The second permits comparison of the representatives of
+two nested cells through any fixed point they share. Construct a
+second representative from the $V$ family alone. This preserves the
+independence needed for the product identity. The same representative
+product at the largest cell occurs in both endpoint approximations
+and cancels on subtraction. We can then divide, using a direct quadratic
+bound if the denominator is small. Section~\ref{sec:cuts} first shows
+how the theorem implies the matrix estimates. Section~\ref{sec:products}
+completes its proof.
+
+\subsection{What does testing against other processes require?}
+We record a consequence of the product estimate. It concerns estimates
+uniform over a class of independent partners. For a family $U$ of
+measurable vectors indexed by $\R^n$ define
+\[
+ L_{\rm dir}(U)=\sup_{x\ne y}\sup_{\norm v=1}
+ \frac{\norm{\ip{U_x-U_y}{v}}_{\psi_2}}{\norm{x-y}} .
+\]
+
+\begin{corollary}[Testing characterization]\label{cor:testing}
+Fix $\lambda>0$. If $L_{\rm dir}(U)\le\lambda$, then for every independent
+partner $V$ in the same output space with $L_{\rm dir}(V)\le\lambda$, every
+nonempty finite $S$ and every $1\le p<\infty$,
+\[
+ \norm{B_S}_p\le C\lambda\big(w(S)+\sqrt p\,\delta_S\big)
+\]
+with an absolute $C$. Conversely, if this bound holds with the same $C$ for every such $S,p$
+and every deterministic constant partner, then
+$L_{\rm dir}(U)\le C'\lambda$ with $C'$ depending only on $C$.
+\end{corollary}
+\begin{proof}
+For distinct points, $2\lambda\norm{x-y}$ is an admissible
+directional scale for each increment in the direct assertion.
+Apply Theorem~\ref{thm:product} with $\kappa=2\lambda$.
+
+For the converse fix $x\ne y$, a unit $v$, and set $V_z=Mv$ for
+all $z$ and $M>0$. We have $L_{\rm dir}(V)=0$. On $S=\{x,y\}$ the statistic is
+\[
+ B_S=\frac{M|\ip{U_x-U_y}{v}|}{\norm{U_x}+\norm{U_y}+2M}
+ \ \longrightarrow\ \tfrac12|\ip{U_x-U_y}{v}|
+ \quad\text{as }M\to\infty .
+\]
+Apply Fatou's lemma to the $p$th powers and use \eqref{eq:two} to
+obtain $\norm{\ip{U_x-U_y}{v}}_p\le4C\lambda\norm{x-y}\sqrt p$.
+To convert this bound, if $\norm X_p\le b\sqrt p$ for all $p\ge1$
+and $b>0$, expand in nonnegative terms and use $j!\ge(j/e)^j$,
+\begin{equation}\label{eq:pconvert}
+ \E e^{X^2/(4eb^2)}
+ \le 1+\sum_{j\ge1}\frac{(2j)^j}{(4e)^j j!}
+ \le 1+\sum_{j\ge1}2^{-j}=2 .
+\end{equation}
+The factorial bound follows by comparing $\sum_{i=1}^j\log i$ with
+$\int_1^j\log t\,dt$. This proves the stated converse. A zero moment
+bound means the projection vanishes almost surely.
+\end{proof}
+
+A single fixed partner could vanish identically. Also, replacing $w$
+by $\gamma$ in the test would lose the converse. On $\R$ take the
+deterministic scalar process $U_x=\1_{\{x\ge1\}}$, where $\1$ denotes
+an indicator. The jump at $1$ gives $L_{\rm dir}(U)=\infty$. For any partner
+$|C_x-C_y|\le |V_x|+|V_y|$, so $B_S\le1$. If $S$ contains no point
+at least one then $B_S=0$. Otherwise $\gamma(S)\ge\sqrt{2/\pi}$ by
+\eqref{eq:two}. The modified bound therefore holds with $\lambda=1$
+and $C=\sqrt{\pi/2}$ for every partner.

@@ -1,0 +1,255 @@
+\section{From independent products to the realized diagonal}\label{sec:cuts}
+
+There are two distinct averages in this argument: an average over
+partitions of the column indices, with the entire matrix held fixed,
+and an expectation under the law of the random matrix. We first
+establish a deterministic inequality using the partition average. Keeping the
+averages distinct allows the column lengths to be arbitrary functions
+of the observed columns.
+
+\subsection{A fair split of the coordinates}
+For each $i\in[n]$ flip a separate fair coin to assign index $i$ to
+$I$ or to its complement $J$. Call $(I,J)$ a cut and let $\Ec$ denote
+the uniform average over the $2^n$ choices. With the columns held
+fixed, put
+\[
+ U_x=\sum_{i\in I}x_iA_i,\qquad V_x=\sum_{j\in J}x_jA_j,\qquad
+ C_x=\ip{U_x}{V_x},\qquad m_x=\norm{U_x}+\norm{V_x}.
+\]
+All four quantities depend on the cut. Each ordered pair $i\ne j$
+lies in $I\times J$ with probability $1/4$. Expanding $C_x$ therefore
+gives the identity in \cite[(2.8)]{bm} after absorbing any fixed signs
+into the coefficients. A second calculation controls the length of
+the two partial sums together. The two facts are
+\begin{equation}\label{eq:cuts}
+ Q_x=4\Ec C_x,\qquad \Ec m_x^2\le a_x^2+d_x^2\le e_x^2 .
+\end{equation}
+The first identity also follows from Euclidean geometry.
+By the parallelogram identity,
+$4C_x=\norm{U_x+V_x}^2-\norm{U_x-V_x}^2$.
+Write $\epsilon_i=1$ on $I$ and $\epsilon_i=-1$ on $J$. Then
+$U_x+V_x=Ax$ and $U_x-V_x=\sum_i\epsilon_i x_iA_i$.
+For this fixed matrix the cut signs are independent and centered,
+so
+\[
+ \Ec\norm{U_x-V_x}^2
+ =\sum_{i,j}x_ix_j\ip{A_i}{A_j}\Ec(\epsilon_i\epsilon_j)
+ =\sum_i x_i^2\norm{A_i}^2=d_x^2 .
+\]
+Consequently $4\Ec C_x=Q_x$. Applying the parallelogram identity to
+the sum of these two squared lengths also yields
+$\Ec(\norm{U_x}^2+\norm{V_x}^2)=(a_x^2+d_x^2)/2$.
+This proves the same scale estimate through the symmetry of the
+two diagonals, with no condition on the column lengths.
+
+Equivalently, using $U_x+V_x=Ax$ for every cut, we have
+\[
+ \Ec(\norm{U_x}^2+\norm{V_x}^2)
+ =a_x^2-2\Ec C_x
+ =a_x^2-\tfrac12(a_x^2-d_x^2)
+ =\tfrac12(a_x^2+d_x^2).
+\]
+Use $(r+s)^2\le2(r^2+s^2)$ for the first inequality in
+\eqref{eq:cuts}. For the final inequality, $a_x,d_x\ge0$ implies
+$a_x^2+d_x^2\le(a_x+d_x)^2=e_x^2$. Crucially, $d_x$ here involves the observed lengths,
+including those of columns that cancel in $Ax$.
+
+For finite nonempty $S$ write $B_S(I)$ for the product statistic of
+Theorem~\ref{thm:product} at this cut. For any $x,y\in S$,
+\begin{align*}
+ |Q_x-Q_y|
+ &\le 4\Ec\big[B_S(I)(m_x+m_y)\big]\\
+ &\le 4\big(\Ec B_S(I)^2\big)^{1/2}\big(\Ec(m_x+m_y)^2\big)^{1/2}\\
+ &\le 4\big(\Ec B_S(I)^2\big)^{1/2}(e_x+e_y).
+\end{align*}
+The first inequality follows by expanding the difference using
+\eqref{eq:cuts} and applying the triangle inequality. The second
+line is Cauchy--Schwarz over cuts. The third uses the
+triangle inequality in the cut $L^2$ norm and \eqref{eq:cuts}.
+The bound $|C_x-C_y|\le B_S(I)(m_x+m_y)$ holds on every cut.
+When $m_x+m_y=0$ both products vanish. Dividing by $\max(e_x,e_y)$ now costs at most a
+factor two. A common zero contributes zero.
+
+If $y=0$, then $m_y=C_y=e_y=0$. In this case we can restrict the
+product statistic to the pairs $(x,0)$ and avoid the factor two.
+For a finite set $T$ write $B^0_T(I)=\sup_{x\in T}|C_x|/m_x$.
+For $e_x>0$, the identity $Q_x=Z_x e_x$ gives
+$|Z_x|=|Q_x|/e_x$. Applying Cauchy--Schwarz over cuts as above gives
+$|Q_x|\le4(\Ec (B^0_T(I))^2)^{1/2}e_x$. If $e_x=0$ both errors are
+zero. Dividing when $e_x>0$ and taking the supremum over $x\in T$
+proves the second of the following pointwise bounds:
+\begin{equation}\label{eq:path}
+ N_S\le8\big(\Ec B_S(I)^2\big)^{1/2},\qquad
+ \sup_{x\in T}|Z_x|\le4\big(\Ec B^0_T(I)^2\big)^{1/2}.
+\end{equation}
+The factor four in the second inequality is attained. For a singleton
+$T=\{x\}$ with $Ax=0$ and $d_x>0$ we have $V_x=-U_x$,
+$B^0_T(I)=\norm{U_x}/2$ and $\Ec\norm{U_x}^2=d_x^2/4$ by the squared
+sum calculation above. Both sides then equal $d_x$.
+
+\subsection{A finite illustration of the cut average}\label{sec:cutexample}
+
+For a concrete fixed matrix, take the three columns
+\[
+ A_1=(1,0),\qquad A_2=(1,1),\qquad A_3=(0,1),
+ \qquad x=(1,1,1).
+\]
+Here $D=\operatorname{diag}(1,\sqrt2,1)$, $Ax=(2,2)$,
+$a_x^2=8$ and $d_x^2=4$, so $Q_x=4$. The nonzero cross terms
+come from $\ip{A_1}{A_2}=\ip{A_2}{A_3}=1$; each occurs twice.
+There are eight equally likely cuts. Complementary cuts exchange
+$U_x$ and $V_x$, hence leave $C_x$ and $m_x$ unchanged. The table
+shows all cuts by grouping them into their four complementary pairs.
+\begin{center}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Representative $I$ & $U_x$ & $V_x$ & $C_x$ & $m_x^2$\\
+\midrule
+$\varnothing$ & $(0,0)$ & $(2,2)$ & $0$ & $8$\\
+$\{1\}$ & $(1,0)$ & $(1,2)$ & $1$ & $(1+\sqrt5)^2$\\
+$\{2\}$ & $(1,1)$ & $(1,1)$ & $2$ & $8$\\
+$\{3\}$ & $(0,1)$ & $(2,1)$ & $1$ & $(1+\sqrt5)^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each row represents probability $1/4$. Consequently,
+\[
+ \Ec C_x=\frac{0+1+2+1}{4}=1=Q_x/4,\qquad
+ \Ec m_x^2=7+\sqrt5\le12=a_x^2+d_x^2.
+\]
+The empty cut contributes no interaction, and the cut $I=\{2\}$ has
+product twice as large as the average. It would be incorrect to
+identify any one cut with the full quadratic error. Averaging
+restores the cross terms with the same coefficient, including
+those that are entirely missed by one cut.
+
+In the random setting there is a second benefit of fixing the cut:
+$U$ and $V$ depend on disjoint subcollections of independent
+columns. For instance, with $I=\{1\}$ all increments of $U$
+depend only on $A_1$, while the entire process $V$ depends on
+$A_2,A_3$. The directional estimate for one process can then be
+tested in the random direction determined by the other.
+Averaging over cuts and taking an expectation under the matrix
+law are distinct operations, as in the exact calculation above.
+
+\subsection{The expectation bound}
+\begin{proof}[Proof of Theorem~\ref{thm:main} using Theorem~\ref{thm:product}]
+Fix $k>K$. For finite $T$ set $S=T\cup\{0\}$. For each
+\emph{fixed} cut, mutual independence of all the columns makes
+the two subtuples on $I$ and $J$ independent. Their partial sums,
+as entire families indexed by $S$, are measurable functions of
+the respective subtuples. Empty groups cause no problem since their
+sums are zero. Lemma~\ref{lem:scalar} gives the increment hypothesis
+with $\kappa=9k$. Hence for this cut
+\[
+ B^0_T(I)\le B_S(I)\le9\cp k\big(F(S)+\delta_S R\big)
+\]
+for a budget $R$ that can depend on the cut. Since $\delta_S\le F(S)$,
+$B_T^0(I)\le9\cp kF(S)(1+R)$.
+Also $\E R^2\le\E e^{R^2}\le64$ and
+$\E(1+R)^2\le2+2\E R^2\le130$. Squaring the bound for
+$B_T^0(I)$ and taking expectation gives
+\[
+ \E\big[B^0_T(I)^2\big]\le130(9\cp k F(S))^2 .
+\]
+Square the second bound in \eqref{eq:path} and take expectation over
+the matrix. We may interchange this expectation and the finite cut
+average. By Cauchy--Schwarz for the matrix expectation we conclude
+\begin{align*}
+ \E\sup_{x\in T}|Z_x|
+ &\le \left(\E\left[\left(\sup_{x\in T}|Z_x|\right)^2\right]\right)^{1/2}\\
+ &\le 4\left(\Ec\E\big[B^0_T(I)^2\big]\right)^{1/2}
+ \le 4\sqrt{130}\cdot9\cp k F(S).
+\end{align*}
+Now $4\sqrt{130}<46$ and
+$F(S)\le\cg w(S)\le\cg\gamma(T)$ by \eqref{eq:product} and
+\eqref{eq:addzero}. This gives \eqref{eq:main} with $k$ in place of $K$.
+
+For nonempty bounded $T$ choose a countable dense sequence in $T$,
+repeating points if needed. Such a sequence exists because the
+Euclidean space has a countable base of open balls. Choose one
+point of $T$ in each ball that meets it. For each outcome the
+functions $x\mapsto|Z_x|$ and $x\mapsto|\ip{g}{x}|$ are continuous.
+Their maxima over the first $j$ points increase to their suprema
+over $T$. Thus both suprema are measurable even if $T$ is non-Borel.
+They are integrable since
+\[
+ \sup_{x\in T}|Z_x|\le \rad(T)\sum_i\norm{A_i},\qquad
+ \sup_{x\in T}|\ip{g}{x}|\le \rad(T)\sum_i |g_i| .
+\]
+For the first bound, each of $a_x,d_x$ is at most
+$\sum_i|x_i|\norm{A_i}$ and their absolute difference is at most
+their maximum. Monotone convergence in the finite-set inequalities
+and then $k\downarrow K$ prove the bounded statement. Both sides
+vanish for $T=\varnothing$.
+
+For an arbitrary $T$ put $T_j=T\cap\{x:\norm x\le j\}$. Every
+point belongs to some $T_j$, so both nonnegative suprema on $T$
+are increasing limits of the corresponding measurable suprema on
+$T_j$. Apply monotone convergence again. When $K=0$ each restricted
+left expectation is zero, so the limit is zero even if
+$\gamma(T)=\infty$. This proves the extended version.
+\end{proof}
+
+\subsection{The tail and its moment consequences}
+\begin{proof}[Proof of Theorem~\ref{thm:osc} using Theorem~\ref{thm:product}]
+First take $S$ finite with diameter $\delta>0$. Write
+$W=\cg w(S)$, choose $k>K$ and put $L=2\cp\cdot9k$. For a fixed cut
+the same application of Theorem~\ref{thm:product} to $B=B_S(I)$ gives
+$B/L\le(W+\delta R)/2$. Hence
+\[
+ (B/L)^2\le (W^2+\delta^2 R^2)/2\le W^2+\delta^2 R^2,\qquad
+ \E\exp\left(\frac{(B/L)^2-W^2}{\delta^2}\right)\le64 .
+\]
+We need an estimate for the cut average of the \emph{squares}
+because that is what occurs in \eqref{eq:path}. Apply Jensen's
+inequality to the exponential in the cut variable at a fixed matrix,
+then integrate over matrices. Because the exponential is nonnegative,
+Tonelli's theorem allows us to exchange the cut average and matrix expectation.
+We obtain
+\[
+ \E\exp\left(\frac{\Ec B_S(I)^2/L^2-W^2}{\delta^2}\right)
+ \le \Ec\E\exp\left(\frac{B_S(I)^2/L^2-W^2}{\delta^2}\right)
+ \le64 .
+\]
+Dependence across cuts is immaterial. By \eqref{eq:path}, if
+$N_S>8L(W+\delta u)$ then $\Ec B_S(I)^2/L^2>(W+\delta u)^2$.
+For $u\ge0$ the latter square is at least $W^2+\delta^2u^2$.
+Markov's inequality for the displayed exponential gives
+\eqref{eq:tail} with $k$ in place of $K$, since $8L=16\cdot9\cp k$.
+A set of diameter zero has $N_S=0$.
+
+Now let $S$ be nonempty and bounded. For a fixed outcome the quotient
+in \eqref{eq:N} is continuous wherever its denominator is positive.
+Writing $d=\max(e_x,e_y)$, we have $|Q_x-Q_y|\le e_x^2+e_y^2\le2d^2$.
+Thus the quotient tends to zero at a common zero and our convention
+makes it continuous everywhere. Maxima over pairs in increasing
+finite initial segments of a dense sequence in $S$ increase to
+$N_S$. This proves measurability. Each finite width and diameter is
+bounded by $w(S)$ and $\delta_S$, respectively. Replacing the finite
+width and diameter by these larger values can only increase the threshold.
+If the limiting supremum strictly exceeds that threshold, a finite
+segment already exceeds it. Thus the increasing union of the finite
+strict exceedance events is the event for $S$. As $k$ decreases to $K$
+along a sequence, the thresholds decrease to the threshold in
+\eqref{eq:tail}; the events increase to its strict exceedance event,
+including when $K=0$. Continuity of
+probability from below proves the assertion. Strict inequalities
+avoid any need for the supremum to be attained.
+
+For a nonnegative $Y$ satisfying $\Prb\{Y>u\}\le64e^{-u^2}$, Tonelli's
+theorem applied to $e^{Y^2/2}-1=\int_0^Y t e^{t^2/2}\,dt$ gives
+\[
+ \E e^{Y^2/2}\le1+64\int_0^\infty t e^{-t^2/2}\,dt=65.
+\]
+Maximizing $t^p e^{-t^2/2}$ over $t\ge0$ yields
+$\norm Y_p\le65^{1/p}\sqrt{p/e}$. For $K\delta_S>0$ use
+\[
+ Y=\frac{(N_S/(16\cdot9\cp K)-\cg w(S))_+}{\delta_S}.
+\]
+The tail bound applies to this $Y$, and the $L^p$ triangle inequality
+proves \eqref{eq:moment}. The other cases have $N_S=0$ almost surely.
+Taking $S=T\cup\{0\}$, retaining just the pairs $(x,0)$, and applying
+\eqref{eq:addzero} give \eqref{eq:pinmoment}.
+\end{proof}

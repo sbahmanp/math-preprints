@@ -1,0 +1,196 @@
+\section{Gaussian comparison and partition growth}\label{app:geometry}
+
+We prove the deterministic inequality used twice in
+Section~\ref{sec:products}. The construction needs a lower bound on
+the width of the union of separated groups of points. We give the two
+Gaussian estimates behind that bound first.
+
+The geometric reason for comparing Gaussian maxima is that a
+cell can contain many separated groups of points. Even if each
+group is narrow, moving between the groups creates additional
+possible fluctuations of the Gaussian linear functional. A
+separation of size $s$ among $k$ groups can be represented, after
+a comparison of increment variances, by independent scalar
+Gaussians of scale proportional to $s$. Their maximum has
+expected size proportional to $s\sqrt{\log k}$. At the same
+time one can retain the width of the chosen group. The proof
+below makes this decomposition quantitative rather than adding
+all widths or replacing them by the logarithm of the total
+number of points.
+
+\subsection{Comparison of finite Gaussian families}
+Let $(X_t)_{t\in\mathcal I}$ and $(Y_t)_{t\in\mathcal I}$ be centered
+Gaussian families on the same finite nonempty index set. The finite
+Sudakov--Fernique comparison \cite[Theorem 1.1]{chatterjee} states that
+\[
+ \E(X_t-X_u)^2\ge\E(Y_t-Y_u)^2\quad(t,u\in\mathcal I)
+ \quad\Longrightarrow\quad
+ \E\max_t X_t\ge\E\max_t Y_t .
+\]
+We include the proof to specify the direction of comparison and to
+cover singular covariance matrices. Only the two marginal laws enter,
+so realize the families independently. For $\beta>0$ put
+\[
+ f(z)=\beta^{-1}\log\sum_t e^{\beta z_t},\qquad
+ p_t(z)=\partial_t f(z)=\frac{e^{\beta z_t}}{\sum_u e^{\beta z_u}} .
+\]
+The weights sum to one, and the second derivatives are
+$\partial_{tu} f=\beta(\1_{\{t=u\}}p_t-p_tp_u)$.
+Let $Z(r)=\sqrt r X+\sqrt{1-r}\,Y$ for $0\le r\le1$ and define
+$D_{tu}=\E[X_tX_u]-\E[Y_tY_u]$ in this calculation. On a compact
+subinterval of $(0,1)$ the derivative of $f(Z(r))$ is bounded by a
+constant times $\sum_t(|X_t|+|Y_t|)$ since $0\le p_t\le1$.
+Differentiating the expectation there gives
+\[
+ \frac{d}{dr}\E f(Z(r))=
+ \frac12\sum_t \E\left[p_t(Z(r))
+             \left(\frac{X_t}{\sqrt r}-\frac{Y_t}{\sqrt{1-r}}\right)\right].
+\]
+Write $X$ as a matrix times independent standard normals. For one
+such normal $h$, integration against the derivative of its density
+gives $\E[h\,a(h)]=\E a'(h)$ for bounded differentiable $a$ with
+bounded derivative. Apply this to $p_t(Z(r))$ in each coordinate.
+The chain rule produces
+$\E[X_t p_t(Z(r))]=\sqrt r\sum_u \E[X_t X_u]\,\E[\partial_{tu} f(Z(r))]$,
+and the corresponding formula for $Y$ has factor $\sqrt{1-r}$.
+The linear representation exists also in the singular case by a
+square root of the covariance matrix.
+
+Suppressing the argument $Z(r)$, the derivative becomes
+\begin{align*}
+ \tfrac12\sum_{t,u} D_{tu}\E[\partial_{tu}f]
+ &=\tfrac\beta2\left(\sum_t D_{tt}\E p_t
+          -\sum_{t,u}D_{tu}\E[p_tp_u]\right)\\
+ &=\tfrac\beta4\sum_{t,u}\E[p_tp_u]\,(D_{tt}+D_{uu}-2D_{tu})\ge0 .
+\end{align*}
+The second equality uses $\sum_t p_t=1$. The parenthesis is the
+difference of the two increment variances, nonnegative by assumption.
+Since
+$\max_t z_t\le f(z)\le\max_t z_t+\beta^{-1}\log|\mathcal I|$,
+dominated convergence gives continuity of the expected smooth maximum
+at the endpoints. Compare them and let $\beta\to\infty$ to obtain
+the assertion.
+
+\subsection{The gain from independent choices}
+For independent standard normals $h_1,\ldots,h_m$ and $m\ge1$,
+\begin{equation}\label{eq:max}
+ \E\max_{1\le j\le m}h_j\ge\frac16\sqrt{\log m}.
+\end{equation}
+For $m=1$ both sides vanish. For $2\le m\le4096$ the expectation
+is at least $\E\max(h_1,h_2)=\E|h_1-h_2|/2=1/\sqrt\pi$,
+which exceeds $\sqrt{\log4096}/6$.
+
+For $m>4096$ set $t=\sqrt{\log m}$. If $\varphi$ is the standard
+normal density and $P_t=\int_t^\infty\varphi(x)\,dx$, integration
+by parts using $\varphi'(x)=-x\varphi(x)$ gives
+\[
+ P_t=\frac{\varphi(t)}{t}-\int_t^\infty\frac{\varphi(x)}{x^2}\,dx
+ \ge\frac{\varphi(t)}t-\frac{P_t}{t^2}.
+\]
+Hence $P_t\ge\varphi(t)t/(1+t^2)$. Here $t>1$ and
+$m\varphi(t)=\sqrt{m/(2\pi)}$, so
+$mP_t\ge\sqrt m/(2t\sqrt{2\pi})\ge1$. The last ratio exceeds one
+at $4096$ and increases thereafter since $m/\log m$ increases for
+$m>e$. Independence gives
+$\Prb\{\max_j h_j>t\}=1-(1-P_t)^m\ge1-e^{-1}>1/2$.
+The negative part of the maximum is at most $(-h_1)_+$, of mean
+$1/\sqrt{2\pi}$. The expectation is thus at least
+$t/2-1/\sqrt{2\pi}\ge t/6$ for these $t$, proving \eqref{eq:max}.
+
+\subsection{Choosing the children and estimating their widths}
+\begin{proof}[Proof of Lemma~\ref{lem:partition}]
+Write $s=\delta_S$. By monotonicity of width,
+$0\le L(S)\le w(S)$. Two points at distance $s$ exist since $S$
+is finite, and \eqref{eq:two} gives
+$w(S)\ge s/\sqrt{2\pi}\ge s\sqrt{\log2}/768$. The latter, weaker estimate suffices for the choice of $\cg$. Substitution in
+\eqref{eq:potential} yields
+\[
+ 64s\le F(S)\le32768w(S)+64s\le\cg w(S).
+\]
+For a singleton all quantities vanish. Assume from now on that $s>0$.
+
+\emph{Greedy selection.}
+Keep the parent diameter $s$ fixed throughout the construction.
+Start with all of $S$ available. For $i=0,1,\ldots$ repeat these
+steps until there are no available points.
+\begin{enumerate}
+ \item Among nonempty subsets of the available points of diameter at
+ most $s/256$, choose one, $A_i$, with largest width. Call it the core
+ and choose a point $c_i\in A_i$.
+ \item Let $S_i$ consist of all available points at distance at most
+ $s/32$ from $c_i$. Remove the whole of $S_i$ before the next choice.
+\end{enumerate}
+Both choices can be made deterministically, using a fixed ordering
+to settle ties. The maximum exists by finiteness and the availability
+of singletons. Each removed cell contains its entire core and has
+diameter at most $2s/32=s/16<s$. Thus, the procedure terminates
+with a partition into nonempty proper subsets.
+
+There are two reasons for the different scales $s/16$ and $s/256$.
+First $S_i$ itself is eligible in $L(S)$. Second, every candidate
+for $L(S_i)$ has diameter at most $\delta_{S_i}/16\le s/256$.
+Its points were available at every earlier stage $j\le i$. Greediness
+at each of those stages therefore gives
+\begin{equation}\label{eq:greedy}
+ w(S_i)\le L(S),\qquad L(S_i)\le w(A_j)\quad(0\le j\le i).
+\end{equation}
+This is the step that links the width of a small subset of the
+current child to all the previous cores.
+
+\emph{A gain for many cores.}
+Fix $i$ and consider all pairs $(j,x)$ with $0\le j\le i$ and
+$x\in A_j$. Compare the two centered finite Gaussian families
+\[
+ X_{j,x}=\ip g x,\qquad
+ Y_{j,x}=(s/128)h_j+\ip{g'}{x-c_j},
+\]
+where $h_0,\ldots,h_i$ are independent standard normals and $g'$
+is one standard Gaussian vector independent of them. For points
+of one core, the two increments have identical variance
+$\norm{x-y}^2$. For different cores $j,k$ the centers are more
+than $s/32$ apart, since the later center survived the earlier
+removal. Each point is at distance at most $s/256$ from its center.
+Thus, the standard deviation of the $X$ increment exceeds
+$s/32-2s/256=6s/256$. For the $Y$ increment independence gives
+standard deviation at most
+\[
+ \sqrt{2(s/128)^2+(2s/256)^2}=\sqrt3\,s/128<6s/256 .
+\]
+The comparison just proved gives $w(S)\ge\E\max_{j,x}Y_{j,x}$
+because the cores lie in $S$.
+
+To bound this last maximum from below, choose the index $j_*$ of
+the largest $h_j$, breaking ties by first occurrence. Maximize over
+$x$ only in $A_{j_*}$. Given the $h_j$'s the index is fixed and
+$g'$ is still standard. The conditional mean of this second maximum
+for the linear term is $w(A_{j_*}-c_{j_*})=w(A_{j_*})$. Thus
+\begin{align*}
+ w(S)&\ge (s/128)\E\max_{0\le j\le i}h_j
+                  +\min_{0\le j\le i}w(A_j)\\
+     &\ge L(S_i)+(s/768)\sqrt{\log(i+1)}
+\end{align*}
+by \eqref{eq:max} and \eqref{eq:greedy}. Choosing $j_*$ using
+only the scalar normals preserves the within-core width.
+
+\emph{The numerical step.}
+Let $\ell=\sqrt{\log(i+1)}$. Group the two width differences in $F$
+in the order justified above to get
+\begin{align*}
+ F(S)-F(S_i)
+ &=16384\big(w(S)-L(S_i)+L(S)-w(S_i)\big)
+          +64(s-\delta_{S_i})\\
+ &\ge (64/3)s\ell+60s .
+\end{align*}
+The coefficients are $16384/768=64/3$ and
+$64(1-1/16)=60$, using $\delta_{S_i}\le s/16$.
+If $0\le u\le z+8+2\ell$ and $z\ge0$, then
+\[
+ \delta_{S_i}u+s(1+u)/2
+ \le s/2+9su/16\le s(5+9z/16+9\ell/8)
+ \le F(S)-F(S_i)+sz .
+\]
+The last line follows by comparing coefficients:
+$5\le60$, $9/16\le1$, and $9/8\le64/3$.
+Adding $F(S_i)$ gives \eqref{eq:step}, including the first child
+for which $\ell=0$.
+\end{proof}

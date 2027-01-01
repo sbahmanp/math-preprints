@@ -1,0 +1,120 @@
+\section{An integer certificate for the four phases}\label{sec:cert}
+
+All notation for the affine certificate below is local to this appendix. Set \(m=7\), \(n=71\). In the coordinate order \eqref{eq:phases} use
+\begin{equation}\label{eq:system}
+ \mathcal F(s)=\big(x^2+y^2-1,\ z^2+t^2-1,\ a^2+b^2-1,\ c^2+w^2-1,\
+                  E_0,E_1,E_2,E_3\big)^{\mathsf T}.
+\end{equation}
+All residuals are polynomials in the eight coordinates. The integer center and linear map specified below may be found by numerical exploration, but the proof depends only on the stated integer data and inequalities, not on that exploration.
+
+\input{data}
+
+\subsection{A contraction on a prescribed cube}
+For \(\su\theta\le1\), put
+\begin{equation}\label{eq:fixed}
+ s(\theta)=\frac{p+L\theta}{D},\qquad
+ f(\theta)=D^4\mathcal F(s(\theta)),\qquad
+ \Phi(\theta)=\theta-\frac{f(\theta)}{\Lambda}.
+\end{equation}
+Each \(f_i\) is an integer polynomial. To form it, substitute \(p_j+(L\theta)_j\) for the \(j\)-th variable and multiply every monomial of degree \(k\) by \(D^{4-k}\).
+
+For a scalar polynomial expression \(u\) on the cube keep the tuple
+\((c_u,\ell_u,b_u,e_u)\), where \(c_u=u(0)\), \(\ell_u\) is its linear row, \(b_u\) bounds the Lipschitz constant of \(u\) and \(e_u\) bounds that of \(u-\ell_u\theta\), always for the sup norm. For an affine expression \(c+\ell\theta\) take \((c,\ell,\norm{\ell}_1,0)\). On sums and differences combine the first two components with the given sign and add the two bounds. On products use
+\begin{equation}\label{eq:jet}
+\begin{aligned}
+ c_{uv}&=c_u c_v,& \ell_{uv}&=c_u\ell_v+c_v\ell_u,\\
+ b_{uv}&=\abs{c_u}b_v+\abs{c_v}b_u+2b_u b_v,&
+ e_{uv}&=\abs{c_u}e_v+\abs{c_v}e_u+2b_u b_v .
+\end{aligned}
+\end{equation}
+To check the last two rules, expand \(uv\) about \(c_u,c_v\). On the cube \(\abs{u-c_u}\le b_u\), and similarly for \(v\). The difference of the product \((u-c_u)(v-c_v)\) at two points is bounded by \(2b_ub_v\) times their distance. The two other nonconstant terms have precisely the constant multipliers in \eqref{eq:jet}.
+
+\begin{lemma}\label{lem:finitecheck}
+Write \(c_i,\ell_i,b_i,e_i\) for the four data of \(f_i\), with \(e^{(i)}\) the \(i\)-th coordinate row. For \(i=0,\ldots,7\), put \(r_i=\norm{\Lambda e^{(i)}-\ell_i}_1+e_i\). Then
+\begin{equation}\label{eq:contract}
+ 2\abs{c_i}\le\Lambda,\qquad 2r_i\le\Lambda .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Here is a reproducible finite calculation. Start with the eight affine rows \((p_j,L_{j,*})\) and the constant \(D\). Retain the order of products and sums in \eqref{eq:four}, writing \(abcw=(ab)(cw)\). For clarity, if the letters below denote the affine numerators and \(g=5a^2-b^2,\ l=69c^2-w^2\), use \(D^2(u^2+v^2-D^2)\) for each consecutive pair, followed by
+\[
+\begin{aligned}
+ &D^2(69z^2-t^2)+6\big[(a^2+b^2)l+2(Dc)(xa+yb)\big],\\
+ &D^2(5x^2-y^2)+70\big[(c^2+w^2)g+2(Da)(zc+tw)\big],\\
+ &2D^2xz+gl+2(Dc)(5xa-yb)+2(Da)(69zc-tw),\\
+ &D^2yt+2(ab)(cw)-(Dw)(xb+ya)-(Db)(zw+tc).
+\end{aligned}
+\]
+Applying \eqref{eq:jet} and taking integer ceilings gives the two rows below. A ceiling \(\lceil X/Y\rceil\) for nonnegative integers is computed by dividing \(X+Y-1\) by \(Y\) with remainder discarded.
+{\small
+\[
+\begin{array}{c|rrrrrrrr}
+ i&0&1&2&3&4&5&6&7\\ \hline
+ \lceil 10^{10}\abs{c_i}/\Lambda\rceil&46&16&46&3&4789&8591&244&18\\
+ \lceil 10^{8}r_i/\Lambda\rceil&147&14&11&10&1016&6738&312&99
+\end{array}
+\]}
+The displayed ceilings are all smaller than half the corresponding scaling factor. Therefore \(2\abs{c_i}<\Lambda\) and \(2r_i<\Lambda\), which imply \eqref{eq:contract}.
+\end{proof}
+
+\begin{proposition}\label{prop:fixed}
+There is exactly one \(\theta_*\) with \(\su{\theta_*}\le1\) and \(\mathcal F(s(\theta_*))=0\). For every \(\theta\) in the cube,
+\begin{equation}\label{eq:posterior}
+ \su{\theta-\theta_*}\le 2\su{f(\theta)}/\Lambda .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Lemma~\ref{lem:finitecheck} gives \(\su{\Phi(0)}\le1/2\). The residual row bound for \(\Lambda\theta_i-f_i\) gives a Lipschitz constant at most \(1/2\) for \(\Phi\). For \(\su\theta\le1\), the triangle inequality gives
+\(\su{\Phi(\theta)}\le\su{\Phi(0)}+\tfrac12\su\theta\le1\).
+Thus the cube maps into itself. On this compact cube the continuous function \(\su{\theta-\Phi(\theta)}\) has a minimum. At a minimizer \(\theta\), the point \(\Phi(\theta)\) is also
+in the cube. By the Lipschitz bound,
+\[
+ \su{\Phi(\theta)-\Phi(\Phi(\theta))}
+ \le\tfrac12\su{\theta-\Phi(\theta)}.
+\]
+A positive minimum would therefore be contradicted. The minimum
+is zero, so some \(\theta_*\) is fixed. The triangle inequality gives
+\[
+ \su{\theta-\theta_*}
+ \le \su{\theta-\Phi(\theta)}+\tfrac12\su{\theta-\theta_*}.
+\]
+This proves \eqref{eq:posterior} as well as uniqueness. The proof never needs an inverse for the rounded integer matrix \(L\).
+\end{proof}
+
+\section{Separation and completion of the witness}\label{sec:gaps}
+
+\subsection{Bounding all eight labels}
+Evaluate the real and imaginary coordinates of \(D^2v_j\) by the same affine substitution. For the first four labels this uses one affine numerator multiplied by \(D\) per coordinate. For the last four, with signs \(\epsilon,\eta\in\{1,-1\}\) in the explicit order \((1,1),(1,-1),(-1,1),(-1,-1)\), the coordinates are
+\[
+ ac-\epsilon\eta\,bw,\qquad \eta\,aw+\epsilon\,bc ,
+\]
+again in affine numerators. For each of the sixteen coordinates let \(c_0,b_0\) denote its constant and Lipschitz bound from \eqref{eq:jet}, and let \(k\) be the matching coordinate of \(k_j\). The integer comparison
+\begin{equation}\label{eq:disk}
+ \abs{Tc_0-D^2 k}+T b_0\le1000D^2
+\end{equation}
+holds in each case. These are sixteen applications of the affine and product rules to the printed data, with the same signs as in \eqref{eq:labels}. It follows that \(\abs{T v_j-k_j}\le2000\). At the root all \(v_j\) are unit phases. Hence \(\abs{k_j}\le1002000\) there.
+
+By telescoping products, the errors for replacing products of two and three scaled phases by the corresponding products of centers are bounded by
+\[
+ 2\cdot2000\cdot1002000<4.1\cdot10^9,\qquad
+ 3\cdot2000\cdot1002000^2<7\cdot10^{15}.
+\]
+For a sum or difference of two squares the first bound is used twice. The following integer minima therefore certify both separation conditions.
+\begin{equation}\label{eq:minima}
+\begin{aligned}
+ \min_{0\le i,j,k<8}\abs{\rr(k_i k_j k_k)}
+   &=19751190791523015>7\cdot10^{15},\\
+ \min_{(i,j,\sigma)\in\mathcal I}
+    \norm{k_i^2-\sigma k_j^2}_{\max}
+   &=138121198096>10^{10}.
+\end{aligned}
+\end{equation}
+Here \(\norm{w}_{\max}=\max(\abs{\rr w},\abs{\im w})\). For \(\mathcal I\) take \(0\le i<4\), \(0\le j<8\) and \(\sigma=\pm1\), omitting \(\sigma=1\) when \(i=j\). To reproduce \eqref{eq:minima} enumerate \(8^3=512\) and \(4\cdot8\cdot2-4=60\) cases with integer multiplication \((a,b)(c,w)=(ac-bw,aw+bc)\). This enumeration, together with the explicit integer data in Appendix~\ref{sec:input}, suffices to reproduce the strict comparisons.
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+The two chosen kernels satisfy \eqref{eq:table} by the character computation of \secs{sec:prelim}. Proposition~\ref{prop:fixed} supplies the unique point of the cube and the four unit phases. Equations~\eqref{eq:disk}--\eqref{eq:minima} prove separation. Both orders are odd, so Theorem~\ref{thm:general} gives the conference matrix and excludes every nontrivial off-diagonal template. Proposition~\ref{prop:direct} specifies the two generators. The Chinese remainder isomorphism \(\Z_{497}\to\F_7\times\F_{71}\) preserves differences. Pulling both functions and all sites back by it turns the two translation systems into the two circulants of \eqref{eq:explicit}. It preserves the exact Gram identity and any possible switched representation. The two product constructions are covered by Definition~\ref{def:template} as explained in \secs{sec:prior}. This proves the claim.
+\end{proof}
+
+\begin{remark}
+One can see that the example is genuinely complex without Lemma~\ref{lem:arithmetic}. Choose \(x-y\) on the first punctured axis. The product along the triangle \(x^+,y^+,x^-,x^+\) is \(-\ii A(x-y)^2\). If it were real, the squares at \(x-y\) and \(y-x\) would be negatives, contrary to \eqref{eq:squares}. Vertex phases cancel in the product, which therefore rules out switching to a real signature.
+\end{remark}

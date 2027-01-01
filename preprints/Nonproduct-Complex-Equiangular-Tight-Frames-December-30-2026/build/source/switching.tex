@@ -1,0 +1,115 @@
+\section{Obstruction for three or more blocks}\label{sec:multiple}
+
+For a Hermitian kernel \(A\) on \(W\) that is zero at the identity and has unit modulus elsewhere, denote the two sites at each \(x\in W\) by \(x^+,x^-\). We call these two sites twins and refer to the collections of all positive and all negative sites as the two sheets. For a site \(s\), write \(s'\) for its twin. In \(B=\sg(A)\) the twin entries are \(\pm\ii\). Between distinct locations all entries are signed kernel values, since \(\cn{A(u)}=A(-u)\).
+
+\begin{lemma}[Repeated ratios]\label{lem:repeat}
+Suppose \eqref{eq:template} holds. If \(s,t\) are rows in the same block and \(w\) is a column outside that block, the value \(B_{sw}\cn{B_{tw}}\) occurs at least \(M-1\) times among outside columns.
+\end{lemma}
+\begin{proof}
+Write \(s=(r,i)\), \(t=(r,j)\), \(w=(q,k)\). The ratio is \(a_{ri}\cn{a_{rj}}H_{ik}\cn{H_{jk}}\). It is independent of \(q\ne r\). The \(M-1\) such columns are distinct.
+\end{proof}
+
+Assume for now that
+\begin{equation}\label{eq:safe}
+ \rr\big(A(u)A(v)A(w)\big)\ne0\qquad (u,v,w\ne0).
+\end{equation}
+This remains true after conjugating any subset of the factors or changing their signs.
+
+\begin{lemma}\label{lem:paired}
+If \eqref{eq:safe} holds, \(M\ge3\) and \(N>1\), every twin pair lies in a single block of any representation \eqref{eq:template}.
+\end{lemma}
+\begin{proof}
+If some twin pair is split between blocks, choose \(s\) whose twin \(s'\) lies outside its block, and choose a different site \(t\) in that block. The locations of \(s,t\) are distinct. At column \(s'\) the ratio is \(\pm\ii\cn z\) for a signed kernel value \(z\). At a column away from both locations it is a product \(uv\) of signed kernel values. Equality would imply \(uvz=\pm\ii\), contrary to \eqref{eq:safe}. At the only remaining possible column, \(t'\), the ratio has the opposite sign. Indeed direct substitution of the four possible sheet choices gives
+\[
+ B_{ss'}\cn{B_{ts'}}=-B_{st'}\cn{B_{tt'}} .
+\]
+No other outside column therefore has the same ratio as \(s'\), whereas Lemma~\ref{lem:repeat} requires at least two such columns when \(M\ge3\).
+\end{proof}
+
+\begin{lemma}[Three blocks at a common index]\label{lem:triangle}
+Assume \eqref{eq:safe}, \(M\ge3\) and \(N>1\) in a representation \eqref{eq:template}. For sites \(s,t\) in different blocks put
+\[
+ \calR(s,t)=\epsilon_s B_{st}\cn{B_{s't}},
+ \qquad \epsilon_{x^+}=1,\quad\epsilon_{x^-}=-1 .
+\]
+If \(s,t\) have the same inner index, then \(\calR(s,t)\) is real.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:paired}, different blocks imply distinct locations \(x,y\). By \eqref{eq:companion},
+\[
+ \calR(s,t)=
+ \begin{cases} A(x-y)^2&\epsilon_s=\epsilon_t,\\
+              -\cn{A(x-y)}^{\,2}&\epsilon_s\ne\epsilon_t .
+ \end{cases}
+\]
+Hence \(\calR(s,t)=\cn{\calR(t,s)}\). For fixed \(s\), the proof of Lemma~\ref{lem:repeat} makes \(\calR(s,t)\) constant at a given outside inner index. Take \(v\) in a third block at the same index as \(s,t\). Then
+\[
+ \calR(s,t)=\calR(s,v)=\cn{\calR(v,s)}
+ =\cn{\calR(v,t)}=\calR(t,v)=\calR(t,s).
+ \qedhere
+\]
+\end{proof}
+
+For \eqref{eq:A}, \eqref{eq:triples} gives \eqref{eq:safe}. Suppose two positive sites \(s=x^+\), \(t=y^+\) along one axis (differing in exactly one coordinate) lie in different blocks. Take \(v\) at the same inner index as \(t\) in a third block. Then
+\[
+ \calR(s,v)=\calR(s,t)=A(x-y)^2 .
+\]
+By \eqref{eq:squares} the site \(v\) must also be positive and its location must lie on the same axis through \(x\). Thus \(t,v\) are distinct sites on that axis, so \(\calR(t,v)\) is an axial square. Such a square cannot be real, since then it would equal the square of its conjugate, a different label index. This contradicts Lemma~\ref{lem:triangle}. Hence each axis through each location belongs to a single block on the positive sheet. Two axial steps connect any two locations. Lemma~\ref{lem:paired} now puts all sites in one block. This proves the exclusion for \(M\ge3\) without any divisibility hypothesis.
+
+\section{Two blocks and odd halves}\label{sec:two}
+
+With two blocks, Lemma~\ref{lem:repeat} only says that each ratio occurs at least once, which imposes no restriction. We use a rank-one condition that couples the entries in the two ordered off-diagonal blocks.
+
+\begin{proposition}[Two-block criterion]\label{prop:two}
+Suppose \(B\) is Hermitian with unimodular off-diagonal entries. Fix an enumeration into two lists \(x_1,\ldots,x_N\) and \(y_1,\ldots,y_N\) partitioning its sites. Put
+\[
+ C_{ij}=B_{x_i y_j},\qquad Z_{ij}=C_{ij} C_{ji}.
+\]
+For any fixed \(p\in\{1,\ldots,N\}\), the representation \eqref{eq:template} for this enumeration holds if and only if
+\begin{equation}\label{eq:pivot}
+ Z_{ij}Z_{pp}=Z_{ip}Z_{jp}\quad\text{for all }i,j .
+\end{equation}
+Equivalently the complex symmetric matrix \(Z\) has rank one.
+\end{proposition}
+\begin{proof}
+Use the first direction of \eqref{eq:template} for \(B_{x_i y_j}\), and conjugate the other direction for \(B_{x_j y_i}=\cn{B_{y_i x_j}}\). Both use the same \(H_{ij}\), whose modulus is one. Thus
+\[
+ Z_{ij}=\sigma_{12}\cn{\sigma_{21}}\,
+       (a_{1i}\cn{a_{2i}})(a_{1j}\cn{a_{2j}}).
+\]
+This implies \eqref{eq:pivot}. Conversely, let \(w_i=Z_{ip}\cn{C_{pp}}\). These are unit phases and \(w_iw_j=Z_{ij}\) by \eqref{eq:pivot}. Set \(H_{ij}=C_{ij}\cn{w_i}\). Then \(H_{ij}H_{ji}=1\) and \(|H_{ij}|=1\), so
+\(H_{ji}=\cn{H_{ij}}\) for all \(i,j\), including the diagonal.
+Thus \(H\) is Hermitian. Taking \(a_{1i}=w_i\), \(a_{2i}=1\) and both outer scalars one gives \eqref{eq:template} in both directions. Since \(Z_{pp}\ne0\), \eqref{eq:pivot} is precisely rank one.
+\end{proof}
+
+\begin{example}\label{ex:pairs}
+The weaker tests \(Z_{ij}^2=Z_{ii}Z_{jj}\) do not suffice, even for a conference matrix. Put
+\[
+ S=J_3-I_3,\quad
+ C=\begin{pmatrix}1&1&-1\\-1&1&1\\1&-1&1\end{pmatrix},\qquad
+ B=\begin{pmatrix}S&C\\ C^{\mathsf T}&-S\end{pmatrix}.
+\]
+The matrices \(S,C\) commute, \(S^2=I+J\) and \(CC^{\mathsf T}=C^{\mathsf T}C=4I-J\), so \(B^2=5I\). Here \(Z=2I-J\) passes the weaker tests but fails \eqref{eq:pivot} for distinct \(i,j,p\). The enumeration matters. Interchanging the last two sites of the second list makes the cross block symmetric and the test passes.
+\end{example}
+
+\begin{lemma}[Odd halves]\label{lem:halves}
+For \(B=\sg(A)\) satisfying \eqref{eq:safe}, no template of shape \((2,N)\) exists when \(N>1\) is odd.
+\end{lemma}
+\begin{proof}
+Assume a template and use the notation of Proposition~\ref{prop:two}. Two consequences of the rank-one factorization are
+\begin{align}
+ (C_{ij}C_{ji})^2&=(C_{ii}C_{jj})^2,\label{eq:pairtest}\\
+ Z_{ij} Z_{jk} Z_{ki}&=Z_{ii}Z_{jj}Z_{kk}.\label{eq:three}
+\end{align}
+For \(i\ne j\) the four entries in \eqref{eq:pairtest} cannot contain exactly one twin entry. Otherwise taking square roots up to sign gives \((\pm\ii)u=\pm vw\) for three signed kernel values. Then \(vw\cn u\) is purely imaginary, contradicting \eqref{eq:safe}.
+
+If \(x_i'=y_j\) for \(i\ne j\), neither diagonal entry of this rectangle can be a twin entry. Therefore \(x_j'=y_i\). If \(x_i'=y_i\) for some \(i\), neither off-diagonal entry can be a twin entry in any rectangle through \(i\), so \(x_j'=y_j\) for every \(j\).
+
+To see that at least one diagonal match occurs, suppose none does. Map \(i\) to the index of the twin of \(x_i\), ignoring which list contains it. For an internal match \(x_i'=x_j\) this pairs \(i\) with \(j\) by the twin involution. For a cross match \(x_i'=y_j\) it does the same by the preceding rectangle argument. This would define a fixed-point-free involution on the odd set of \(N\) indices, which is impossible. Thus at least one diagonal match occurs; the preceding paragraph then shows that all indices match on the diagonal.
+
+Finally let \(\epsilon_i=1\) for an upper-sheet \(x_i\) and \(-1\) for a lower-sheet \(x_i\). We have \(Z_{ii}=-1\). At distinct locations, the formula \eqref{eq:companion} gives \(Z_{ij}=\epsilon_i\epsilon_j\). Indeed equal sheet choices give a conjugate pair of unit phases, and opposite choices introduce exactly one minus sign. Since \(N\ge3\), three distinct indices give \(1=-1\) in \eqref{eq:three}. This is the contradiction.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:general}]
+The equivalences were proved in \secs{sec:equiv}. Section~\ref{sec:multiple} handles \(M>2\). For \(M=2\) the inner order \(mn\) is odd and greater than one, so Lemma~\ref{lem:halves} finishes the exclusion.
+\end{proof}

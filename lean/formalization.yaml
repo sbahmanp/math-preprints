@@ -1,0 +1,14 @@
+# Index of the two separate proof trees. Paths relative to lean/.
+papers:
+  - title: "Gaussian Width Bounds for Independent Columns"
+    manuscript: ../preprints/Gaussian-Width-Bounds-for-Independent-Columns-December-30-2026/paper.pdf
+    toolchain: leanprover/lean4:v4.32.0
+    mathlib: "81a5d257c8e410db227a6665ed08f64fea08e997"
+    source: IndependentColumns/HD001/Main.lean
+    scope: "Expected norm comparison and normalized tail, not all extensions"
+  - title: "Nonproduct Complex Equiangular Tight Frames"
+    manuscript: ../preprints/Nonproduct-Complex-Equiangular-Tight-Frames-December-30-2026/paper.pdf
+    toolchain: leanprover/lean4:v4.25.0
+    mathlib: "1ccd71f89cbbd82ae7d097723ce1722ca7b01c33"
+    source: NonproductFrames/Powers.lean
+    scope: "Construction and nonproduct statements, not a uniform distance bound"

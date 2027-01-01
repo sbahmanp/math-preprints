@@ -1,0 +1,385 @@
+\section{Preliminaries}\label{sec:model}
+
+\subsection{Conventions and assumptions}
+All vector spaces below are real Euclidean spaces of finite dimension.
+For a real random variable $X$ and $1\le p<\infty$ let
+$\norm X_p=(\E|X|^p)^{1/p}$. We use natural logarithms,
+$t_+=\max(t,0)$ for the positive part, and the convention $0/0=0$ in the ratios below.
+An empty supremum of nonnegative numbers is zero. The letter $C$
+may denote different positive numerical constants in different
+inequalities. Such constants are independent of the dimensions,
+sets, probability spaces, laws and parameters of the estimates.
+
+We use the subgaussian norms of \cite[Definition 1.1 and (1.1)]{pv}.
+For a scalar $X$ and a random vector $Y$ they are
+\[
+ \norm{X}_{\psi_2}=\inf\{r>0:\E e^{X^2/r^2}\le2\},\qquad
+ \norm{Y}_{\psi_2}=\sup_{\norm v=1}\norm{\ip{Y}{v}}_{\psi_2}.
+\]
+Here $v$ is deterministic. The scalar infimum is infinite if the
+set is empty, and the vector norm is zero in dimension zero. If
+$\norm X_{\psi_2}\le K<\infty$, every $k>K$ is admissible. Indeed,
+some admissible $r$ is smaller than $k$, and increasing $r$ decreases
+the integrand. In particular
+$\Prb\{|X|>t\}\le2e^{-t^2/k^2}$ for $t>0$ by Markov's inequality.
+This gives all finite moments and implies $X=0$ almost surely if
+$K=0$, by letting $k$ decrease to zero.
+
+Let $m,n$ be nonnegative integers and $[n]=\{1,\ldots,n\}$. On an
+arbitrary probability space let $A_i$, $i\in[n]$, be mutually
+independent measurable vectors in $\R^m$. Our matrix assumptions and
+our choice of diagonal are
+\begin{equation}\label{eq:model}
+ 0\le K<\infty,\qquad \E A_i=0,\qquad \norm{A_i}_{\psi_2}\le K
+ \quad(i\in[n]),\qquad
+ D=\diag(\norm{A_1},\ldots,\norm{A_n}).
+\end{equation}
+The directional bound does not assert that the column length is
+itself bounded by $K$. For instance, a standard Gaussian in
+$\R^m$ has the same one-dimensional projection law in every unit
+direction, so its directional subgaussian norm is independent
+of $m$, while its expected squared length is $m$. The distinction
+is essential: the proof is allowed to control one fixed projection
+without paying for the supremum over all output directions at once.
+Independence is required between the columns, not between the
+coordinates within one column. Centering means that each
+coordinate has zero expectation; it does not assert centering
+after conditioning on the length.
+
+Each vector is integrable by testing the coordinate axes and using
+$\norm{A_i}\le\sum_{j=1}^m |(A_i)_j|$. The columns can have different
+laws and dependent coordinates. All lengths in $D$ use the same
+outcome as $A$. For $x\in\R^n$ we collect the notation
+\begin{equation}\label{eq:quantities}
+ \begin{aligned}
+ a_x&=\norm{Ax},& d_x&=\norm{Dx},& e_x&=a_x+d_x,\\
+ Z_x&=a_x-d_x,& Q_x&=a_x^2-d_x^2,& Q_x&=e_x Z_x .
+ \end{aligned}
+\end{equation}
+Thus $|Z_x|\le e_x$ and $|Q_x|\le e_x^2$, including at $e_x=0$.
+
+\subsection{Two Gaussian measures of size}
+For nonempty bounded $S\subset\R^n$ define the radius about the origin
+and the diameter by
+\[
+ \rad S=\sup_{x\in S}\norm{x},\qquad
+ \delta_S=\diam S=\sup_{x,y\in S}\norm{x-y}.
+\]
+With $g$ standard Gaussian in $\R^n$, define the signed width $w$ and
+the absolute Gaussian complexity $\gamma$ by
+\[
+ w(S)=\E\sup_{x\in S}\ip{g}{x},\qquad
+ \gamma(S)=\E\sup_{x\in S}|\ip{g}{x}|.
+\]
+Both suprema can be taken over a countable dense subset of $S$ by
+continuity, and both are bounded in magnitude by $\norm g\rad S$.
+The width is nonnegative by comparison with any fixed member of $S$.
+Translating $S$ by a fixed $h$ adds $\ip{g}{h}$ inside its expectation,
+so $w(S+h)=w(S)$. In contrast, $\gamma$ can detect the location of
+even one point. For example,
+\begin{equation}\label{eq:two}
+ w(\{x,y\})=\frac{\norm{x-y}}{\sqrt{2\pi}},\qquad
+ \gamma(\{x\})=\sqrt{2/\pi}\norm x .
+\end{equation}
+Indeed $2\max(r,s)=r+s+|r-s|$, and $\ip{g}{h}$ has the law of
+$\norm h$ times a standard normal of mean absolute value $\sqrt{2/\pi}$.
+Adding zero to the set gives two useful comparisons,
+\begin{equation}\label{eq:addzero}
+ w(S\cup\{0\})\le\gamma(S),\qquad \delta_{S\cup\{0\}}\le2\rad S.
+\end{equation}
+The first holds before integration since the positive part of a
+supremum is at most the supremum of the absolute values. The second
+is the triangle inequality. For the empty input set we put
+$\gamma(\varnothing)=\rad(\varnothing)=0$, so both comparisons
+still hold. For unbounded sets we use the same formula for $\gamma$
+with a nonnegative extended expectation. Measurability follows as
+for bounded sets, or by the truncation in Section~\ref{sec:cuts}.
+
+\subsection{Convex geometry of the comparison}\label{sec:convexgeometry}
+
+The column-length comparison admits an exact formulation in terms of
+support functions. This formulation gives a geometric interpretation
+of the conclusion, independently of how the probabilistic estimate
+is proved.
+
+For a nonempty bounded set $S$ write
+$h_S(u)=\sup_{s\in S}\ip{u}{s}$ for its support function. Taking the
+closure or convex hull does not change $h_S$, since the functional
+$\ip{u}{\cdot}$ is continuous and linear. Write $B_j$ for the closed
+Euclidean unit ball in $\R^j$. At a fixed matrix outcome, consider the
+two compact, centrally symmetric convex sets in coefficient space
+\[
+ E_A=A^{\mathsf T}B_m,\qquad E_D=DB_n .
+\]
+These are ellipsoids, possibly degenerate. Their support functions
+satisfy
+\[
+ h_{E_A}(x)=\sup_{v\in B_m}\ip{Ax}{v}=a_x,
+ \qquad
+ h_{E_D}(x)=\sup_{v\in B_n}\ip{Dx}{v}=d_x .
+\]
+Indeed, Cauchy--Schwarz gives the upper bounds, and choosing $v$
+parallel to the nonzero vector $Ax$ or $Dx$, respectively, gives
+equality; when the vector is zero the support value is zero.
+Thus $Z_x$ is the signed difference between the support functions
+of these ellipsoids. The conclusion of Theorem~\ref{thm:main} bounds
+the expected uniform support-function discrepancy on the prescribed
+set of directions $T$.
+
+For any two nonempty compact convex sets $E,F\subset\R^n$ define the
+Hausdorff distance
+\[
+ d_H(E,F)=\max\left\{
+   \sup_{e\in E}\inf_{f\in F}\norm{e-f},
+   \sup_{f\in F}\inf_{e\in E}\norm{f-e}\right\}.
+\]
+The following standard identity makes the geometric consequence
+particularly concrete:
+\[
+ d_H(E,F)=\sup_{u\in B_n}|h_E(u)-h_F(u)|.
+\]
+Here is a direct proof, including the case of lower-dimensional
+convex sets. Put $d=d_H(E,F)$. For each $e\in E$ there is $f\in F$
+at distance at most $d$. Hence
+$\ip{u}{e}\le h_F(u)+d$ for $u\in B_n$. Taking suprema and reversing
+the roles of $E,F$ proves one inequality.
+For the converse fix $e\in E$ and let $f\in F$ be a nearest point,
+which exists by compactness. If $e\ne f$, then convexity of $F$
+implies $\ip{e-f}{z-f}\le0$ for every $z\in F$: the function
+$t\mapsto\norm{e-(f+t(z-f))}^2$ has a minimum at $t=0$ on $[0,1]$,
+so its right derivative is nonnegative. For
+$u=(e-f)/\norm{e-f}$ it follows that $h_F(u)=\ip{u}{f}$ and
+$h_E(u)-h_F(u)\ge\ip{u}{e-f}=\norm{e-f}$. The same inequality is
+trivial if $e=f$. Take the supremum over $e$ and interchange the
+two sets to finish the proof. The identity remains valid for $n=0$,
+where both sides vanish.
+
+In particular, the case $T=B_n$ of the main theorem gives the
+equivalent ellipsoid comparison
+\[
+ \E d_H(E_A,E_D)\le C_*K\E\norm g.
+\]
+Measurability follows from the support-function identity and the
+countable approximation used in Section~\ref{sec:cuts}. In this
+special case Theorem~\ref{thm:main} says that the ellipsoid of the
+original matrix is, in expected Hausdorff distance, close to the
+axis-aligned ellipsoid determined by the observed column lengths.
+
+The Gaussian quantities also have a convex-geometric interpretation.
+For a nonempty bounded $S$ set
+$S-S=\{s-t:s,t\in S\}$ and
+$C_S=\overline{\operatorname{conv}}(S\cup(-S))$.
+The support identities
+\[
+ h_{S-S}(g)=h_S(g)+h_S(-g),\qquad
+ h_{C_S}(g)=\max\{h_S(g),h_S(-g)\}
+\]
+follow by taking the two suprema separately. Since $g$ and $-g$ have
+the same law, these imply
+\[
+ w(S)=\tfrac12\E h_{S-S}(g),\qquad
+ \gamma(S)=\E h_{C_S}(g).
+\]
+Thus $w$ measures the extent of the set, independently of its
+position, whereas $\gamma$ measures the extent of its symmetric
+convex hull about the origin. For $n\ge1$, write $g=r_g\theta$,
+where $r_g=\norm g$ and $\theta$ is its direction. The rotationally
+invariant Gaussian density, written in polar coordinates (or by
+sign symmetry for $n=1$), factors into the radial and uniform
+directional laws. Positive homogeneity of support functions therefore
+gives
+\[
+ w(S)=\frac{\E r_g}{2}\,
+       \E_\theta\big[h_S(\theta)+h_S(-\theta)\big],\qquad
+ \gamma(S)=\E r_g\,\E_\theta h_{C_S}(\theta).
+\]
+The sum in the first formula is the length of the interval between
+the extreme projections of $S$ onto the line in direction $\theta$.
+This explains geometrically why the normalized two-point estimate
+uses $w(S)$ and the absolute error estimate uses $\gamma(T)$.
+
+\subsection{Column geometry and normalized chords}\label{sec:chords}
+Here we describe the geometry in the measurement space. At an
+outcome let $\ell_i=\norm{A_i}$ and
+$J=\{i:\ell_i>0\}$. For $i\in J$ set $v_i=A_i/\ell_i$.
+The vectors $v_i$ are unit vectors; their Gram matrix
+$G=(\ip{v_i}{v_j})_{i,j\in J}$ records the cosines of the angles
+between the nonzero columns. For $x\in\R^n$ put
+$z_x=(\ell_i x_i)_{i\in J}\in\R^J$. Then
+\[
+ \norm{Dx}=\norm{z_x},\qquad
+ a_x^2=\ip{Gz_x}{z_x},\qquad
+ Q_x=\ip{(G-I)z_x}{z_x}.
+\]
+These identities follow by expanding the squared length of
+$Ax=\sum_{i\in J}(z_x)_i v_i$. In particular
+$G$ has diagonal entries one, so $G-I$ consists entirely of angle
+interactions between distinct columns. If $z_x\ne0$ and
+$\widehat z_x=z_x/\norm{z_x}$, then
+\[
+ Z_x=\norm{z_x}
+     \big(\sqrt{\ip{G\widehat z_x}{\widehat z_x}}-1\big).
+\]
+If $z_x=0$, both lengths are zero and no direction is needed.
+This shows that the realized coefficient length $\norm{z_x}$
+multiplies a directional distortion relative to orthogonal axes.
+Randomness in the lengths and in the angles is not separated by
+conditioning: the angles can become deterministic after the lengths
+are observed, as in Example~\ref{ex:encode}.
+
+There is an exact chord identity for the difference of two
+quadratic discrepancies. With $M=G-I$ and
+$\bar z=(z_x+z_y)/2$, the symmetry of the Gram matrix gives
+\[
+ Q_x-Q_y=2\ip{z_x-z_y}{M\bar z}.
+\]
+To verify it, expand the right side and cancel the two equal mixed
+terms using symmetry of $M$. The difference is a bilinear form of
+the chord between the weighted coefficient vectors and their
+midpoint. Unlike the difference between the two signed norm errors,
+this expression is evaluated before division by any length.
+The common denominator $\max(e_x,e_y)$ in Theorem~\ref{thm:osc}
+makes it possible to compare these chords without introducing
+separate, potentially very different conversion factors. The proof
+below estimates this quantity using independent partial sums,
+rather than assuming that the realized angles are individually small.
+
+\subsection{Keeping track of several tail bounds}
+We need to sum many random increments without assuming their
+independence. A separate tail estimate for each increment does
+not automatically bound their simultaneous behavior at the
+same threshold. For example, if there are many comparisons at
+one scale, applying the union bound may require increasing the
+threshold by a factor of order the square root of the logarithm
+of their number. In the proof this cost must be charged to the
+geometry of the coefficient set, not accumulated as an
+uncontrolled factor counting all possible points.
+We use the following auxiliary definition to combine tail bounds.
+A \emph{budget} is a nonnegative measurable random variable $R$
+with $\E e^{R^2}\le64$. In particular,
+$\Prb\{R>u\}\le64e^{-u^2}$ for $u\ge0$. Say that $X$ has \emph{weak
+scale} $\sigma\ge0$ if for each deterministic unit direction $v$ there
+is a budget $R_v$ such that almost surely
+\begin{equation}\label{eq:weak}
+ |\ip X v|\le\sigma(1+R_v).
+\end{equation}
+The budget may depend on the direction. Requiring a common witness for
+all directions would bound the Euclidean norm of $X$ and would be much
+stronger.
+
+This convention changes a directional subgaussian bound by at most a
+numerical factor. For a budget $R$,
+\[
+ \E e^{(1+R)^2/16}
+ \le e^{1/8}\E[\exp(R^2/8)]
+ \le(64e)^{1/8}<2
+\]
+by concavity of the eighth root. Hence a positive weak scale $\sigma$
+gives directional norm at most $4\sigma$. Conversely, at any positive
+common admissible scale $\sigma$, the variable
+$|\ip X v|/\sigma$ is itself a budget. At zero scale, testing the
+finitely many coordinate axes shows that $X=0$ almost surely.
+
+\subsubsection*{Testing in an independent random direction}
+Let $V$ be a measurable vector independent of $X$, and suppose $X$ has
+weak scale $\sigma>0$. Then there is a budget $R$ satisfying
+\begin{equation}\label{eq:opposite}
+ |\ip X V|\le\sigma(1+R)\norm V.
+\end{equation}
+To see this, take
+$R=(|\ip X V|/(\sigma\norm V)-1)_+$ when $V\ne0$ and zero otherwise.
+This is measurable in the two vectors. With $V$ fixed at $v\ne0$,
+it is bounded almost surely by a witness in \eqref{eq:weak} for
+$v/\norm v$. The integral of $e^{R^2}$ in the $X$ variable is
+therefore at most $64$ for every fixed $v$. Independence gives the
+product law, so Tonelli's theorem proves the bound after integrating
+in $V$. This argument avoids choosing witnesses measurably as a
+function of the direction. The same positive-part formula for a
+fixed unit vector makes its estimate pointwise when $\sigma>0$.
+
+\subsubsection*{Combining bounds}
+For finitely many budgets $R_j$ choose deterministic weights $p_j>0$
+of sum at most one. Define $R\ge0$ by
+\begin{equation}\label{eq:pool}
+ e^{R^2}=1-\sum_j p_j+\sum_jp_j e^{R_j^2}.
+\end{equation}
+The right side is at least one and has mean at most
+$1+63\sum_jp_j\le64$. Since each $p_j e^{R_j^2}\le e^{R^2}$,
+taking logarithms and square roots gives
+$R_j\le R+\sqrt{\log(1/p_j)}$ simultaneously. For two equal weights
+the extra cost is at most one. Thus two vectors of weak scales
+$\sigma,\tau$ have sum or difference of weak scale $2(\sigma+\tau)$.
+Indeed for any fixed unit direction the triangle inequality gives
+$(\sigma+\tau)(2+R)\le2(\sigma+\tau)(1+R)$ for the projection.
+
+For groups numbered $i=0,1,\ldots$ we will use a finite initial
+segment of the weights
+\[
+ p_i=\frac1{(i+1)(i+2)}=\frac1{i+1}-\frac1{i+2}.
+\]
+They sum to at most one, and $(i+1)(i+2)\le2(i+1)^2$ gives
+$\sqrt{\log(1/p_i)}\le1+2\sqrt{\log(i+1)}$. No independence
+between the budgets has entered.
+
+For two budgets the mechanism is particularly transparent.
+With weights $1/2,1/2$ the combined budget satisfies
+$e^{R^2}=(e^{R_1^2}+e^{R_2^2})/2$. Since
+$e^{R_j^2}\le2e^{R^2}$, taking logarithms gives
+$R_j\le\sqrt{R^2+\log2}\le R+1$ for both $j$.
+Moreover the expectation of $e^{R^2}$ is at most $64$.
+Thus two simultaneous bounds are replaced by one, paying only
+an additive numerical constant. The weights for many children
+pay more for children with larger index. Section~\ref{sec:products}
+explains how a corresponding decrease in the geometric width
+quantity pays this cost.
+
+\subsection{From columns to vector processes}
+The product argument will need the same directional estimates after
+we retain an arbitrary fixed subset of columns.
+
+\begin{lemma}[Exponential conversion and partial sums]\label{lem:scalar}
+Let $X$ be real and $M<\infty$. If $\E e^{tX-t^2}\le M$ for all
+$t\in\R$, then $\E e^{X^2/8}\le\sqrt2 M$. Under \eqref{eq:model},
+for any deterministic $I\subseteq[n]$ and any $k>K$, the process
+$U_x=\sum_{i\in I}x_i A_i$ has increments $U_x-U_y$ of weak scale
+$9k\norm{x-y}$ for all fixed $x,y\in\R^n$.
+\end{lemma}
+\begin{proof}
+Let $G$ be an independent standard normal. Completing the square in
+its density gives $\E e^{uG}=e^{u^2/2}$ and
+$\E e^{vG^2}=(1-2v)^{-1/2}$ for $v<1/2$. Integrate
+$\E e^{tX}\le M e^{t^2}$ at $t=G/2$. Tonelli applies to the
+nonnegative integrands and gives
+$\E e^{X^2/8}=\E e^{GX/2}\le M\E e^{G^2/4}=\sqrt2 M$.
+
+For a unit $v$ set $Y_i=\ip{A_i}{v}/k$. Each satisfies
+$\E Y_i=0$ and $\E e^{Y_i^2}\le2$. Taylor's formula with integral
+remainder gives $e^z\le1+z+z^2e^{|z|}$. Since
+$|bY_i|\le(b^2+Y_i^2)/2$ and $Y_i^2\le2e^{Y_i^2/2}$, for every real $b$
+we obtain
+\[
+ \E e^{bY_i}
+ \le 1+b^2 e^{b^2/2}\E[Y_i^2e^{Y_i^2/2}]
+ \le 1+4b^2 e^{b^2/2}
+ \le (1+4b^2)e^{b^2/2}\le e^{5b^2}.
+\]
+Centering removes the linear term. $\E[Y_i^2e^{Y_i^2/2}]\le4$ because
+$Y_i^2e^{Y_i^2/2}\le 2e^{Y_i^2}$.
+Finally, $1+4b^2\le e^{4b^2}$ and
+$e^{4b^2}e^{b^2/2}\le e^{5b^2}$.
+Independence now allows
+multiplication with $b=tk(x_i-y_i)$ for $i\in I$, giving
+\[
+ \E e^{t\ip{U_x-U_y}{v}}
+ \le \exp\left(5t^2k^2\sum_{i\in I}(x_i-y_i)^2\right)
+ \le e^{5t^2k^2\norm{x-y}^2}.
+\]
+For $x\ne y$, divide the projection by $3k\norm{x-y}$ to get a
+variable $X$ with $\E e^{tX}\le e^{5t^2/9}\le e^{t^2}$. The first
+part gives $\E e^{X^2/8}\le\sqrt2$. With $R=|X|/3$,
+$\E e^{R^2}\le\E e^{X^2/8}\le\sqrt2\le64$.
+The absolute value of the original projection is
+$3k\norm{x-y}|X|=9k\norm{x-y}R$, which is at most
+$9k\norm{x-y}(1+R)$. For $x=y$ the increment is
+identically zero.
+\end{proof}

@@ -1,0 +1,312 @@
+\section{Which increments are controlled?}\label{sec:limits}
+
+\subsection{The cost of changing the denominator}
+Theorem~\ref{thm:osc} bounds a difference of quadratic discrepancies
+divided by a common scale. To identify the missing term for increments
+of $Z$, order each pair so that $e_x\ge e_y$. If $e_x>0$, substituting
+$Q_x=e_xZ_x$ and $Q_y=e_yZ_y$ gives
+\begin{equation}\label{eq:dilate}
+ Z_x-Z_y=\frac{Q_x-Q_y}{e_x}-Z_y\frac{e_x-e_y}{e_x}.
+\end{equation}
+The second term measures the error already present at the smaller
+endpoint times the relative change in scale. If both scales vanish,
+both sides are zero with our convention.
+
+For nonempty bounded $S$ set
+\[
+ \osc_S Z=\sup_{x,y\in S}|Z_x-Z_y|,\qquad
+ \Delta_S=\sup_{x,y\in S}|Z_y|\frac{(e_x-e_y)_+}{\max(e_x,e_y)}.
+\]
+For $e_x\ge e_y$ the reverse triangle inequality in
+\eqref{eq:dilate} bounds the difference between the two absolute
+magnitudes by $N_S$. Both suprema can be taken over pairs in that
+order, since the first is symmetric and the second has zero contribution
+from the opposite order. Taking suprema in both inequalities gives
+\begin{equation}\label{eq:criterion}
+ |\osc_S Z-\Delta_S|\le N_S .
+\end{equation}
+The kernel for $\Delta_S$ is continuous even at a common zero by the
+bound $|Z_y|\le e_y$. A dense sequence therefore gives measurability.
+By the triangle inequality and \eqref{eq:moment}, over any class of
+sets and column laws satisfying \eqref{eq:model}, the bound
+$CK(w(S)+\sqrt p\,\delta_S)$ for all $L^p$ norms of $\osc_S Z$ is
+equivalent, up to absolute constants, to the same bound for $\Delta_S$.
+
+\subsection{A derivative test for the signed error}
+There is a second way to see the obstruction on a short segment.
+For fixed columns let $b(x)=\min(a_x,d_x)$ and $c(x)=\max(a_x,d_x)$.
+For a scalar function $f$ write
+$\partial_h^+ f(x)=\lim_{t\downarrow0}(f(x+th)-f(x))/t$
+for its right derivative in direction $h$ when this limit exists.
+
+\begin{proposition}[Local test]\label{prop:local}
+Under \eqref{eq:model} put
+\[
+ \mathcal L=\sup_{x\ne y}\frac{\norm{Z_x-Z_y}_{\psi_2}}{\norm{x-y}},
+ \qquad
+ \mathcal B=\sup_{x,\,\norm h=1}
+ \left\|\frac{Z_x}{c(x)}\,\partial_h^+ b(x)\right\|_{\psi_2}.
+\]
+Then $|\mathcal L-\mathcal B|\le CK$. In particular a bound by a
+universal multiple of $K$ for either quantity implies one for the
+other. The suprema over deterministic inputs are outside the random
+norms.
+\end{proposition}
+\begin{proof}
+For a linear map $M$, expanding the squared norm and rationalizing
+the difference gives
+\[
+ \partial_h^+\norm{Mx}=
+ \begin{cases}
+ \ip{Mx}{Mh}/\norm{Mx},&Mx\ne0,\\
+ \norm{Mh},&Mx=0 .
+ \end{cases}
+\]
+The minimum of two continuous functions with right derivatives takes
+the derivative of the smaller one at a strict inequality and the
+smaller derivative at a tie. This follows by taking the minimum of
+the two right-hand linear expansions. Along a fixed segment all these
+derivatives are jointly measurable in the outcome and segment
+parameter, as limits of difference quotients with $t=1/j$. The sample
+paths are Lipschitz. For unit $h$, the difference quotients for $Z$
+and the local quantity in $\mathcal B$ are bounded in magnitude by
+$2\sum_i\norm{A_i}$ using $|Z_x|\le c(x)$. This bound has finite
+$\psi_2$ norm in fixed dimensions by summing the absolute coordinate
+projections. We use the triangle inequality for the scalar norm.
+For positive admissible scales $r,s$ for $X,Y$, the ratio
+$(X+Y)/(r+s)$ is a convex combination of $X/r,Y/s$. Convexity of
+$v\mapsto e^{v^2}$, integration and passage to the infima prove that
+inequality.
+
+Fix $x$ and a unit $h$. For $t>0$ apply \eqref{eq:moment} to
+$\{x,x+th\}$, use \eqref{eq:two} and divide by $t$. This bounds the
+$L^p$ norm of
+\[
+ H_t=\frac{Q_{x+th}-Q_x}{t\max(e_{x+th},e_x)}
+\]
+by $CK\sqrt p$ for all $p\ge1$. By \eqref{eq:pconvert} it has
+$\psi_2$ norm at most $CK$ with a possibly different $C$.
+If $e_x>0$, then $H_t\to\partial_h^+Q(x)/e_x$.
+If $e_x=0$, then $Ax=Dx=0$, so $Q_{x+th}=t^2Q_h$ and
+$e_{x+th}=t e_h$. In that case $H_t=Z_h$ for every $t>0$.
+
+Write $a',d',b',Z',Q'$ for the right derivatives at $x$.
+On $e_x>0$ we have
+\[
+ Z'+\frac{Z_x}{c(x)}b'=\frac{Q'}{2c(x)} .
+\]
+Indeed, if $a_x>d_x$ the left side is
+$a'-d'+(a_x-d_x)d'/a_x=a'-(d_x/a_x)d'$.
+If $d_x>a_x$ it is $(a_x/d_x)a'-d'$. Both equal the right side
+since $Q'=2a_xa'-2d_xd'$. At a positive tie $Z_x=0$ and the
+identity reduces to $Z'=a'-d'$. Because $e_x\le2c(x)$, the absolute
+value of the displayed sum is bounded by $|\lim_{t\downarrow0}H_t|$.
+At a common zero the sum is $Z_h$ by the zero convention and the norm
+derivative formula, so the bound holds there too. Fatou's lemma on
+the square exponentials at any scale larger than the uniform bound,
+followed by a limit of scales, gives
+\begin{equation}\label{eq:local-sum}
+ \left\|\partial_h^+ Z(x)+\frac{Z_x}{c(x)}\partial_h^+ b(x)
+       \right\|_{\psi_2}\le CK .
+\end{equation}
+
+It remains to equate $\mathcal L$ with the supremum of
+$\norm{\partial_h^+ Z(x)}_{\psi_2}$ over the same $x,h$ as in
+$\mathcal B$. Fatou on forward differences bounds this supremum
+by $\mathcal L$. In the other direction, write $y=x+\ell h$ with
+$\ell=\norm{y-x}>0$ and $\norm h=1$. A Lipschitz function on an
+interval is absolutely continuous and its right derivative agrees
+almost everywhere with its derivative. Thus samplewise
+\[
+ (Z_y-Z_x)/\ell=\int_0^1\partial_h^+Z(x+t\ell h)\,dt .
+\]
+Take a scale strictly above the supremum of the derivative norms.
+Apply Jensen to the square exponential of this integral at that
+scale, then Tonelli. Each integrand has expectation at most two, so
+the same is true for the difference quotient. Let the scale decrease
+to the supremum. This proves equality. Finally \eqref{eq:local-sum}
+and the reverse triangle inequality applied to the first term and
+the negative of the second show that their norms differ by at most
+$CK$. Take suprema to obtain the claim.
+\end{proof}
+
+\subsection{Examples testing the assumptions and the proof}
+The following examples show why the signed distortion, conditional
+projection estimates, and weaker forms of independence cannot be used
+in place of the assumptions and estimates above.
+
+\begin{example}[Identically distributed columns]\label{ex:iid}
+Use the basis and two column types of Section~\ref{sec:intro}.
+Each of three independent columns now chooses with equal probabilities
+a sign on $v_0$ or a vector of independent signs on $v_1,\ldots,v_r$.
+All fresh signs are independent of the choices. In either case a
+unit projection $X$ is a sum of independent signs with coefficients
+$\alpha_j$ satisfying $\sum_j\alpha_j^2\le1$. Within each type
+\[
+ \E e^{tX}=\prod_j\cosh(t\alpha_j)\le e^{t^2/2}.
+\]
+The inequality follows by comparing power series using
+$(2j)!\ge2^j j!$ and survives mixing. Integrating at
+$t=G/\sqrt2$ for a standard normal $G$ gives
+$\E e^{X^2/4}\le\E e^{G^2/4}=\sqrt2$, so $K=2$ works.
+
+The probability that the first two columns have the first type,
+the last has the second, and the first signs are opposite is
+$(1/2)^4=1/16$. At the points $x,y$ of the introduction the same
+jump occurs. For the fixed cut $I=\{1\}$, both products have magnitude
+one and the sums of the two lengths are $2$ and $1+\sqrt2$.
+Thus both $|Z_x-Z_y|$ and $\big||C_x|/m_x-|C_y|/m_y\big|$ are bounded
+away from zero on this event. Their expectations have positive lower bounds
+independent of $r$. Neither subgaussian norm can be bounded by a
+universal multiple of $\norm{x-y}=r^{-1/2}$, since such a bound
+would force the mean absolute value to tend to zero.
+On this event $Q_x=Q_y$, consistent with \eqref{eq:N}.
+\end{example}
+
+\begin{example}[A length that identifies the vector]\label{ex:encode}
+Let $X\in\R^m$, $m\ge1$, have independent coordinates. For
+$j=1,\ldots,m$ set $r_j=1+2^{-j}$. Take $X_j=r_j$
+with probability $1/(1+r_j)$ and $X_j=-1$ otherwise. The mean is
+zero and the variance is $r_j$. For a unit $v$ let
+$f(t)=\log\E e^{t\ip X v}$. Differentiating the finite sum twice
+gives $f''(t)$ equal to the variance of $\ip X v$ under probabilities
+reweighted in proportion to $e^{t\ip X v}$. These weights factor by
+coordinate, so independence is preserved. The variance of a variable
+in an interval is at most one quarter of its squared length, by
+comparison with the mean squared distance to the midpoint. Hence
+$f''(t)\le\sum_j v_j^2(1+r_j)^2/4\le(5/4)^2$.
+Since $f(0)=f'(0)=0$, integration of the second derivative gives
+$f(t)\le(5/4)^2t^2/2$. For $K=5/\sqrt6$ and an independent standard
+normal $G$, integrate the exponential of this bound at
+$t=\sqrt2 G/K$. The Gaussian integral formula in
+Lemma~\ref{lem:scalar} and Tonelli's theorem give
+\[
+ \E e^{\ip X v^2/K^2}=\E e^{\sqrt2 G\ip X v/K}
+ \le \E e^{(5/4)^2G^2/K^2}
+ =(1-2(5/4)^2/K^2)^{-1/2}=2.
+\]
+
+In $\norm X^2-m$ each positive coordinate contributes the weight
+$2^{1-j}+4^{-j}$. The sum of all subsequent weights, even extending
+the series to infinity, is $2^{1-j}+4^{-j}/3$. Thus, the earliest
+coordinate at which two sign patterns differ fixes the order of
+their lengths. Given the length, the vector is deterministic and
+nonzero. Its conditional mean equals the vector, and its largest
+conditional directional norm is
+$\norm X/\sqrt{\log2}\ge\sqrt{m/\log2}$. Neither conditional centering
+nor a uniform conditional directional bound follows from the matrix
+hypotheses.
+\end{example}
+
+\begin{example}[Rare alignment]\label{ex:rare}
+Fix a unit vector $v$ and $L\ge2$. Set $p_L=(2^{L^2}-1)^{-1}$.
+Each independent column is $Lv$ or $-Lv$ with probability $p_L/2$
+each and zero with probability $1-p_L$. At scale $1/\sqrt{\log2}$
+the square-exponential mean in direction $v$ is
+$1-p_L+p_L2^{L^2}=2$. This direction has the largest projection,
+and any smaller scale fails there. Given a nonzero length each
+column is still centered but has directional norm $L/\sqrt{\log2}$.
+
+With two columns at $x=(1,1)$ the discrepancy vanishes unless
+both are nonzero. Given both are nonzero the two possible absolute
+errors are $(2-\sqrt2)L$ and $\sqrt2 L$, equally likely. The expected
+error is $Lp_L^2$. The rare large errors rule out a uniform
+samplewise upper bound by a fixed multiple of $K\gamma(\{x\})$.
+With four columns, all coefficients one and all lengths $L$, the
+signs $(+,-,+,-)$ yield zero partial sums on both sides of the cut
+$I=\{1,2\}$ but discrepancy $2L$. This event has positive probability.
+A prescribed split may miss the whole error in \eqref{eq:path}.
+\end{example}
+
+\begin{example}[Removing a hypothesis]\label{ex:drop}
+Take $n\ge1$ and the singleton $T=\{(1,\ldots,1)/\sqrt n\}$.
+Then $\gamma(T)=\sqrt{2/\pi}$. Deterministic identical unit columns
+are independent and have directional norm $1/\sqrt{\log2}$.
+Their image length is $\sqrt n$, their diagonal length is one, and
+the error grows with $n$. This tests removal of centering. Multiplying
+all these columns by one common fair sign centers each column and
+preserves the error. This tests removal of mutual independence.
+\end{example}
+
+\begin{example}[Independence of individual levels]\label{ex:pairwise}
+In Theorem~\ref{thm:product}, independence of each $U_s$ from each
+$V_t$ does not imply independence of the tuples. We give a case in
+which the bound itself fails under that weaker condition.
+Take $S=\{0,1\}$, an integer $m\ge1$ and $L=4m$. Let $X$ be uniform
+on $\{\pm1\}^m$ and $Y$ independently uniform on $\{1,\ldots,L\}^m$.
+For fixed sign vector $x$, move a box point $y$ to $y+(-1)^{y_1}x$
+if that point belongs to the box. Otherwise leave it in place.
+Call this map $\tau_x$. With $c$ the vector whose entries all equal
+$(L+1)/2$, define
+\[
+ U_0=U_1=LX,\qquad V_0=Y-c,\qquad V_1=\tau_X(Y)-c .
+\]
+A successful move flips the parity of the first coordinate, so the
+next move returns to $y$. Hence $\tau_x$ is a permutation, and
+conditional on $X$ each $V$ level separately has the same centered
+uniform law. Every cross pair is independent. The $U$ increment is
+zero and $|\ip{V_1-V_0}{v}|\le|\ip X v|$, of directional scale at
+most two by Example~\ref{ex:iid}.
+
+Conditional on $Y$ the proposed step is a uniform sign vector, so it
+is independent of $Y$. For any such step, $L-1$ starting coordinates
+out of $L$ are allowed in each position. The success probability is
+$(1-1/L)^m\ge1-m/L=3/4$. On success
+$|C_1-C_0|=L\norm X^2=Lm$. Each $\norm{V_j}$ is at most
+$(L-1)\sqrt m/2$, whence $m_0+m_1\le3L\sqrt m$.
+Thus $\E B_S\ge\sqrt m/4$ while $S$ and the increment scale stay fixed.
+\end{example}
+
+\begin{example}[Why a countable determining set matters]\label{ex:spike}
+For a uniform outcome $\omega\in[0,1]$ and $M>0$ take the scalar
+processes $U_x=M\1_{\{x=\omega\}}$ and $V_x=M$ for $0\le x\le1$.
+They are jointly measurable and independent as families since the
+second is deterministic. Every fixed increment vanishes almost surely.
+Yet for $x=\omega$ and $y\ne\omega$ the product difference is $M^2$
+and the denominator is $3M$. All other nonzero differences give the
+same ratio. Thus extending the maximum in $B_S$ to the supremum on
+$[0,1]$ gives $M/3$ on every sample, although every fixed countable
+subset misses the spike almost surely. For the matrix process the
+continuity proved in Section~\ref{sec:cuts} rules this out.
+\end{example}
+
+\subsection{Order of the complexity term}
+For independent fair signs $\epsilon_i$ put $A_i=\epsilon_i v$
+with $v$ a fixed unit vector. Take $T$ to be the unit ball of $\R^n$.
+For each outcome the vector $x=(\epsilon_i)_i/\sqrt n$ belongs to
+this fixed set and gives lengths $\sqrt n$ and one. Thus the left
+side of \eqref{eq:main} is at least $\sqrt n-1$.
+Here $K=1/\sqrt{\log2}$ and
+$\gamma(T)=\E\norm g\le(\E\norm g^2)^{1/2}=\sqrt n$.
+This attains the order of the bound up to absolute factors as
+$n$ grows.
+
+\subsection{A sequential boundary}\label{sec:predictable}
+\begin{example}[Conditioning on the past]\label{ex:predictable}
+Let $N\ge2$ be an integer and $M=N^2$. In $\R^{NM}$ let $A_i$ for
+$1\le i\le N$ consist of independent fair signs in the $i$th block
+of $M$ coordinates, with zeros elsewhere. Take the blocks independently.
+Then $U_i=A_i/\sqrt M$ are orthonormal. With fresh independent fair
+signs $\sigma_i$ set $A_{N+1}=\sum_{i=1}^N\sigma_i U_i$.
+Given previous columns, every new column is centered and has
+deterministic length. The first $N$ lengths are $\sqrt M$ and the last
+is $\sqrt N$. For any unit $v$ the last projection has coefficients
+$\ip{U_i}{v}$ of squared sum at most one by orthonormality.
+Example~\ref{ex:iid} thus bounds all conditional directional scales
+by two.
+
+For the deterministic set
+$T=\{(-s/\sqrt M,1):s\in\{-1,1\}^N\}$, choose each sign in the
+Gaussian supremum to reinforce the last coordinate. This gives
+\[
+ \gamma(T)=\E\left[|g_{N+1}|+\frac1{\sqrt M}\sum_{i=1}^N|g_i|\right]
+    =\sqrt{2/\pi}(1+N/\sqrt M).
+\]
+On each matrix outcome take $s=\sigma$. The first $N$ terms in the
+image sum cancel $A_{N+1}$ exactly. The first $N$ diagonal coordinates
+contribute $N$ to the squared length and the last contributes $N$,
+so $\norm{Dx}=\sqrt{2N}$. Since $\gamma(T)=2\sqrt{2/\pi}$,
+conditional projection bounds at each step cannot replace mutual
+independence. The final column has been allowed to adapt its range to
+the preceding columns.
+\end{example}

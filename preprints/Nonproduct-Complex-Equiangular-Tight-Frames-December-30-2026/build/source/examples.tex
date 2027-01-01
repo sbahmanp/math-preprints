@@ -1,0 +1,149 @@
+\subsection*{Examples and the geometry of the problem}
+
+We first describe the basic concepts on small configurations. These examples are independent of the particular large-dimensional family constructed later.
+
+\subh{A line, a frame, and its angles}
+A complex line in \(\C^d\) is a one-dimensional subspace. Any nonzero vector on the line determines it; after normalizing the vector to length one, multiplying it by any complex number of modulus one leaves the line unchanged. Thus the magnitude of the inner product between unit representatives is well defined, whereas the inner product itself depends on the representatives. We use the inner product that is conjugate linear in its first argument,
+\(\langle f,g\rangle=f^*g\), where the star denotes conjugate transpose.
+The projective angle between two lines is \(\arccos\abs{\langle f,g\rangle}\), in the interval \([0,\pi/2]\). The coherence of a collection of unit vectors is the largest such inner-product magnitude over distinct column indices. Minimizing coherence maximizes the smallest projective angle.
+
+A finite \emph{frame} is a spanning collection of vectors, not necessarily an independent basis. Arrange its vectors as the columns of a matrix \(F\), the synthesis operator. The adjoint \(F^*\) gives analysis coefficients \(\langle f_j,x\rangle\) for a signal \(x\). A unit-norm frame of \(N\) vectors in dimension \(d\) is called \emph{tight} if its frame operator \(FF^*\) is a scalar multiple of the identity. Taking the trace shows that the scalar must be \(N/d\). Equivalently,
+\[
+ \sum_{j=1}^N\abs{\langle f_j,x\rangle}^2=\frac Nd\norm x^2,
+ \qquad
+ x=\frac dN\sum_{j=1}^N f_j\langle f_j,x\rangle .
+\]
+Both identities follow from \(FF^*=(N/d)I_d\). The first shows that the total coefficient energy is independent of the orientation of the signal; the second is exact reconstruction. The ratio \(N/d\) is the redundancy.
+
+An \emph{equiangular tight frame}, abbreviated ETF, is a unit-norm tight frame for which all the inner-product magnitudes between different vectors agree. The Welch bound says that for \(N>d\) the squared coherence is at least
+\[
+ \frac{N-d}{d(N-1)},
+\]
+with equality precisely for ETFs \cite[Proposition~1]{FI}. Below we give examples in which equality holds and later prove its redundancy-two specialization using rank-one orthogonal projections. Redundancy two means exactly \(N=2d\), in which case the target coherence is \(1/\sqrt{2d-1}\).
+
+\subh{Example 1: three lines in the real plane}
+Start with the three real unit vectors
+\[
+ f_1=\begin{pmatrix}1\\0\end{pmatrix},\qquad
+ f_2=\begin{pmatrix}-1/2\\ \sqrt3/2\end{pmatrix},\qquad
+ f_3=\begin{pmatrix}-1/2\\-\sqrt3/2\end{pmatrix}.
+\]
+They are the three radius vectors of a regular triangle, considered as unoriented lines passing through the origin. Each distinct pair has inner product \(-1/2\), giving coherence \(1/2\) and line angle \(60\) degrees. Their frame operator is
+\[
+ \begin{pmatrix}1&0\\0&0\end{pmatrix}
+ +\begin{pmatrix}1/4&-\sqrt3/4\\-\sqrt3/4&3/4\end{pmatrix}
+ +\begin{pmatrix}1/4&\sqrt3/4\\\sqrt3/4&3/4\end{pmatrix}
+ =\frac32 I_2.
+\]
+The configuration therefore attains the Welch bound for \(N=3,d=2\), whose squared value is \(1/4\). It furnishes a familiar geometric ETF, but its redundancy is \(3/2\), not two.
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(164,128)
+\qbezier(12,64)(82,64)(152,64)
+\qbezier(48,5.1)(82,64)(116,122.9)
+\qbezier(48,122.9)(82,64)(116,5.1)
+\put(82,64){\circle*{4}}
+\put(145,68){\(\ell_1\)}
+\put(29,116){\(\ell_2\)}
+\put(119,116){\(\ell_3\)}
+\put(84,52){\(0\)}
+\end{picture}
+\caption{Three unoriented real lines with mutual acute angles of sixty degrees. The opposite directions describe the same line; the exact representatives are given in Example 1. This elementary configuration has redundancy three halves, not redundancy two.}
+\label{fig:three-lines}
+\end{figure}
+
+\subh{Example 2: four tetrahedral lines in three real dimensions}
+Take the four vectors
+\[
+ \frac1{\sqrt3}(1,1,1)^{\mathsf T},\quad
+ \frac1{\sqrt3}(1,-1,-1)^{\mathsf T},\quad
+ \frac1{\sqrt3}(-1,1,-1)^{\mathsf T},\quad
+ \frac1{\sqrt3}(-1,-1,1)^{\mathsf T}.
+\]
+The vertices of the real tetrahedron give four lines. Each distinct inner product is \(-1/3\): the two sign differences and one sign agreement contribute \((-1-1+1)/3\). In the sum of their rank-one matrices, every diagonal is \(4/3\), and every off-diagonal is zero because each product of two different coordinates is positive twice and negative twice. Hence the frame operator is \((4/3)I_3\). This meets the Welch bound for four lines in dimension three, again at a redundancy other than two. It illustrates how a regular simplex can produce an equiangular tight frame.
+
+\subh{Example 3: four genuinely complex lines in dimension two}
+Our first worked example at exactly twice as many lines as the dimension already displays the important role of complex phases. Let \(\omega=\exp(2\pi\ii/3)\), so \(\omega^3=1\), \(1+\omega+\omega^2=0\). Define four vectors in \(\C^2\) by
+\[
+ f_0=\begin{pmatrix}1\\0\end{pmatrix},
+ \qquad
+ f_j=\begin{pmatrix}1/\sqrt3\\\sqrt{2/3}\,\omega^{j-1}\end{pmatrix},
+ \quad j=1,2,3.
+\]
+All four have norm one. The inner product of \(f_0\) with each of the others is \(1/\sqrt3\). For distinct \(j,k\in\{1,2,3\}\),
+\[
+ \langle f_j,f_k\rangle=\frac13+\frac23\omega^{k-j}
+ =\begin{cases}\ii/\sqrt3,&k-j\equiv1\pmod3,\\
+               -\ii/\sqrt3,&k-j\equiv2\pmod3.
+   \end{cases}
+\]
+The frame operator is diagonal, with both diagonal entries equal to two; the off-diagonal entries vanish since \(1+\omega+\omega^2=0\). Thus these lines attain the redundancy-two coherence \(1/\sqrt3\), and the synthesis matrix has frame operator \(2I_2\).
+
+The complex lines also admit a useful real geometric representation. For a unit vector \((a,b)^{\mathsf T}\), its rank-one projection is
+\[
+ \begin{pmatrix}|a|^2&a\cn b\\\cn a b&|b|^2\end{pmatrix}
+ =\frac12\begin{pmatrix}1+z&x-\ii y\\x+\ii y&1-z\end{pmatrix},
+ \quad
+ (x,y,z)=(2\rr(\cn a b),2\im(\cn a b),|a|^2-|b|^2).
+\]
+The real vector \((x,y,z)\) has norm one because
+\(4|a|^2|b|^2+(|a|^2-|b|^2)^2=(|a|^2+|b|^2)^2=1\).
+The four complex lines above correspond to the north pole \((0,0,1)\) and the three points
+\[
+ \left(\frac{2\sqrt2}{3}\cos\frac{2\pi(j-1)}3,
+       \frac{2\sqrt2}{3}\sin\frac{2\pi(j-1)}3,-\frac13\right),
+ \qquad j=1,2,3 .
+\]
+These four real points have pairwise dot product \(-1/3\), so again form a regular tetrahedron. Unlike Example 2, the real points now encode rank-one projections of complex lines; they are not themselves the original frame vectors. This is the familiar spherical representation of the complex projective line. The higher-dimensional version of the centered-projector geometry is proved after the main statements.
+
+The Gram matrix \(G=F^*F\) records all pairwise inner products. In this example it has the form
+\[
+ G=I_4+\frac1{\sqrt3}B,
+ \qquad
+ B=\begin{pmatrix}
+ 0&1&1&1\\1&0&\ii&-\ii\\1&-\ii&0&\ii\\1&\ii&-\ii&0
+ \end{pmatrix}.
+\]
+Here \(B\) is called the signature matrix: dividing the off-diagonal Gram entries by their common positive magnitude retains only their phases. Since \(FF^*=2I_2\), we have \(G^2=2G\); substituting the displayed formula gives \(B^2=3I_4\). Such a Hermitian matrix with zero diagonal, unit-modulus off-diagonal entries and a scalar square is a Hermitian conference matrix. This is our principal algebraic representation of an ETF of redundancy two.
+
+The matrix \(G/2\) is an orthogonal projection of rank two in four dimensions. Consequently \(I_4-G/2\) is also a projection of rank two. Its diagonal entries are \(1/2\) and it gives another ETF with Gram matrix \(2I_4-G=I_4-B/\sqrt3\), called a Naimark complement. The geometry of this operation is simply projection onto the orthogonal complementary space. This complement is not asserted to be inequivalent to the original in the small example.
+
+
+
+\subh{Why phases matter despite equal angles}
+In Figure~\ref{fig:projector-phase}, the distinct signature phases can be read directly. Even in Example 3, the triangles on the three lines indexed by \(0,1,2\) and \(0,1,3\) have different phases. For instance, the signature gives
+\[
+ B_{02}\cn{B_{12}}\cn{B_{01}}=-\ii,
+ \qquad
+ B_{03}\cn{B_{13}}\cn{B_{01}}=\ii .
+\]
+These products have opposite signs and are unchanged when individual representatives are multiplied by unit complex numbers: each rephasing enters once with its conjugate. Thus while every angle is identical, the phases of oriented triples contain additional geometric information. In this example the non-real triangle values also rule out switching to a real signature, since every product of real signature entries would be real. We will prove that these triangle invariants determine a labeled redundancy-two equiangular tight frame up to unitary equivalence.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{projector-geometry-phases.pdf}
+\caption{Two views of the exact dimension-two example.
+(a) The four rank-one projections correspond to the vertices of a
+regular tetrahedron in the Bloch-sphere representation. The vertices
+label the projections $P_j=f_jf_j^*$, not the original complex vectors.
+(b) The displayed signature matrix has unit-modulus off-diagonal
+entries, although their phases differ. Every off-diagonal Gram entry has squared modulus $1/3$. This familiar example illustrates the
+geometry and phase information; it is not a nonproduct example of
+the new family.}
+\label{fig:projector-phase}
+\end{figure}
+
+Two line arrangements are considered equivalent in this paper if one can be mapped to the other by a unitary transformation and a permutation of the lines. In terms of a chosen signature matrix, an equivalent description is simultaneous permutation of rows and columns followed by conjugation by a diagonal unitary; we call this switching equivalence. In particular the diagonal entries of that unitary describe the arbitrary choices of vector phases. Complex conjugation is not included in switching equivalence.
+
+\subh{A repeated-block example and the obstruction studied here}
+One distinction between our theorem and a generic existence theorem is the exclusion of a structural template. The preceding four-line complex example makes the template condition explicit at a small size. Partition its signature sites into the ordered pairs \((0,1)\) and \((2,3)\). The upper cross block is
+\[
+ C=\begin{pmatrix}1&1\\\ii&-\ii\end{pmatrix}
+ =\begin{pmatrix}1&0\\0&\ii\end{pmatrix}
+  \underbrace{\begin{pmatrix}1&1\\1&-1\end{pmatrix}}_{H}.
+\]
+The lower block is \(C^*\). The same Hermitian matrix \(H\) occurs in both ordered directions after multiplying the sites of the first block by the displayed phases (or applying their conjugates to switch the full signature). This is a nontrivial common off-diagonal template of shape two by two, for which the two blocks each have two sites. Thus Example 3 is an exact ETF of redundancy two, but it \emph{does not} have the nonproduct property proved later.
+
+For a larger partition into equal-sized blocks, a common template means that all off-diagonal blocks can be made scalar multiples of a single inner matrix, while diagonal blocks are unrestricted. Both row and column positions inside each block must use the same sites. The definition permits all permutations and rephasings, not just the displayed construction. This is important: a matrix that looks structurally different in one ordering could become a product-type output after a clever rearrangement. Our theorem rules out this possibility for the separated signatures it constructs. The small example above shows concretely what is being ruled out, rather than serving as an example of our new family.

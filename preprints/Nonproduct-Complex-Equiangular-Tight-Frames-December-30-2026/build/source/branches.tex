@@ -1,0 +1,64 @@
+\section{Eight solutions and sixteen switching classes}\label{sec:branches}
+
+Fix \(m\ge11\). The scalar classification in this section does not require a congruence condition on \(m\). Write \(h=1/\sqrt m\), so \(0<h<1/3\). We consider \(r=\sqrt{m/n}>0\) tending to zero. The threshold in this section can depend on \(m\).
+
+\subsection{Signs}
+The following operations preserve the equations and the switching class of the signature. The middle column lists exactly the coordinates whose signs are changed.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & Coordinates & Realization\\
+\midrule
+1 & \(y,b\) & Negate the first group coordinate\\
+2 & \(t,w\) & Negate the second group coordinate\\
+3 & \(a,b,c,w\) & Both interior factors change sign\\
+4 & \(x,y,z,t,a,b\) & \(A\) changes to \(-A\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two use alternation. The third leaves \(A\) fixed. For the fourth, swap the sheets and multiply the second sheet by \(-1\) to pass from \(\sg(A)\) to \(\sg(-A)\). In \eqref{eq:four} the first three rows are unchanged under each operation and the last row may change sign. Apply operations \(4,2,3,1\) as necessary to make \(x,t,w,b\) nonnegative in that order. No division is used, so this covers zero coordinates.
+
+\subsection{Exhausting the normalized solutions}
+For \(\abs r<1\) and fixed \(h\), all normalized roots of \(\Sc\) lie in a common compact box. The circles give \(\abs u\le1/h\) and bound \(x,y,t,b,w\) by one in modulus. On the circles \(F_0=0\) becomes
+\[
+ k'q^2+(1-h^2)k'v^2
+ = h^2t^2+(1-h^2)\big[w^2-2c(xa+yb)\big].
+\]
+Both coefficients on the left exceed \(1/2\) since \(h<1/3\). The right-hand side is at most \(h^2+3(1-h^2)\) by Cauchy--Schwarz and the circles. In particular \(\abs q,\abs v<4\).
+
+Any limit point as \(r\to0\) satisfies \(\Sc(h,0,p)=0\) and the closed sign constraints. The circles give \(t=w=1\). By \eqref{eq:side}, \(u=1/(1+h)\) or \(u=-1/(1-h)\). It is convenient to use a signed parameter \(H=\sigma h\), with \(\sigma=\pm1\), writing the scaled \(u\) for the chosen sign as \(1/(1+H)\). Indeed
+\[
+ \Sc(h,r,(x,y,q,t,\sigma u,b,\sigma v,w))=\Sc(H,r,(x,y,q,t,u,b,v,w)),
+\]
+and the physical phases on the two sides agree. In these signed coordinates, \(a_0=H/(1+H)\) satisfies \(0<\abs{a_0}<1/2\). The remaining sign constraints determine \(x,y,b\) uniquely by \eqref{eq:center}, with \(H\) in place of \(h\). To see this, \(b\ge0\) gives \(b=\sqrt{1-a_0^2}>0\), and \((1-a_0)y=xb\) with \(x\ge0\) gives \(x,y>0\) and the indicated squares. The two remaining equations yield exactly \eqref{eq:modes} at \(H\).
+
+Thus there are eight limiting roots in the scaled variables, four for each sign. They are distinct, simple and strictly positive in \(x,t,b,w\). Choose disjoint neighborhoods in which the implicit function theorem gives unique graphs of roots. For all sufficiently small \(r>0\) these graphs give eight normalized solutions, all separated by Lemma~\ref{lem:side}. No other normalized solutions exist for such \(r\). Otherwise a sequence outside the union of the neighborhoods with \(r\to0\) would have a convergent subsequence by the compact bound. Its limit would be one of the eight interior points of that union. The inverse rescaling for \(r>0\) establishes the count in the original variables.
+
+\subsection{Distinguishing the graphs without labels}
+At a limiting root the magnitudes of the imaginary parts of the squared labels on the first axis, second axis and interior are respectively \(b,0,2\abs{a_0}b\). The first is strictly largest. The strict inequalities against all other label types persist, so \eqref{eq:width} recovers \(\delta^2\) for all eight graphs. The two signs of \(H\) give different limiting values \(a_0^2\).
+
+For fixed \(H\), write \(q_0,v_0\) for the values in \eqref{eq:modes} and take derivatives at \(r=0\) with \(H\) fixed. The two circles for \(t,w\) give \(t'=w'=0\). Differentiating \(F_1=0\) and the circle for \(b\) gives \(u'=b'=0\), since terms with \(r\) explicitly in \(F_1\) are of order \(r^2\) and the \((u,b)\) block is invertible. Write \(x'=-y\theta'\), \(y'=x\theta'\). The derivative of \(F_3=0\) gives
+\[
+ \big(x(1-a_0)+yb\big)\theta'=b\big(q_0+(1-2a_0)Hv_0\big).
+\]
+Because \(b=2xy\) and \(2y^2=1+a_0\), the coefficient
+on the left is
+\(x(1-a_0)+2xy^2=2x\).
+At the outer roots \(q_0=\epsilon,v_0=0\), making the
+right side \(\epsilon b\). At the inner roots
+\(q_0=\epsilon H,v_0=\epsilon\), it is
+\(2\epsilon H(1-a_0)b=2\epsilon a_0 b\).
+Substituting these expressions into \(4xy\theta'\) gives
+\begin{equation}\label{eq:slopes}
+ \delta'=4xy\theta'=
+ \begin{cases}
+  \epsilon\,2by &\text{outer},\\
+  \epsilon\,4a_0by &\text{inner}.
+ \end{cases}
+\end{equation}
+Here \(H(1-a_0)=a_0\). All four slopes are different since \(0<2\abs{a_0}<1\). The derivatives of \(\delta^2\) are obtained by multiplying by the same nonzero number \(2a_0\). Thus graphs with the same sign of \(H\) have distinct first derivatives of \(\delta^2\) at \(r=0\), whereas graphs with different signs already have different limiting values. For each of the finitely many pairs, the invariant \(\delta^2\) therefore differs for all sufficiently small positive \(r\). Taking the smallest of the resulting positive neighborhoods distinguishes all eight simultaneously.
+
+\subsection{Complements}
+Write \(B=\sg(A)\). Its negative has a direct realization by the two translation matrices \([v]^*,-[u]^*\) from \eqref{eq:direct}. Indeed the matrices and their adjoints commute. The squared norms of the two blocks in the Gram matrix exchange and the cross product changes sign, giving \(I-B/\rho\). Their frame operator is still \(2I\). A template for \(-B\) would give one for \(B\) by negating \(H\) in \eqref{eq:template}.
+
+Moreover \(\cn B\) switches to \(-B\). Negate both group coordinates in \(\cn B\), swap the sheets and multiply the second sheet by \(-1\). This uses \(A(-x)=\cn{A(x)}\). If an original signature switched to a negative one, the induced bijection to the corresponding original would therefore conjugate the triple products. The invariant \eqref{eq:width} first forces the same graph for the phases. Lemma~\ref{lem:recover} then forbids conjugation. For two signatures before taking complements, the invariant likewise forces the same graph; Lemma~\ref{lem:recover} then gives precisely the two tournament isomorphisms. Negating both signatures does not change the equivalence question. The sign normalization already covers all solutions. This completes the proof of Theorem~\ref{thm:eight}.

@@ -1,0 +1,135 @@
+\section{Illustrations on finite distributions}\label{app:diagnostics}
+
+These examples illustrate the cut calculation, the cost of correcting
+a selection, and independence of individual levels. The finite sums
+below can be evaluated by direct enumeration; the proof of the main
+results does not rely on these computations.
+
+\subsection{Averaging over cuts with small denominators}
+Take $n=4$, $m=3$ and $T=\{0,x,y\}$ with
+\[
+ x=(2,-1,2,-2),\qquad y=(3,-2,1,-4).
+\]
+The identity $2\max(|r|,|s|)=|r+s|+|r-s|$ and the two squared lengths
+$\norm{x+y}^2=79$, $\norm{x-y}^2=7$ give
+$\gamma(T)=(\sqrt{79}+\sqrt7)/\sqrt{2\pi}$.
+For each column use the encoded law in Example~\ref{ex:encode}, the
+rare law in Example~\ref{ex:rare} with $L=3$ and $v=(3,4,0)/5$, or
+alternate the two starting with the encoded law. Draw the columns
+independently.
+
+Write $B=B_T^0(I)$ for the statistic in \eqref{eq:path}. The first
+numerical column after the outcome count gives the expected maximum
+error. The next takes the root mean square of $B$ over both the
+matrix and the cut. The last chooses a single cut with largest root
+mean square over matrices. In the last column the choice is made
+outside the expectation.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Law & Outcomes & $\E\sup_{t\in T}|Z_t|$ & $(\E\Ec B^2)^{1/2}$
+ & $\max_I(\E B^2)^{1/2}$\\
+\midrule
+Encoded &4096 &3.3449650119 &1.7666923973 &2.1518209724\\
+Rare &81 &0.0001375675 &0.0121661089 &0.0145630431\\
+Mixed &576 &1.5397550177 &0.8087571699 &1.1420897432\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The three laws have $8^4,3^4,8^2 3^2$ possible matrices, respectively.
+To evaluate the table, enumerate the $16$ cuts and the two
+nonzero points for every possible matrix. Assign to each matrix the
+product of its column probabilities, and weight every cut by $1/16$.
+Scaling each vector by $40$ gives integer coordinates for evaluating
+the squared norms and inner products; the column probabilities
+are rational.
+For each nonzero test point $t$ set
+$H_t=2(\norm{U_t}^2+\norm{V_t}^2)$, which depends on the cut.
+The identity $\Ec H_t=a_t^2+d_t^2$ from Section~\ref{sec:cuts}
+and Cauchy--Schwarz on $(C_t/\sqrt{H_t})\sqrt{H_t}$ imply
+\[
+ \frac{(a_t^2-d_t^2)^2}{a_t^2+d_t^2}
+ \le16\Ec\frac{C_t^2}{H_t}.
+\]
+When $H_t=0$ the product $C_t$ vanishes. This inequality involves
+only rational quantities. Since $m_t^2\le H_t$, the right side is at
+most $16\Ec B^2$. The remaining quantities in the table can be
+enclosed by bounding each square root. For a rational $r\ge0$,
+choose nonnegative rational bounds $l,u$ with $l^2\le r\le u^2$.
+Propagate the intervals through addition, division by positive quantities,
+and maxima, handling zero denominators by the stated convention.
+Both endpoints of the resulting enclosures round to the displayed
+decimals.
+
+\subsection{The size of a correction can grow with the width}
+For an integer $k\ge4$ define
+\[
+ N=4k,\qquad q=\tanh(k\log 2),\qquad
+ a=\sqrt{2k\log2/q},\qquad b=aq/2.
+\]
+Use independent fair signs $\epsilon_i$, $0\le i\le N$, and let
+$U_x=\sum_{i=0}^N a\epsilon_i x_i/\sqrt N$ for $x\in\R^{N+1}$.
+Each scalar column has directional subgaussian norm
+$a/\sqrt{N\log 2}=1/\sqrt{2q}<1$. Let $t=(\sqrt N,0,\ldots,0)$
+and take the cell consisting of $t$ and all $t+(0,s/\sqrt N)$
+for $s\in\{-1,1\}^N$. Its diameter is two, attained by opposite
+sign choices. After translating by $-t$, maximizing the Gaussian
+functional gives $\sum_{i=1}^N |g_i|/\sqrt N$, so its signed width
+is $\sqrt{2N/\pi}$.
+
+The value at $t$ is $a\epsilon_0$. With $s_i=-\epsilon_0\epsilon_i$
+the additional sum is $-a\epsilon_0$, giving a least-norm output of
+zero. The selected displacement $Z=-a\epsilon_0$ has mean zero
+but magnitude $a$. For any proposed residual $W$,
+\[
+ \E|Z-W|\ge a-\E|W|\ge a-\sqrt{\log2}\norm W_{\psi_2}.
+\]
+Indeed, Jensen's inequality at any admissible scale $r$ gives
+$e^{(\E|W|)^2/r^2}\le\E e^{W^2/r^2}\le2$. Since $a$ grows like
+$\sqrt N$, keeping the residual norm bounded requires a displacement
+of order at least the width, even in one output dimension.
+
+We can compute the mixture explicitly for this scalar input.
+Completing the square gives \eqref{eq:offset} with $M=e^{a^2}$.
+Let $L_u$ be the kernel of Section~\ref{sec:selection}. Then
+\[
+ f(u)=\E L_u(Z)=e^{-u^2}\cosh(au),\qquad
+ (\log f)'(u)=-2u+a\tanh(au).
+\]
+On $u>0$ the derivative vanishes at $b$ because $ab=k\log2$ and
+$\tanh(ab)=q=2b/a$. This is the unique positive maximum since
+$\tanh z/z$ decreases for $z>0$. Indeed $\tanh z$ is strictly
+concave there with value zero at the origin. Thus, the derivative
+changes from positive to negative at $b$. By symmetry both $\pm b$
+maximize $f$. Put $J_*=f(b)$. For every finite prior $\pi$,
+\[
+ \E\log H_\pi(Z)\le\log\E H_\pi(Z)
+      =\log\left(1+\int f(u)\,d\pi(u)\right)\le\log(1+J_*).
+\]
+The equal mixture on $\{\pm b\}$ gives $H_\pi(Z)=1+J_*$ identically
+and attains this bound. At $z=a$ the mean is
+$B(a)=b e^{-b^2}\sinh(ab)/(1+J_*)=bqJ_* /(1+J_*)$.
+At $z=-a$ the sign reverses. Hence
+\[
+ |Z-2B(Z)|=a\left(1-\frac{q^2J_*}{1+J_*}\right).
+\]
+For example, at $k=64$, evaluating these expressions numerically
+gives $J_*\approx2.15\cdot10^9$ and residual magnitude
+$4.39\cdot10^{-9}$. The bound in every direction follows
+from Lemma~\ref{lem:repair}, not from the numerical example.
+
+\subsection{Counting successful moves}
+For Example~\ref{ex:pairwise}, consider $m=1,2,3,4$.
+The map is an involution for each fixed sign vector. For each
+proposed step, each coordinate has $L-1$ admissible starting
+positions out of $L$. The step is independent of the starting
+point, so the fraction of successful cases for these four dimensions is
+\[
+ \frac68,\qquad \frac{196}{256},\qquad
+ \frac{10648}{13824},\qquad \frac{810000}{1048576}.
+\]
+These counts agree with $[2(L-1)]^m$ successes among $(2L)^m$
+possibilities, where $L=4m$.
+

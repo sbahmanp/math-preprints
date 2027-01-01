@@ -1,0 +1,93 @@
+\section{Applications of the construction}\label{sec:signal-applications}
+
+The existence result provides a deterministic family of optimal line packings and signal dictionaries. The recovery result gives a way to distinguish configurations that have the same pairwise angles. This distinction matters whenever a signal processing operation depends on three or more vectors at a time. We explain some consequences below. The basic formulas for tight frames, coherence and erasures are standard; the contribution here is to make these properties available for the new family and to identify what the particular construction does and does not provide. The connection between Grassmannian packings, coding and communication is developed in \cite{SH}.
+
+\subsection{Optimal geometric separation and identifying signals}
+For distinct lines represented by unit vectors \(f_i,f_j\), their distance in the chordal metric is
+\[
+ d_{\mathrm{ch}}(f_i,f_j)=\sqrt{1-\abs{\langle f_i,f_j\rangle}^2}.
+\]
+This is the sine of the acute angle between the lines. By the Welch bound from \secs{sec:main}, the constructed \(2d\) lines in \(\C^d\) maximize the minimum of these distances among configurations of the same size. Indeed, all their pairwise distances equal \(\sqrt{1-1/(2d-1)}\). The construction shows that optimal separation is compatible with structural diversity: the signatures can be inequivalent even though these distances agree.
+
+For a simple signal identification problem, suppose a transmitted vector is \(z=c f_j+e\), where \(j\) is unknown, \(c\ne0\) is an unknown complex amplitude, and \(e\) is an additive disturbance. A receiver compares the magnitudes of \(\langle f_i,z\rangle\) for all \(i\). Put \(\mu=1/\sqrt{2d-1}\). The triangle inequality and Cauchy--Schwarz give
+\begin{align*}
+ \abs{\langle f_j,z\rangle}&\ge\abs c-\norm e,\\
+ \abs{\langle f_i,z\rangle}&\le\mu\abs c+\norm e\qquad(i\ne j).
+\end{align*}
+The first inequality says that the intended vector gives a large response; the second bounds the false responses caused by other vectors. If \(2\norm e<(1-\mu)\abs c\), the intended response is strictly larger than every false response, so the receiver identifies \(j\) correctly. The same guarantee holds for any unit-norm ETF of redundancy two. It illustrates why low coherence matters for matching signals or codewords. It does not establish an error rate for a particular communication channel.
+
+\subsection{Reconstruction from redundant coefficients and erasures}
+Let \(F=[f_1\ \cdots\ f_{2d}]\) be the synthesis matrix of a frame constructed in Theorem~\ref{thm:general}. Tightness gives the analysis and reconstruction formulas
+\[
+ \norm{F^*z}^2=2\norm z^2,\qquad z=\tfrac12 F(F^*z).
+\]
+Thus the analysis records twice as many coefficients as the dimension of the signal, but their total squared magnitude is exactly twice the signal energy. If the recorded coefficients are perturbed by a vector \(\eta\), reconstruction with the same formula gives \(\widehat z-z=F\eta/2\). Since \(FF^*=2I\), we have \(\norm{F}_{2\to2}=\sqrt2\) and consequently \(\norm{\widehat z-z}\le\norm\eta/\sqrt2\). This is a deterministic bound for additive coefficient noise.
+
+Suppose instead that the indices in a set \(T\) of coefficients are lost, and let \(F_T\) denote the matrix of the corresponding columns. With the lost coefficients set to zero, the reconstructed signal is
+\[
+ \widehat z=\tfrac12\sum_{i\notin T}f_i f_i^*z
+ =z-\tfrac12 F_TF_T^*z.
+\]
+The worst relative reconstruction error, over all nonzero signals, is therefore one half of the largest eigenvalue of the Gram matrix \(F_T^*F_T\). The nonzero eigenvalues of \(F_TF_T^*\) and \(F_T^*F_T\) agree because both are the squares of the nonzero singular values of \(F_T\). For one lost coefficient, the error is \(1/2\). For two, the small Gram matrix has eigenvalues \(1\pm\mu\), so the error is \((1+\mu)/2\), independent of which pair is lost. These are the standard one- and two-erasure properties of ETFs; see \cite{BP}.
+
+When the lost indices are known, one may instead reconstruct using the frame operator of the surviving vectors. That operator is \(2I-F_TF_T^*\). The estimate proved below for any set of \(k\ge1\) columns gives
+\[
+ \lambda_{\min}(2I-F_TF_T^*)\ge1-(k-1)\mu.
+\]
+If this lower bound is positive, the surviving vectors still span the signal space. For example, if the surviving analysis coefficients are exact, applying the inverse of this operator to the corresponding sum of coefficient-weighted columns recovers the original signal. This is a sufficient condition, not a necessary condition, for recovery after known losses. The analysis of more extensive erasures depends on the spectra of subframes, rather than solely on the common coherence.
+
+\subsection{Sparse synthesis and the role of triangle phases}\label{sec:triple-app}
+For a coefficient vector \(v\) indexed by \(T\) with \(k=\abs T\ge1\), the Gram identity \eqref{eq:gram} gives
+\begin{align*}
+ \abs{\norm{F_Tv}^2-\norm v^2}
+ &\le\mu\sum_{i\ne j}\abs{v_i}\abs{v_j}\\
+ &=\mu\left[\left(\sum_i\abs{v_i}\right)^2-\norm v^2\right]\\
+ &\le(k-1)\mu\norm v^2.
+\end{align*}
+The first line bounds the contribution of every cross term in the quadratic form by its magnitude. The final line uses Cauchy--Schwarz on the \(k\) components. Equivalently,
+\begin{equation}\label{eq:coherence-rip-app}
+ (1-(k-1)\mu)\norm v^2\le\norm{F_Tv}^2
+ \le(1+(k-1)\mu)\norm v^2.
+\end{equation}
+This is the familiar coherence estimate for the restricted isometry property. It proves the eigenvalue bound used for known erasures, and yields a simple sparse uniqueness statement: if \((2s-1)\mu<1\), two different coefficient vectors supported on at most \(s\) atoms cannot synthesize the same signal. Their difference would have support at most \(2s\), whereas the lower bound in \eqref{eq:coherence-rip-app} would make the image of any such nonzero difference nonzero. For a fixed tolerance \(0<\delta<1\), the coherence estimate
+ensures restricted isometry when \((k-1)\mu\le\delta\), or
+\(k\le1+\delta\sqrt{2d-1}\), because \(\mu=1/\sqrt{2d-1}\).
+This is a range of sparsities proportional to the square root of
+the dimension. It does not resolve whether these frames have restricted isometry at larger sparsity, or whether a particular algorithm recovers sparse coefficients at a larger scale. Coherence-based conditions for sparse approximation algorithms are discussed in \cite{Tro}.
+
+The triangle phase from the geometric discussion in \secs{sec:main} shows precisely what the pairwise estimate discards. For a set \(T=\{i,j,k\}\) of three sites, write \(B_T\) for the corresponding signature submatrix. Its characteristic polynomial is
+\begin{equation}\label{eq:triple-spectrum}
+ \det(\lambda I_3-B_T)=\lambda^3-3\lambda-2\rr\tau(i,j,k).
+\end{equation}
+To verify this, the diagonal of \(B_T\) vanishes, its three pairs of off-diagonal entries have product one, and its determinant is the sum of the two cyclic products of three entries. These two products are complex conjugates; their sum is \(2\rr\tau\). Expansion of the determinant of \(\lambda I_3-B_T\) gives the displayed cubic. Consequently the three eigenvalues of \(F_T^*F_T\) are obtained by adding one to \(\mu\) times each root of that cubic. This is an exact identity for any ETF in the stated normalization. It relates three-site erasures and sparse submatrix conditioning to the same geometric invariant that appeared in our nonproduct proof.
+
+\begin{example}[A three-dimensional analogy]
+Take any real number \(q\) with \(0<q<1/2\). Consider two triples of unit vectors with Gram matrices
+\[
+ G_+=I_3+q(J_3-I_3),\qquad G_-=I_3-q(J_3-I_3).
+\]
+Both matrices are positive definite, as their eigenvalues are respectively \(1+2q,1-q,1-q\) and \(1-2q,1+q,1+q\). Each can therefore be realized as the Gram matrix of three unit vectors in \(\R^3\), by taking the columns of its positive square root. Both triples have the same pairwise line angles: every off-diagonal entry has magnitude \(q\). However, their cyclic products have opposite signs. The second triple has a smaller least Gram eigenvalue, while the first has a larger greatest eigenvalue. Thus the behavior of a group of three vectors need not be determined by the pairwise angles. These triples are illustrations of the cubic identity, not instances of the nonproduct ETF family or of the main existence theorem.
+\end{example}
+
+A direct application of our family is therefore to compare inequivalent dictionaries at fixed redundancy and fixed coherence. Their spectral behavior can be studied without confounding differences in these two common design parameters. Equation~\eqref{eq:triple-spectrum} is a starting point for this comparison, not a claim that every two inequivalent signatures have different three-site spectra or different practical performance.
+
+\subsection{Computational representation and a phase retrieval limitation}
+The translation structure permits analysis and synthesis without storing all the columns in a dense matrix. In a cyclic case, storing the two length-\(d\) generators specifies both circulant matrices \([u],[v]\). Each analysis or synthesis operation is a pair of cyclic convolutions and can be evaluated using the discrete Fourier transform (with a fast Fourier transform implementation if appropriate). For a general product group use its character transform. Moreover, Proposition~\ref{prop:direct} describes the generators by just nine spectral projection classes; no dense matrix eigendecomposition is needed for their mathematical definition. This is an exact representation, not a measured runtime or hardware performance result.
+
+A different problem is complex phase retrieval, which asks whether the intensity measurements \(\abs{\langle f_i,z\rangle}^2\) determine every unknown complex signal \(z\) up to a common unit phase; see \cite{BCMN}. A small coherence and exact tightness do not suffice by themselves. In fact the specific spectral structure of our construction gives the following obstruction.
+
+\begin{proposition}[Failure of unrestricted complex phase retrieval]\label{prop:phase-obstruction}
+If \(d>9\), the frame in Proposition~\ref{prop:direct} does not identify every complex signal from its intensities, even up to a common phase. In particular, two orthogonal unit signals give exactly the same intensity measurements. The same conclusion holds for the two-generator realization of its Naimark complement in \secs{sec:branches}.
+\end{proposition}
+\begin{proof}
+On the group \(U\times V\), the \(d\) normalized characters form an orthonormal basis. Each lies in exactly one of the nine tensor projection spaces in Proposition~\ref{prop:direct}. Since there are more than nine characters, two distinct normalized characters belong to the same space. Denote them by \(g_1,g_2\) and its index by \((\epsilon,\eta)\).
+
+Both are eigenvectors of \([u]^*\) and \([v]^*\), with eigenvalues equal to the conjugates of their respective generator coefficients in \eqref{eq:direct}. Every entry of each normalized character has modulus \(1/\sqrt d\). It follows that the intensity vectors on the first translate family, respectively the second translate family, are constant with entries
+\[
+ \frac{1+a_{\epsilon\eta}}{d},\qquad
+ \frac{1-a_{\epsilon\eta}}{d}.
+\]
+These expressions are the same for \(g_1\) and \(g_2\), although \(g_1\) and \(g_2\) are orthogonal, hence not related by a common phase. For the complement, \secs{sec:branches} exchanges the generator adjoints and negates one of them; this merely exchanges the two constant intensity values. Thus that realization has the same obstruction.
+\end{proof}
+
+The obstruction applies to the present translation model and its complements. Rephasing or permuting columns does not change intensity distinguishability, and a left unitary transformation merely changes the coordinates of the two ambiguous signals. The general lower bound of Heinosaari, Mazzarella and Wolf \cite{HMW}, stated in phase retrieval notation in \cite[Eq.~(3)]{BCMN}, already excludes injectivity from \(2d\) intensity measurements when \(d>9\): the minimum number is at least \(4d-2\alpha(d-1)-3>2d\), where \(\alpha(k)\) counts the ones in the binary expansion of \(k\). The additional information here is the explicit orthogonal-character ambiguity and its connection to the spectral projection spaces. This gives a reason to add a different class of measurement vectors if amplitude-only sensing is the objective. The question of designing such measurements without discarding the useful geometry of the frame leads to the future directions below.

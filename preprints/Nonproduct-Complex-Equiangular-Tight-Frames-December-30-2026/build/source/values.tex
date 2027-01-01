@@ -1,0 +1,41 @@
+\subsection{The two generators in nine rows}\label{sec:nine}
+For \(j\in\Z_{497}\), look up the row with the two character values of \(j\). The row gives \(u(j),v(j)\) in the convention of \eqref{eq:direct}. Use \(j=i-k\) for the entry in row \(i\), column \(k\) of either circulant. The count is the number of residues in that row. The entries are rounded to ten decimal places.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}rrr@{\quad}rrrr@{}}
+\toprule
+\(\chi_7\)&\(\chi_{71}\)&Count&\(\rr u\)&\(\im u\)&\(\rr v\)&\(\im v\)\\
+\midrule
+% BEGIN generators
+0&0&1&0.9230540228&0.0000000000&-0.2611796287&0.0424352101\\
+0&1&35&0.0017633220&0.0173045353&0.0109537705&-0.0245399340\\
+0&-1&35&0.0017633220&-0.0173045353&0.0088815402&0.0243063565\\
+1&0&3&0.0102195428&-0.0020059790&0.1092445327&-0.0595848614\\
+1&1&105&-0.0162277135&0.0060943410&-0.0422031797&-0.0158722814\\
+1&-1&105&0.0171735366&-0.0022943494&0.0397298486&0.0084933065\\
+-1&0&3&0.0102195428&0.0020059790&0.1135622131&0.0578368621\\
+-1&1&105&0.0171735366&0.0022943494&0.0397288218&-0.0101795912\\
+-1&-1&105&-0.0162277135&-0.0060943410&-0.0425935529&0.0175135634\\
+% END generators
+\bottomrule
+\end{tabular}
+\end{center}
+
+The table gives rounded values only; the generators themselves are defined exactly by the root and \eqref{eq:direct}. To reproduce the table with rigorous error bounds, propagate intervals from the integer iteration described above through the nine spectral coefficients and projections.
+
+At the trial point of \eqref{eq:compute}, take each coordinate with the error radius in that equation. For real quantities with centers \(x,y\) and nonnegative radii \(r,s\), use the summed radius for sums and differences, and radius \(\abs{x}s+\abs{y}r+rs\) about \(xy\) for products. When \(x>r\), a reciprocal has radius \(r/(x(x-r))\) about \(1/x\). For a square root, first verify that \(x-r\ge0\). Take \(l=\lfloor 10^{90}\sqrt{x}\rfloor/10^{90}>0\) by integer square root. A radius about \(l\) is \(r/l+10^{-90}\), by rationalizing the difference of the roots. All these rules use rational arithmetic.
+
+Use the trial vector with \(Q=10^{64}\) and five integer iterations as specified above. In this calculation the second coefficient in \eqref{eq:direct} can equivalently be evaluated as \(\sqrt{1-a_{\epsilon\eta}}\,b_{\epsilon\eta}/\abs{b_{\epsilon\eta}}\), since \(\abs{b_{\epsilon\eta}}^2=1-a_{\epsilon\eta}^2\). For clarity, the one-factor interpolation of spectral values \(c_0,c_+,c_-\) at a difference \(j\) in the additive group of \(\F_q\) is
+\[
+ \frac{c_0}{q}
+ +\frac{c_++c_-}{2}\left(\dd_0(j)-\frac1q\right)
+ +\frac{c_+-c_-}{2}\frac{\ii\chi_q(j)}{\sqrt q}.
+\]
+Apply this formula first for \(q=71\), for each fixed first spectral index, and then for \(q=7\). Propagating the rational radii for the real and imaginary coordinates in this order yields
+\[
+ \max_{1\le k\le36}\bigl(\abs{c_k-d_k}+r_k\bigr)
+ \le 49940\cdot10^{-15}<\tfrac12\cdot10^{-10},
+\]
+where \(c_k,r_k\) are the resulting interval centers and radii and \(d_k\) the corresponding printed decimals. This verifies all the ten-place roundings in the table. The distinct rounded pairs, with disjoint error intervals, show that each generator takes exactly nine values.

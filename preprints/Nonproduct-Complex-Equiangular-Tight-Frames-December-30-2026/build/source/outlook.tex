@@ -1,0 +1,40 @@
+\section{Limitations and future research}\label{sec:outlook}
+
+\subh{Unrestricted redundancy two}
+Fallon and Iverson's question for every \(d\), and the two-circulant conjecture of Iverson, Jasper and Mixon, remain open here. Even for two distinct primes the theorem treats only the pair of residue classes \(3,3\bmod4\), with the larger prime sufficiently large. For a character at \(1\bmod4\), the quadratic core is real symmetric. The label conjugation and the list of coefficients surviving the real part in \eqref{eq:expand} change. A separate compatibility test is needed before applying the boundary method.
+
+\subh{Input symmetry}
+Can the construction and the recovery theorem be transferred to arbitrary doubly regular tournaments? Their signed adjacency matrices satisfy the multiplication table \eqref{eq:table} after multiplication by \(\ii\). For the equivalence problem one must account for reversal of a tournament that need not be isomorphic to its converse. For abelian kernels negation already supplies that isomorphism.
+
+\subh{Solution counts}
+Determine the normalized solution count and switching classes at fixed \(m=3,7\), and along sequences with \(m/n\) tending to a positive limit. At \(m=3\) the first axial label occurs only once in a row on its own sheet, so the repetition proof of Lemma~\ref{lem:intrinsic} needs a replacement. At \(m=7\) the negative choice of signed height can have \(2\abs{a_0}>1\), defeating the strict maximum argument of \secs{sec:branches}.
+
+\subh{Finite certificates}
+An effective threshold in Theorem~\ref{thm:uniform} would make the remaining finite parameter set explicit. One possible route is to cover compact portions of the boundary by rational boxes on which Newton maps are contractions, using the divided quantities in Lemma~\ref{lem:corner} near the exceptional directions. The exact certificate for orders \(7\) and \(71\) in Appendix~\ref{sec:cert} illustrates how to verify an individual finite parameter pair.
+
+\subh{Other products and general equivalence}
+The obstruction leaves open multiplication rules with several off-diagonal templates or different row and column enumerations. It is also natural to ask which of the resulting points lie on positive-dimensional families of inequivalent ETFs after removing the four-phase restriction. Local simplicity of the scaled equations alone does not answer this question.
+
+\subh{A quantitative version of the structural obstruction}
+Theorem~\ref{thm:general} excludes an exact common off-diagonal template. For a fixed dimension, one can ask how far its signature lies from all signatures with such a template. To make this question precise, let \(\mathcal T_d\) be the set of Hermitian hollow matrices of order \(2d\) with unit-modulus off-diagonal entries that admit a nontrivial template, with \(M,N>1\), in the sense of Definition~\ref{def:template}. This set is compact: there are finitely many block sizes and enumerations, and for each, the unit phases, template entries and unrestricted diagonal blocks range over compact sets subject to closed equalities. Hence for each separated signature \(B\), the quantity
+\[
+ \Delta(B)=\inf_{C\in\mathcal T_d}\max_{i,j}\abs{B_{ij}-C_{ij}}
+\]
+is strictly positive. This is a qualitative consequence at fixed dimension, not a uniform lower bound. Along a growing family, some label differences can approach zero, and this compactness argument gives no uniform positive lower bound. A natural problem is to determine its correct scale in terms of the phase separation margins \eqref{eq:triples}--\eqref{eq:squares}, and to give a procedure that detects approximate templates from imperfect Gram data. A solution would turn the exact structural rigidity theorem into a stability theorem and would help distinguish different constructions numerically even when their entries are rounded.
+
+\subh{Subframe spectra beyond pairwise geometry}
+Section~\ref{sec:triple-app} shows that triangle phases determine each three-site Gram spectrum. For larger supports, closed products along longer cycles enter the characteristic polynomial. Can the tensor structure of \eqref{eq:A} classify the possible spectra of subsets with prescribed location patterns, such as a row, a column, a rectangle or a union of several axes in the product group? A structural result of this kind could identify exactly which patterns cause near-linear dependencies, rather than merely improve a coherence constant. It could also establish bounds for worst-case erasure sets and sparsity ranges beyond those immediately guaranteed by \eqref{eq:coherence-rip-app}.
+
+There is a complementary statistical question, where one samples a subset of columns. Haikin, Zamir and Gavish \cite{HZG} observed a common MANOVA spectral law for several deterministic tight frames. Kunisky \cite{Kun} established a general limiting law under suitable conditions and also gave criteria for convergence at a spectral edge. Thus a further demonstration of the bulk limiting law alone would not be the principal goal here. Instead, use our exact signature and tournament invariants to ask whether inequivalent frames with the same coherence differ in the fluctuations, extreme eigenvalues or behavior under dependent erasures (for example, when whole rows of locations disappear together). Such differences, if proved, would identify information beyond the limiting distribution that matters for reconstruction.
+
+\subh{Breaking the ambiguity in intensity measurements}
+Proposition~\ref{prop:phase-obstruction} identifies a concrete obstacle to unrestricted phase retrieval: characters in the same spectral projection space have identical intensity profiles. A first goal is to classify all signal pairs that give identical profiles, not just character pairs. A second goal is to characterize supplementary measurements that separate those pairs. An extension that is injective up to phase must distinguish distinct character pairs within each of the nine spectral spaces. Doing so may still leave ambiguities between general linear combinations of characters. A stronger target is an explicit extension whose intensity map \(\mathcal I\) is injective up to global phase and satisfies a stability bound on unit signals. More precisely, for \(\norm z=\norm w=1\), seek a constant \(c>0\) such that
+\[
+ \norm{\mathcal I(z)-\mathcal I(w)}\ge c\min_{|a|=1}\norm{z-aw}.
+\]
+Here \(\mathcal I(z)\) is the vector of squared inner-product magnitudes for the extended measurements. The right side is the distance between the two signals modulo global phase. This should be investigated with the number and structure of the additional measurements treated as genuine design variables, rather than assumed to be harmless modifications of the original ETF.
+
+\subh{A broader algebraic mechanism}
+The construction starts with commuting matrix algebras, each with a short multiplication table, and derives only a few polynomial equations for the phases. A broader question is which finite commutative matrix algebras with disjoint entry supports admit the same strategy. In particular, one can seek additional factors or mixtures of real symmetric and imaginary alternating kernels. The initial steps would be to derive each multiplication table, list the linearly independent real tensors that remain after taking the real part of the square of the candidate signature, and determine whether the resulting phase system has regular separated zeros. Then the analogues of our switching invariants must be derived; a successful square identity by itself would not prove absence of a product representation. This program would seek new families rather than minor improvements to the threshold of Theorem~\ref{thm:uniform}.
+
+These directions are open research questions. Their practical significance would depend on proving additional statements about the relevant measurement or reconstruction models. The present results establish a class of optimal line packings, a precise obstruction to a common block template, and a way to recover the input combinatorial geometry. They therefore supply concrete objects on which these questions can be studied.

@@ -1,0 +1,91 @@
+\section{Resolving the intersection and proving uniformity}\label{sec:uniform}
+
+The preceding lemmas treat \(hr=0\) away from \(h=r=0\). At the intersection the outer root with \(q=1\) has \(x=y=1/\sqrt2\), so that \(\delta=0\). Several of the strict inequalities used to separate the labels become equalities there. To retain the direction of approach write
+\begin{equation}\label{eq:radius}
+ \ell=h+r,\qquad h=\ell(1-s),\qquad r=\ell s,\qquad 0\le s\le1 .
+\end{equation}
+The new coordinate \(s\) describes the direction of approach and remains free at \(\ell=0\). It suffices to prove existence in neighborhoods of these boundary directions for which \(h,r>0\).
+
+\begin{lemma}\label{lem:corner}
+For each \(0\le s_0\le1\), all \((\ell,s)\) sufficiently near \((0,s_0)\) with \(h,r>0\) admit a solution with separated labels.
+\end{lemma}
+\begin{proof}
+For both roots used below, the limiting physical point has
+\[
+ x=y=X=1/\sqrt2,\quad z=a=c=0,\quad t=b=w=1,\qquad u=1.
+\]
+Consequently \eqref{eq:window} and the first alternative of \eqref{eq:gap} hold strictly. Also \(y,u>0\) and \(\abs{rv}<4xyu\) persist. For \(h>0\) the last inequality gives \(\abs c<4xya\). If we obtain the tests \eqref{eq:divided} with \(e>0\) and \(P>0\), Lemma~\ref{lem:drift} gives
+\[
+ \lambda>0,\qquad b\delta=\lambda+2xya>0,\qquad
+ \mu=\lambda+4xya>\abs c .
+\]
+This supplies \eqref{eq:jump} and \eqref{eq:short}. For \eqref{eq:cross}, divide the linear forms by \(\ell\), so that the three relevant coordinates are
+\begin{equation}\label{eq:radialtest}
+ z/\ell=sq,\qquad a/\ell=(1-s)u,\qquad c/\ell=(1-s)rv .
+\end{equation}
+Again \(ac\) in the second factor retains its physical value.
+
+\subh{Outer root}
+Use the simple root \((q,v)=(1,0)\) at \(h=r=0\) and its local graph. Take \(e=r,\ Q=q,\ V=hv\). At the limit \(Q=1,\ V=0,\ R=2,\ P=4X\), so the divided tests are strict. Substitution of \eqref{eq:radialtest} into \eqref{eq:cross} leaves just
+\[
+ s_0^2\ne(1-s_0)^2,\qquad s_0^2\ne4(1-s_0)^2.
+\]
+This works except at \(s_0=1/2,2/3\).
+
+\subh{Inner root}
+For each of the two exceptional directions in the outer-root calculation, take the simple root \((q,v)=(0,1)\). The three normalized coordinates in \eqref{eq:radialtest} now tend to \(0,1-s_0,0\), so \eqref{eq:cross} holds after division. However, the previous choices of \(Q,V\) both vanish at the limit. We therefore divide both physical coordinates by an additional factor of \(\ell\), using the equations to express the divided quantities without a singular denominator.
+
+In the notation of \eqref{eq:scaled} put
+\begin{align*}
+ U_1&=-ksrx^2+srh^2y^2-2d'(1-s)u(zc+tw),\\
+ D_2&=2d'uk'v,\\
+ U_2&=-2d'xsq-U_1W-2d'sv(kxu-hyb)+2d'(1-s)utw .
+\end{align*}
+The fourth circle gives \(c^2+w^2=1\).
+Rearranging \(F_1=0\) therefore gives
+\[
+ d'G=-kr^2x^2+r^2h^2y^2-2d'a(zc+tw)=\ell U_1,
+\]
+using \(r=\ell s\) and \(a=\ell(1-s)u\).
+In \(d'F_2=0\), replace \(d'G\) by \(\ell U_1\).
+The term \(2d'uk'qv\) then equals
+\[
+ -2d'rxq-\ell U_1W-2d'rv(kxu-hyb)+2d'uh tw.
+\]
+Since \(h=\ell(1-s)\), this is precisely \(\ell U_2\);
+the left side is \(D_2q\). Since \(D_2\) tends to \(2\), take
+\[
+ e=\ell r/D_2,\qquad Q=U_2,\qquad V=D_2(1-s)v.
+\]
+These satisfy \(z=eQ,\ c=eV\), and \(e>0\) at the interior points in question. Their limiting values give
+\[
+ Q=2(1-s_0-s_0X),\qquad V=2(1-s_0),\qquad R=2,\qquad
+ P=4X(Q+V).
+\]
+In particular
+\[
+\begin{array}{c|cc}
+ s_0&Q/V&P/(RV)\\ \hline
+ 1/2&1-X&4X-1\\
+ 2/3&1-2X&4X-2
+\end{array}
+\]
+and \(7/10<X<71/100\) proves \(P>0\) and all strict tests in \eqref{eq:divided}. In each case the quantities compared are continuous on the local graph, including at the limiting point. Thus a whole relative neighborhood works.
+\end{proof}
+
+\begin{proposition}[Uniform phase solvability]\label{prop:compact}
+There exists \(N_0\) such that the four circles and \eqref{eq:four} have a separated solution for all integers \(m\le n\), \(n>N_0\), with \(m=3\) or \(m\ge7\).
+\end{proposition}
+\begin{proof}
+Use the compact subset of \([0,2]\times[0,1]\) in the \((\ell,s)\) plane defined by
+\[
+ h\in[0,2/5]\cup[1/2,3/5],\qquad r\le1 ,
+\]
+with \(h,r\) as in \eqref{eq:radius}. Each point with \(hr=0\) has a neighborhood on which every point with \(h,r>0\) admits the required solution. For \(h=0<r\) apply Lemma~\ref{lem:top} and the implicit function theorem with the strict tests. For \(r=0<h\) use Lemma~\ref{lem:side} and the same theorem. At the intersection use Lemma~\ref{lem:corner}. The complement of the union of these neighborhoods is compact and contains no point with \(hr=0\). If nonempty, the continuous function \(hr\) has a positive minimum there. Choosing \(\eta>0\) below that minimum (or any positive value if the complement is empty) gives the required separated solution whenever \(0<hr<\eta\).
+
+Now \(h=1/\sqrt m\) lies in the stated set for each allowed \(m\), \(0<r=\sqrt{m/n}\le1\), \(h+r\le2\), and \(hr=1/\sqrt n\). Take \(N_0>\eta^{-2}\) and undo the rescaling. No restriction on the relative rates of growth of the two orders has been used.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:uniform}]
+The orders satisfy the hypotheses of Proposition~\ref{prop:compact}. Its phases depend only on \(m,n\). Apply Theorem~\ref{thm:general} and Proposition~\ref{prop:direct}. For the prime powers use \(K=\ii\chi_m,\ L_0=\ii\chi_n\). For distinct primes the map \(j\mapsto(j\bmod m,j\bmod n)\) is an additive isomorphism from \(\Z_{mn}\). Pullback preserves differences, the Gram identity and the template question. Thus the two systems of translates become two circulants.
+\end{proof}

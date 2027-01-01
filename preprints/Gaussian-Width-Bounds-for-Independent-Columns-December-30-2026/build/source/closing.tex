@@ -1,0 +1,147 @@
+\section{Conclusion}\label{sec:conclusion}
+
+For independent centered columns, a uniform subgaussian bound on
+fixed projections suffices to compare the measured length with the
+one computed from the individual observed lengths. The proof works
+even when observing a length discloses the direction. Its central
+estimate takes the difference of the two off-diagonal quadratic forms
+before division. A random split preserves the relevant scale in mean
+square. Within each split, the finite-mixture correction lets a
+representative stay small enough for division and still satisfy the
+directional bounds needed for the product expansion. Fixing one
+endpoint at the origin gives the absolute error in length. Allowing
+both endpoints to move gives the normalized quadratic increment estimate
+and isolates the change of scale responsible for the signed-error example.
+
+\section{Future research and open problems}\label{sec:open}
+
+Theorem~\ref{thm:main} answers Conjecture~6.1 of \cite{pv}.
+The following related questions remain open.
+
+\subsection{Does a two-point test suffice after independent signs?}
+For a given column law define
+\[
+ \lambda=\sup_{x\ne y}\frac1{\norm{x-y}}
+ \left\|\frac{|Q_x-Q_y|}{\max(e_x,e_y)}\right\|_{\psi_2}.
+\]
+The vectors in this test are deterministic. Equations
+\eqref{eq:two}, \eqref{eq:moment} and \eqref{eq:pconvert} give
+$\lambda\le CK$ in our model. Consider instead columns
+$A_i=\epsilon_i B_i$ where the $B_i$ are jointly distributed,
+almost surely finite vectors and the fair signs are independent of
+one another and of the tuple. If $0<\lambda<\infty$, is there an
+absolute $C$ such that $\E N_S\le C\lambda w(S)$ for every nonempty
+bounded deterministic $S$? This would allow arbitrary dependence
+between the original directions and lengths.
+
+\subsection{Which test sets detect the optimal scale?}
+For a fixed matrix law and a family $\mathcal F$ of bounded deterministic
+sets define
+\[
+ L_{\mathcal F}=\sup_{T\in\mathcal F,\,1\le p<\infty}
+ \frac{\norm{\sup_{x\in T}|Z_x|}_p}
+ {\gamma(T)+\sqrt p\,\rad T},
+\]
+taking only nonzero denominators. Write $L_{\rm all}$ for the
+unrestricted value. Can translated symmetric zonoids together with
+all translates of linear images of the sparse sign sets
+$\{s\in\{-1,0,1\}^d:\#\{i:s_i\ne0\}\le k\}$,
+with prescribed $d$ and $k\le d$, detect $L_{\rm all}$
+up to an absolute factor? Here a symmetric zonoid
+is a Hausdorff limit of finite sums of symmetric line segments.
+
+\subsection{Which scalar laws can replace Gaussian comparison?}
+Let $\xi_i$ be independent symmetric real variables with positive
+finite variances and all moments finite. Put $m_i(q)=\norm{\xi_i}_q$.
+Suppose the columns are independent, centered and satisfy
+$\norm{\ip{A_i}{v}}_q\le K m_i(q)$ for every unit $v$ and $q\ge2$.
+Under what conditions on the moment profiles does
+\[
+ \left\|\sup_{x\in T}|Z_x|\right\|_p
+ \le CK\left\|\sup_{x\in T}\left|\sum_i x_i\xi_i\right|\right\|_p
+\]
+hold uniformly over bounded deterministic $T$ and $1\le p<\infty$?
+In particular, is a uniform doubling condition
+$m_i(2q)\le D_0m_i(q)$ for $q\ge2$ sufficient, with a constant depending
+only on $D_0$? A first obstruction to examine is a moment profile
+whose effective growth varies between different powers.
+
+
+\subsection{From independent blocks to overlapping dependence}
+The block extension in Section~\ref{sec:blockapplication} permits
+arbitrary dependence inside an independent group, provided that the
+whole group's directional map obeys a subgaussian bound. It does not
+handle groups that share a random source. This leads to the following
+specific question. Suppose the column indices have a deterministic
+partition into $r$ groups, with reference $R(x)$ as in
+\eqref{eq:blockreference}. Assume the projection bound for each group
+and a dependency graph on the groups: subcollections with no edge
+between them are independent as entire tuples. For which graphs and
+additional centering hypotheses can one bound
+\[
+ \E\sup_{x\in T}|\norm{Ax}-R(x)|\le C K\,\Phi(G)\gamma(T),
+\]
+where $\Phi(G)$ depends on graph structure rather than on the total
+number of columns? This is a question, not a theorem. Even a graph
+with small maximum degree need not provide a partition into two
+independent sides, since neighboring groups may depend on each other.
+Even mutual conditional centering of two neighboring groups is
+insufficient. To see this, let each group contain one column and
+take $A_1=\epsilon$, $A_2=\sigma\epsilon$ in $\R^m$, where
+$\epsilon$ has independent fair sign coordinates and $\sigma$ is
+an independent fair sign. Each column has the same law as
+$\epsilon$, so its directional subgaussian bound is at most two
+by Example~\ref{ex:iid}. Both are centered. In fact, $\sigma$ is
+independent of each column individually, and consequently
+$\E[A_2\mid A_1]=\E[A_1\mid A_2]=0$. The dependency graph has
+two vertices connected by a single edge, independent of $m$.
+For the deterministic singleton $T=\{(1,1)\}$ the reference is
+$R(1,1)=\sqrt{2m}$, whereas $\norm{A(1,1)}$ equals zero or
+$2\sqrt m$ with equal probabilities. Hence
+\[
+ \E|\norm{A(1,1)}-R(1,1)|=\sqrt m,
+ \qquad \gamma(T)=2/\sqrt\pi.
+\]
+No finite factor depending only on this graph can suffice, even
+with the conditional centering identities above.
+
+This example suggests that quantitative control of dependent
+cross terms, rather than centering alone, is needed. One open
+direction is to identify conditional directional tail conditions
+or to retain the interactions along dependent edges in a modified
+reference. A successful result would give an interaction bound
+for measurement systems whose groups share local sources of variability.
+
+\subsection{Signal sets chosen after observing the measurements}
+The deterministic-set restriction cannot simply be dropped from
+the conclusion. Use independent columns $A_i=\epsilon_i v$,
+where $v$ is a fixed unit vector and the $\epsilon_i$ are
+independent fair signs. Then $D$ is the identity and
+$K=1/\sqrt{\log 2}$. After observing $A$, choose the singleton
+$T(A)=\{(\epsilon_1,\ldots,\epsilon_n)/\sqrt n\}$. Its absolute
+Gaussian complexity, computed for each realization with a fresh
+standard Gaussian vector, is exactly $\sqrt{2/\pi}$. But the
+chosen vector has measured length $\sqrt n$ and reference length
+one, so the absolute error is $\sqrt n-1$ on every outcome.
+The fixed-set estimate therefore cannot hold for unrestricted
+adaptive selection without a further penalty.
+
+A finite, fixed library of candidate sets $T_1,\ldots,T_M$ can be
+handled by applying the tail estimate to each and taking a union bound.
+For failure probability $\varepsilon$, the common tail parameter
+$\sqrt{\log(64M/\varepsilon)}$ suffices, regardless of which member of
+the library is later selected. The resulting penalty depends on the
+number of available choices. This argument does not cover a continuum
+of sets selected from the matrix itself; the example in
+Section~\ref{sec:limits} also warns against treating conditional
+projection estimates as interchangeable with unconditional ones.
+An open direction is to replace the size of a finite library with an
+intrinsic complexity of an adaptive choice rule. More precisely, if a
+random index $J$ selects a prescribed test set and is computed from a
+limited observation of the matrix, which restrictions on that
+observation guarantee a bound of the same order as the fixed-set
+estimate with an additional, quantifiable selection cost? The central
+obstacle is that observing column gains may reveal the directions, so
+conditioning on gains alone cannot justify reusing the independence
+proof. A useful result here would allow calibration and signal-model
+selection to be analyzed together without assuming they are independent.

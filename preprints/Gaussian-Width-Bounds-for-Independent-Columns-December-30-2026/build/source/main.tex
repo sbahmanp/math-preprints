@@ -1,0 +1,105 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools,booktabs,array,microtype,needspace}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{ink}{RGB}{18,58,84}
+\definecolor{lake}{RGB}{0,91,95}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=lake,urlcolor=lake,
+  pdfauthor={Saeid Bahmanpour},pdftitle={Gaussian Width Bounds for Independent Columns},
+  pdfsubject={High-dimensional probability}]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Ec}{\mathbb E_{\mathrm c}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ab}[1]{\lvert #1\rvert}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\Arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\cg}{c_{\rm G}}
+\newcommand{\cp}{c_{\rm P}}
+\setlength{\emergencystretch}{1em}
+\allowdisplaybreaks[1]
+\clubpenalty=6000
+\widowpenalty=6000
+\displaywidowpenalty=6000
+\raggedbottom
+\title[Gaussian Width Bounds for Independent Columns]{Gaussian Width Bounds for Independent Columns}
+\author{Saeid Bahmanpour}
+\address{Independent Researcher}
+\date{30 December 2026}
+\begin{document}
+\begin{abstract}
+Random matrices help compare high-dimensional signals
+using fewer measurements. When their column lengths
+vary, measurement error can arise both from the individual column gains
+and from interactions between columns. We isolate the latter by comparing
+the matrix with an orthogonal reference whose columns have the same
+observed lengths. We answer a conjecture of Plan and Vershynin for
+independent, centered random columns with subgaussian projections.
+On any fixed bounded coefficient set, the expected largest absolute
+error in length is at most a universal constant times the directional
+subgaussian bound and the absolute Gaussian complexity of the set.
+The column lengths may be random and may determine the directions.
+The usual method of estimating differences in signed length errors
+can fail even when unequal lengths are deterministic. Instead, we
+first subtract squared-length errors and then divide by a common
+scale. Randomly splitting the columns reduces the problem to estimating
+products of two independent processes. We use finite Gaussian mixtures
+to correct representatives chosen for their small output norms, so that
+both their size and directional projections can be controlled across
+scales. We also prove a tail bound for normalized quadratic increments
+and give geometric interpretations and explicit examples of the results
+and their limitations.
+\end{abstract}
+\maketitle
+
+\input{opening}
+\input{model}
+\input{results}
+\input{cuts}
+\input{selection}
+\input{products}
+\input{limits}
+\input{applications}
+\input{closing}
+\section*{Acknowledgments and use of generative AI}
+ChatGPT and Codex (OpenAI) were used extensively in the development
+of the mathematical ideas and proofs, preparation of the manuscript,
+literature searches, formal proof development, and automated review.
+The author discloses this contribution and takes responsibility for the
+content of the manuscript.
+
+The expectation bound in Theorem~\ref{thm:main}, including its
+extension to arbitrary sets, and the probability inequality in
+Theorem~\ref{thm:osc} have been checked in Lean~4 in two separate
+clean builds using the same proof-checking kernel. The formal
+Gaussian comparison adapts the publicly available development
+in \cite{foml}. The geometric interpretations, examples, consequences
+(including moment bounds), extensions and numerical illustrations
+are written arguments outside this formal verification claim.
+Automated review is not independent human peer review.
+\Needspace{7\baselineskip}
+\appendix
+\input{geometry}
+\input{diagnostics}
+\input{references}
+\end{document}

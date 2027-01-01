@@ -1,0 +1,58 @@
+\section{The scalar reduction and synthesis}\label{sec:equiv}
+
+\subsection{Recovering all four equations}
+For \(W(u,v)=uR_U+vK\), multiplication in \eqref{eq:table} gives
+\begin{equation}\label{eq:mixed}
+ \begin{aligned}
+ W(u,v)W(u',v')={}&(m-1)(uu'+vv')I_U\\
+ &+\big((m-2)uu'-vv'\big)R_U-(uv'+vu')K.
+ \end{aligned}
+\end{equation}
+The same formula holds on the other factor with \(n,L_0\). Apply \eqref{eq:mixed} separately in both factors of \eqref{eq:A}. Terms with exactly one of \(K,L_0\) disappear under entrywise real part, since all coefficients are real. The surviving terms give
+\begin{equation}\label{eq:expand}
+ \begin{aligned}
+ \rr(A^2)={}&(mn-1)I_U\otimes I_V
+       + E_0 I_U\otimes R_V + E_1 R_U\otimes I_V\\
+       &+ E_2 R_U\otimes R_V+2 E_3 K\otimes L_0 .
+ \end{aligned}
+\end{equation}
+To see how the coefficients arise, first multiply the three summands of \(A\) as one would square a sum of three commuting quantities. The scalar term before imposing the four unit-circle constraints is
+\[
+ (m-1)(x^2+y^2)+(n-1)(z^2+t^2)
+ +(m-1)(n-1)(a^2+b^2)(c^2+w^2).
+\]
+The \(I_U\otimes R_V\) term comes from the square of the second summand, the square of the third and twice the first times the third. Their coefficients are \((n-2)z^2-t^2\), \((m-1)(a^2+b^2)l\) and \(2(m-1)c(xa+yb)\). Exchanging the two groups and their corresponding variables gives \(E_1\). On \(R_U\otimes R_V\) the product of the first two summands contributes \(2xz\), the last square gives \(gl\), and the other two products give the final terms of \(E_2\). The corresponding four contributions on \(K\otimes L_0\) are \(2yt,4abcw,-2w(xb+ya),-2b(zw+tc)\).
+
+The supports of the remaining kernels allow us to recover every coefficient. At differences \((0,v)\) and \((u,0)\) with \(u,v\ne0\), the entries are \(E_0\) and \(E_1\), respectively. At \((u,v)\) and \((-u,v)\) they are \(E_2\pm2E_3 K(u)L_0(v)\). The product \(K(u)L_0(v)\) is a nonzero real sign. Consequently \(\rr(A^2)=(mn-1)I\) is equivalent to all four equations. Commutation follows from abelian convolution, so \eqref{eq:companion} proves the first equivalence in Theorem~\ref{thm:general}.
+
+\subsection{Recovering the two generators}
+We next factor the Gram matrix in the Fourier domain. The formula must also cover the boundary case in which a square-root denominator vanishes. Put \(W=U\times V\), \(d=\abs W\), \(\rho=\sqrt{2d-1}\), and \(C=\cn A+\ii I\). Use the transforms
+\[
+ \widehat f(\psi)=\sum_{x\in W}f(x)\psi(x),\qquad
+ f(x)=d^{-1}\sum_{\psi\in\widehat W}\widehat f(\psi)\psi(-x).
+\]
+Character orthogonality gives inversion. The transform takes convolution to multiplication and the involution \(f^*\) to conjugation. For each character set \(a_\psi=\widehat A(\psi)/\rho\) and \(b_\psi=\widehat C(\psi)/\rho\). Hermitian symmetry and \eqref{eq:pairing} give
+\[
+ a_\psi\in\R,\qquad a_\psi^2+\abs{b_\psi}^2=1 .
+\]
+In the Fourier description of \cite[Theorem~23]{IJM}, our Gram block has diagonal \(1\pm a_\psi\) and upper entry \(b_\psi\). Thus its trace is two and its determinant is zero. Define
+\begin{equation}\label{eq:synth}
+ (\widehat u,\widehat v)(\psi)=
+ \begin{cases}
+  \big(\sqrt{1+a_\psi},\ b_\psi/\sqrt{1+a_\psi}\big), & a_\psi>-1,\\
+  (0,\sqrt2), & a_\psi=-1 .
+ \end{cases}
+\end{equation}
+When \(a_\psi=-1\) we have \(b_\psi=0\). In both cases
+\[
+ \abs{\widehat u}^2=1+a_\psi,\qquad
+ \abs{\widehat v}^2=1-a_\psi,\qquad
+ \cn{\widehat u}\widehat v=b_\psi .
+\]
+The inner product of the translates \(u(\cdot-s),v(\cdot-t)\) is \((u^*v)(s-t)\). Inverting the first two equalities gives \([u]^*[u]=I+A/\rho\)
+and \([v]^*[v]=I-A/\rho\). Inverting the third gives
+\([u]^*[v]=(\cn A+\ii I)/\rho\); its \((s,t)\) entry is
+\((u^*v)(s-t)\). These are the two diagonal Gram blocks and
+the cross block of \eqref{eq:gram}. Adding the first two equalities and inverting gives \(uu^*+vv^*=2I\) in the convolution algebra, which is the frame-operator identity. This proves the second implication. Conversely any frame with \eqref{eq:gram} gives the conference square by \secs{sec:prelim}. No separation assumption is needed for these equivalences.
+
+\input{direct}

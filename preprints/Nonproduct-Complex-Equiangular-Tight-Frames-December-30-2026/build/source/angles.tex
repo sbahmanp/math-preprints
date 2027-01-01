@@ -1,0 +1,70 @@
+\section{Strict tests for separation}\label{sec:angles}
+
+We now express the separation conditions \eqref{eq:triples} and \eqref{eq:squares} as strict inequalities that can be analyzed near the limiting phase configurations. Throughout this section \(x,t,b,w>0\). Use the local angle notation
+\[
+ T=\arcsin y,\quad B=\arcsin z,\quad A=\arcsin a,\quad C=\arcsin c,\qquad
+ \Delta=2T-\pi/2.
+\]
+Thus \(x,t,b,w\) are the corresponding cosines. Write
+\[
+ Z=\pi/2-B,\qquad D=\abs A+\abs C,\qquad
+ \calO=\{0,A+C,A-C,-A+C,-A-C\}.
+\]
+The label arguments modulo \(\pi\) are \(\pm T,\pm Z,\pm A\pm C\). Adjoining \(0\) permits the same sum test to cover two arguments as well as three.
+
+\begin{lemma}[Angle test]\label{lem:angle}
+Assume
+\begin{align}
+ &\pi/6<T,\qquad T+2\abs B+\abs A+2\abs C<\pi/2,\qquad
+       \abs B+D<\pi/6, \label{eq:window}\\
+ &T+2D<\pi/2\quad\text{or}\quad T+2(A-\abs C)>\pi/2. \label{eq:gap}
+\end{align}
+If \(\Delta\notin\calO\) and \(B\notin\calO+\calO\), the labels are separated.
+\end{lemma}
+
+\begin{proof}
+We check that no sum of three elements of \(\{\pm T,\pm Z\}\cup\calO\) equals \(\pi/2\) modulo \(\pi\). Let \(u,v\in\calO\). A sum with exactly one \(Z\)-type term could fail only if the other two terms sum to \(B\) or \(-B\) modulo \(\pi\). For \(u,v\) this is ruled out by the hypothesis and \(2D+\abs B<\pi\). A term \(\pm T\) and \(u\) cannot do so because \(D+\abs B<T\) and \(T+D+\abs B<\pi\). Two \(T\)-type terms sum to \(0,\pm2T\), and \(0<\abs B<2T<\pi-\abs B\). Three \(Z\)-type terms are safe since \(0<3\abs B<\pi/2\). Two such terms reduce to \(0,\pm2B\) modulo \(\pi\), and \(2\abs B+\max(T,D)<\pi/2\).
+
+For sums with no \(Z\)-type term, use \(3D<\pi/2\) and \(\pi/2<3T<3\pi/2\) for the two unmixed cases. For two \(T\)-type terms and \(u\), only \(2T\pm u=\pi/2\) could fail, excluded by \(\Delta\notin\calO\). For one \(T\)-type term, change the overall sign so that the sum is \(T+u+v\). It lies strictly between \(-\pi/2\) and \(3\pi/2\). The coefficient of \(A\) in \(u+v\) has magnitude at most two. For magnitude at most one use \eqref{eq:window}. For magnitude two the first alternative of \eqref{eq:gap} suffices, and in the second alternative \(A>\abs C\), so the sum lies strictly above or strictly below \(\pi/2\) according to the sign.
+
+This proves \eqref{eq:triples} and rules out opposite squares by using the adjoined \(0\). Finally \(D<T<\pi/2-\abs B\) and \(B\ne0\). In the circle modulo \(\pi\), distances from \(0\) separate the three types of argument, and the two axial pairs are each distinct. This gives the remaining assertion of \eqref{eq:squares}.
+\end{proof}
+
+For the calculations below define
+\begin{equation}\label{eq:lambda}
+ \delta=y^2-x^2,\quad \lambda=b\delta-2xya,\quad \mu=b\delta+2xya .
+\end{equation}
+They equal \(\sin\Delta,\sin(\Delta-A),\sin(\Delta+A)\), respectively. A sufficient polynomial test for the two set exclusions in Lemma~\ref{lem:angle} is
+\begin{align}
+ &\delta\ne0,\qquad \lambda^2\ne c^2,\qquad \mu^2\ne c^2,\label{eq:jump}\\
+ &z\ne0,\qquad z^2\ne(2cw)^2,\label{eq:short}\\
+ &z^2\notin\{(aw\pm bc)^2,(2ab)^2,
+       [2(aw\pm bc)(bw\mp ac)]^2\}.\label{eq:cross}
+\end{align}
+Indeed \(\calO+\calO\) consists of \(0\), the signed single offsets, \(\pm2A,\pm2C\) and the doubled offsets. Equal arguments would have equal sines, so the displayed strict inequalities exclude both \(\Delta\in\calO\) and \(B\in\calO+\calO\). In \eqref{eq:cross} both paired signs are used. Dividing \(z,a,c\) by a common nonzero scale in every linear form preserves the inequalities, provided the factor \(bw\mp ac\) keeps its original value.
+
+\begin{lemma}[A divided equation]\label{lem:drift}
+Suppose the circle equations and \(E_3=0\) hold, and \(z=eQ,\ c=eV\). Set
+\begin{equation}\label{eq:drift}
+ \begin{aligned}
+ R&=bw(w+t),\\
+ P(Q,V)&=(xb+(1+a)y)
+ \big[y(zQ-cV)+b(w+t)(Qw+tV-2aVw)\big].
+ \end{aligned}
+\end{equation}
+Then \(R\lambda=eP(Q,V)\).
+\end{lemma}
+\begin{proof}
+Write \(D_1=(1-a)y-xb\). Expansion gives
+\[
+ b\lambda=(xb+(1+a)y)D_1,\qquad
+ w(w+t)D_1=y(z^2-c^2)+b(w+t)(zw+tc-2acw).
+\]
+The first identity follows from \(a^2+b^2=1\). For the second, subtract the expression for \(E_3\) from \(wD_1\), use \(E_3=0\), and multiply by \(w+t\); the circle identities give \((w-t)(w+t)=z^2-c^2\). Multiplying the first identity by \(w(w+t)\) and substituting the second then gives the claim.
+\end{proof}
+
+For a nonzero \(e\) the first two tests in \eqref{eq:short} and the middle test in \eqref{eq:jump} will therefore follow from
+\begin{equation}\label{eq:divided}
+ Q\ne0,\qquad Q^2\ne(2Vw)^2,\qquad P(Q,V)^2\ne (RV)^2 .
+\end{equation}
+These inequalities often remain strict even at the limiting point \(e=0\).

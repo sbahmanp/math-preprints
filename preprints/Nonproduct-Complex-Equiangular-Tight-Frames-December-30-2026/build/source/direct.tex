@@ -1,0 +1,43 @@
+\subsection{A formula using nine projections}\label{sec:direct}
+
+The special algebra of the two kernels reduces the Fourier calculation to nine scalar computations, regardless of the group sizes. We use its orthogonal spectral projections to give explicit formulas for both generators.
+
+For \(\epsilon\in\{0,1,-1\}\), let
+\[
+ P_0=J_U/m,\qquad
+ P_{\pm1}=\tfrac12\big(I_U-P_0\pm K/\sqrt m\big),\qquad
+ r_m(\epsilon)=
+ \begin{cases}m-1&\epsilon=0,\\-1&\epsilon\ne0.\end{cases}
+\]
+Define \(Q_\eta\) in the same way on \(V\) using \(n,L_0\). For \(\epsilon,\eta\in\{0,1,-1\}\), put
+\begin{equation}\label{eq:bandeig}
+ \begin{aligned}
+ \lambda_{\epsilon\eta}={}&x r_m(\epsilon)+y \epsilon\sqrt m+z r_n(\eta)+t \eta\sqrt n\\
+ &+\big(a r_m(\epsilon)+b \epsilon\sqrt m\big)\big(c r_n(\eta)+w \eta\sqrt n\big),\\
+ a_{\epsilon\eta}={}&\lambda_{\epsilon\eta}/\rho,\qquad
+ b_{\epsilon\eta}=(\lambda_{-\epsilon,-\eta}+\ii)/\rho,\qquad \rho=\sqrt{2mn-1}.
+ \end{aligned}
+\end{equation}
+
+
+\begin{proposition}[Explicit generators]\label{prop:direct}
+Under the hypotheses of Theorem~\ref{thm:general}, if all four \(E_i\) vanish then \(-1<a_{\epsilon\eta}<1\) for every \(\epsilon,\eta\). The two translation matrices in that theorem can be taken to be
+\begin{equation}\label{eq:direct}
+ \begin{aligned}
+ {}[u]&=\sum_{\epsilon,\eta}\sqrt{1+a_{\epsilon\eta}}\,P_\epsilon\otimes Q_\eta,\\
+ {}[v]&=\sum_{\epsilon,\eta}\frac{b_{\epsilon\eta}}{\sqrt{1+a_{\epsilon\eta}}}\,P_\epsilon\otimes Q_\eta .
+ \end{aligned}
+\end{equation}
+Each generating function takes at most nine values.
+\end{proposition}
+
+\begin{proof}
+Write \(D=K/\sqrt m\). Then \(D^*=D\), \(D^2=I_U-P_0\), and \(DP_0=P_0D=0\). Thus \(P_0,P_1,P_{-1}\) are pairwise orthogonal Hermitian projections adding to \(I_U\). All are nonzero, since their diagonal entries are \(1/m,(1-1/m)/2,(1-1/m)/2\). On \(P_\epsilon\), \(R_U\) acts by \(r_m(\epsilon)\) and \(K\) by \(\epsilon\sqrt m\). The same argument applies to \(Q_\eta\).
+
+The nine nonzero tensor projections are orthogonal and sum to the identity. On \(P_\epsilon\otimes Q_\eta\), \eqref{eq:A} acts by \(\lambda_{\epsilon\eta}\). Since \(\cn{P_\epsilon}=P_{-\epsilon}\) and \(\cn{Q_\eta}=Q_{-\eta}\), the normalized companion \((\cn A+\ii I)/\rho\) acts by \(b_{\epsilon\eta}\). Equation~\eqref{eq:pairing} gives \(a_{\epsilon\eta}^2+\abs{b_{\epsilon\eta}}^2=1\). As \(\im b_{\epsilon\eta}=1/\rho>0\), both inequalities are strict.
+
+When multiplying the sums in \eqref{eq:direct}, products of projections
+with different index pairs are zero. Products with identical indices
+return that projection, multiplied by the product of its scalar
+coefficients. Thus the three scalar identities give \([u]^*[u]=I+A/\rho\), \([v]^*[v]=I-A/\rho\), \([u]^*[v]=(\cn A+\ii I)/\rho\) and \([u][u]^*+[v][v]^*=2I\). Finally, the three projection kernels on each factor depend only on whether the argument is zero, or whether the alternating kernel takes the value \(\ii\) or \(-\ii\). Thus each product kernel, and consequently each generating function, is constant on the resulting nine classes.
+\end{proof}

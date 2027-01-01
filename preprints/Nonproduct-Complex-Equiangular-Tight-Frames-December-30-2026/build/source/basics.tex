@@ -1,0 +1,166 @@
+\section{Preliminaries}\label{sec:prelim}
+
+A \(d\times 2d\) equiangular tight frame (ETF) is a matrix \(F\) with unit columns, \(FF^*=2I_d\), and all off-diagonal entries of \(F^*F\) of modulus \(1/\sqrt{2d-1}\). Inner products are conjugate linear in the first argument. A \emph{Hermitian conference matrix} of order \(2d\) is a Hermitian matrix \(B\) with zero diagonal, unit-modulus off-diagonal entries and \(B^2=(2d-1)I_{2d}\). These notions correspond via
+\begin{equation}\label{eq:gram}
+ F^*F=I_{2d}+\frac{1}{\sqrt{2d-1}}B .
+\end{equation}
+Indeed, write \(G=F^*F\) and \(\rho=\sqrt{2d-1}\).
+The tight-frame identity gives \(G^2=F^*(FF^*)F=2G\). Hence
+\((G-I)^2=G^2-2G+I=I\), so \(B=\rho(G-I)\)
+has \(B^2=\rho^2 I\). Conversely, \(B^2=\rho^2 I\)
+gives \((I+B/\rho)^2=2(I+B/\rho)\). This Hermitian
+matrix has eigenvalues in \(\{0,2\}\). Its trace is \(2d\),
+so exactly \(d\) eigenvalues are two. It is positive semidefinite
+of rank \(d\) and factors as \(F^*F\) with \(d\) rows. We call \(B\) the signature of the frame. The converse factorization need not have a translation structure; our construction will give one explicitly.
+
+\subsection{Switching and templates}
+Switching consists of a simultaneous permutation of rows and columns and conjugation by a diagonal unitary. It preserves the signature conditions and corresponds to reordering and rephasing the frame columns.
+
+\begin{definition}\label{def:template}
+An \emph{off-diagonal template} of shape \((M,N)\) for a matrix \(B\) is an enumeration of its sites as pairs \((r,i)\), with \(M\) choices of \(r\) and \(N\) choices of \(i\), and a representation
+\begin{equation}\label{eq:template}
+ B_{(r,i),(s,j)}
+   =a_{ri}\,\sigma_{rs}\,H_{ij}\,\cn{a_{sj}}\qquad (r\ne s),
+ \qquad \abs{a_{ri}}=\abs{\sigma_{rs}}=1 .
+\end{equation}
+Here \(H\) is one \(N\times N\) matrix. For a signature the unit normalization of the outer scalars entails no loss. Each off-diagonal block has unimodular entries, so comparing one fixed position across these blocks gives a common positive scalar modulus that can be absorbed into \(H\). The diagonal blocks are unrestricted. A shape is nontrivial if \(M,N>1\).
+\end{definition}
+
+The same labeling of the \(N\) positions must be used whenever a block occurs on either side of \eqref{eq:template}. The labeling within each block is otherwise arbitrary. Both ordered directions \(r,s\) occur. The question for \(M=2\) is thus a compatibility question even though there is only one upper off-diagonal block.
+
+\subsection{Two matrix identities}
+For square matrices \(A,C\) of the same order, with \(A=A^*\), write
+\[
+ H(A,C)=\begin{pmatrix}A&C\\C^*&-A\end{pmatrix}.
+\]
+By multiplication, \(H(A,C)^2=\lambda I\) holds exactly when
+\begin{equation}\label{eq:pairing}
+ AC=CA,\qquad C^*C=CC^*,\qquad A^2+CC^*=\lambda I .
+\end{equation}
+Indeed the upper right block is the commutator. The two diagonal equations imply normality, and the lower left equation is the adjoint of the upper right one. This is the same block algebra that appears in the cyclic model of \cite[Section 4]{Col}.
+
+For a Hermitian \(D_0\), the companion \(C=D_0+\ii I\) is normal and \(CC^*=D_0^2+I\). Taking \(D_0=\cn A\), where the bar denotes entrywise conjugation, gives
+\begin{equation}\label{eq:companion}
+ \sg(A):=\begin{pmatrix}A&\cn A+\ii I\\ \cn A-\ii I&-A\end{pmatrix},
+ \qquad
+ \sg(A)^2=(2d-1)I
+ \ \Longleftrightarrow\
+ \begin{cases}
+ A\cn A=\cn A A,\\
+ \rr(A^2)=(d-1)I.
+ \end{cases}
+\end{equation}
+Here \(d\) is the order of \(A\) and the real part is taken entrywise after ordinary matrix multiplication. For hollow \(A\) with unit-modulus off-diagonal entries this square is the only remaining conference condition.
+
+\begin{example}\label{ex:comm}
+The real-part equation alone fails for arbitrary Hermitian inputs. Put \(u=(3+4\ii)/5\) and \(A=\left(\begin{smallmatrix}0&u\\\cn u&0\end{smallmatrix}\right)\). Then \(A^2=I_2\) but the two products \(A\cn A\) and \(\cn A A\) have distinct first entries \(u^2\) and \(\cn u^2\). Even when both identities hold, a template need not be excluded. At \(u=1\), pairing the two sheets at each site gives two identical off-diagonal blocks \(\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)\).
+\end{example}
+
+\subsection{Kernels and characters}
+For a finite abelian group \(U\) of order \(m\), write \([f]_{x,y}=f(x-y)\) for the matrix of a kernel \(f\). We identify \(f\) with \([f]\) when multiplying kernels. In this notation
+\[
+ (fg)(x)=\sum_{y\in U}f(x-y)g(y),\qquad f^*(x)=\cn{f(-x)} .
+\]
+Thus \(I\) has kernel \(\dd_0\), \(J\) has constant kernel \(1\), and \(R=J-I\). Tensor products of kernels are indexed by the product group. Convolution on an abelian group is commutative, so each kernel matrix commutes with its entrywise conjugate.
+
+An \emph{alternating kernel} \(K\) here has \(K(0)=0\), \(K^*=K\), \(K(-x)=-K(x)\), \(\abs{K(x)}=1\) for \(x\ne0\), \(\sum_x K(x)=0\) and \(K^2=mI-J\). It takes only the values \(\pm\ii\) away from zero. Its multiplication table is
+\begin{equation}\label{eq:table}
+ R^2=(m-1)I+(m-2)R,\qquad RK=-K,\qquad K^2=(m-1)I-R .
+\end{equation}
+On the additive group of \(\F_q\), \(q\equiv3\pmod4\), take \(K=\ii\chi_q\), where \(\chi_q\) is the quadratic character extended by zero. The equality \(\chi_q(-1)=-1\) gives the symmetries. The square has kernel
+\((K*K)(x)=-\sum_y\chi_q(x-y)\chi_q(y)
+=\sum_y\chi_q(x-y)\chi_q(-y)\).
+At zero every nonzero \(y\) contributes one, giving \(q-1\).
+For \(x\ne0\) and \(y\ne0\), multiplicativity and
+\((x-y)(-y)=y^2(1-x/y)\) give the following value:
+\[
+ \sum_{y\in\F_q}\chi_q(x-y)\chi_q(-y)
+ =\sum_{y\ne0}\chi_q(1-x/y)=-1 ,
+\]
+because \(y\mapsto1-x/y\) parametrizes the field except \(1\), and the nontrivial character sums to zero. These are the classical quadratic-character cores. We use two of them in different factors.
+
+\section{Main results}\label{sec:main}
+
+Let \(U,V\) be nontrivial finite abelian groups of odd orders \(m,n\). Let \(K,L_0\) be alternating kernels on them. Use the real coordinates and complex phases
+\begin{equation}\label{eq:phases}
+ \begin{gathered}
+ s=(x,y,z,t,a,b,c,w),\\
+ \xi=x+\ii y,\qquad \zeta=z+\ii t,\qquad
+ \alpha=a+\ii b,\qquad \gamma=c+\ii w .
+ \end{gathered}
+\end{equation}
+Write \(R_U=J_U-I_U\), \(R_V=J_V-I_V\), and define
+\begin{equation}\label{eq:A}
+ \begin{aligned}
+ A={}&(xR_U+yK)\otimes I_V+I_U\otimes(zR_V+tL_0)\\
+     &+(aR_U+bK)\otimes(cR_V+wL_0) .
+ \end{aligned}
+\end{equation}
+For unit phases, this is a hollow Hermitian matrix with unit-modulus entries off the diagonal. Indeed, a nonzero pair of group differences has either only its first coordinate nonzero, only its second coordinate nonzero, or both coordinates nonzero. Exactly one summand contributes in each of these three cases. The possible labels are
+\begin{equation}\label{eq:labels}
+ (v_0,\ldots,v_7)=(\xi,\cn\xi,\zeta,\cn\zeta,\alpha\gamma,
+     \alpha\cn\gamma,\cn\alpha\gamma,\cn\alpha\cn\gamma).
+\end{equation}
+The two coordinate axes give the first four labels; the remaining four occur when both coordinates are nonzero. Negating a group difference interchanges the two labels on each axis and conjugates the interior label.
+
+Put \(g=(m-2)a^2-b^2\), \(l=(n-2)c^2-w^2\). The four scalar expressions used throughout are
+\begin{equation}\label{eq:four}
+\begin{aligned}
+ E_0&=(n-2)z^2-t^2+(m-1)\big[(a^2+b^2)l+2c(xa+yb)\big],\\
+ E_1&=(m-2)x^2-y^2+(n-1)\big[(c^2+w^2)g+2a(zc+tw)\big],\\
+ E_2&=2xz+gl+2c\big((m-2)xa-yb\big)+2a\big((n-2)zc-tw\big),\\
+ E_3&=yt+2abcw-w(xb+ya)-b(zw+tc).
+\end{aligned}
+\end{equation}
+We call the labels \emph{separated} if
+\begin{align}
+ &\rr(v_i v_j v_k)\ne0 &&(0\le i,j,k<8), \label{eq:triples}\\
+ &v_i^2\ne -v_j^2,\qquad v_i^2=v_j^2\ \Longrightarrow\ i=j
+       &&(0\le i<4,\ 0\le j<8). \label{eq:squares}
+\end{align}
+The criterion does not require all interior labels to have different squares.
+
+\begin{theorem}[Compatibility and exclusion]\label{thm:general}
+Assume the four phases in \eqref{eq:phases} have unit modulus. For the matrix \eqref{eq:A} the following are equivalent.
+\begin{enumerate}
+\item \(E_0=E_1=E_2=E_3=0\).
+\item \(\sg(A)\) is a Hermitian conference matrix of order \(2mn\).
+\item Equation~\eqref{eq:gram} holds with \(B=\sg(A)\) for an ETF whose columns are the translates of two functions on \(U\times V\).
+\end{enumerate}
+If these conditions hold and the labels are separated, the signature has no nontrivial off-diagonal template.
+\end{theorem}
+
+\begin{theorem}[Uniform construction]\label{thm:uniform}
+There is an absolute integer \(N_0\) with the following property. Suppose the positive integers \(m,n\) satisfy \(m\le n\), \(m,n\equiv3\pmod4\), and \(n>N_0\). There are unit phases solving \eqref{eq:four} with separated labels. Whenever alternating kernels of these orders exist, the same phases work for \emph{every} such pair. Equations \eqref{eq:A}, \eqref{eq:companion} and \eqref{eq:direct} give a conference matrix and a two-generator ETF with no nontrivial template. In particular this holds for all such prime powers, including equal orders. For distinct primes the ETF consists of two circulants on \(\Z_{mn}\).
+\end{theorem}
+
+Here and below, an ETF has a template precisely when its signature has one in the sense of Definition~\ref{def:template}. This is the meaning of \emph{nonproduct} in the title. Although the construction uses tensor products of matrices, the exclusion concerns every possible switched equal-block representation of the resulting signature.
+
+An alternating kernel \(K\) defines a tournament \(\TT_K\) by the arrows \(u\to u'\) for \(K(u-u')=\ii\). Isomorphism of tournaments means any bijection preserving arrows. We impose no condition on its relation to the group law.
+
+\begin{theorem}[Recovery and classification]\label{thm:eight}
+Suppose \(m,n>3\). Consider two signatures \eqref{eq:companion}--\eqref{eq:A} with the same ordered pair of input orders \((m,n)\) and the same ordered tuple of four separated phases. They are switching equivalent exactly when their two input tournaments are respectively isomorphic. The group of switching permutations is \(\Aut(\TT_K)\times\Aut(\TT_{L_0})\), and no such signature switches to its entrywise conjugate.
+
+Fix \(m\ge11\), \(m\equiv3\pmod4\). For all sufficiently large \(n\equiv3\pmod4\), with the threshold allowed to depend on \(m\), the four circles and \eqref{eq:four} have exactly eight solutions normalized by
+\[
+ x,t,b,w\ge0 .
+\]
+All eight are separated. For every pair of alternating kernels they represent exactly the switching classes of \emph{all} solutions of this model. Together with their negatives they give sixteen distinct nonproduct ETF signatures up to switching. Comparing these sixteen choices across pairs of kernels, equivalence holds exactly for equal choices and respectively isomorphic tournaments.
+\end{theorem}
+
+Negatives here mean negatives of the signatures, hence Naimark complements. We regard column rephasing, permutations and left unitary transformations as equivalences. We count conjugate frames separately. The classification is restricted to the indicated model and its complements.
+
+\begin{theorem}[The finite witness]\label{thm:finite}
+Take \(U=\F_7\), \(V=\F_{71}\), \(K=\ii\chi_7\), \(L_0=\ii\chi_{71}\). There is a unique \(\theta\in[-1,1]^8\) for which \(s=(p+L\theta)/D\), with the data of \secs{sec:input}, solves the unit-circle equations and \eqref{eq:four} with all \(E_i=0\). Its labels are separated. In the order \(j\mapsto(j\bmod7,j\bmod71)\) the generators \(u,v\colon\Z_{497}\to\C\) from \eqref{eq:direct} satisfy
+\begin{equation}\label{eq:explicit}
+ \begin{aligned}
+ F&=\big[(u(i-j))_{i,j}\ \ (v(i-j))_{i,j}\big],&
+ FF^*&=2I_{497},\\
+ F^*F&=I_{994}+\sg(A)/\sqrt{993},&
+ \sg(A)^2&=993I_{994}.
+ \end{aligned}
+\end{equation}
+Every column has norm one and distinct columns have inner product of modulus \(1/\sqrt{993}\). No nontrivial template \eqref{eq:template} exists for this signature. In particular the frame is inequivalent, at the level of switched Gram matrices, to any nontrivial output of \cite[Theorem 6]{FI} or \cite[Theorem 1]{Gla}.
+\end{theorem}
+
+Sections~\ref{sec:equiv}--\ref{sec:two} prove Theorem~\ref{thm:general}. The proof of Theorem~\ref{thm:uniform} occupies Sections~\ref{sec:angles}--\ref{sec:uniform}. Sections~\ref{sec:rigidity}--\ref{sec:branches} prove Theorem~\ref{thm:eight}. The proof of Theorem~\ref{thm:finite} is independent of both asymptotic assertions and appears in Appendix~\ref{sec:cert} and the sections following it. The uniqueness assertion concerns only the root in the specified box.

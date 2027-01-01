@@ -1,0 +1,265 @@
+\section{Correcting a selected vector}\label{sec:selection}
+
+Selecting the shortest vector from a family can enlarge a projection
+of its displacement from a fixed vector, even if that projection has
+mean zero. Appendix~\ref{app:diagnostics} gives an example in which
+its magnitude grows with the width of a cell of fixed diameter.
+Section~\ref{sec:products} will first bound each scalar projection of
+the displacement. After scaling by the diameter, the bound takes the
+form \eqref{eq:offset} below, with a multiplicative factor $M$ that
+may be large. We need a directional estimate with a numerical
+constant in place of $M$.
+
+We absorb the factor $M$ by subtracting a vector whose norm has
+a controlled exponential moment. For the vector $2B(Z)$ subtracted below,
+\eqref{eq:strong} and Jensen's inequality give
+$\E\norm{2B(Z)}^2\le8\log(1+M)$. In the application, restoring
+the original scale makes this a width cost. The residual can then be
+used as an increment at the smaller diameter scale.
+
+\subsection*{A scalar illustration of selection and correction}
+
+A concrete case shows the purpose of the mixture before the general
+construction. Suppose a selected scalar displacement $Z$ takes
+the two values $4$ and $-4$ with probability one half each.
+Its mean is zero but its magnitude is four; the size alone tells
+us that it may be too costly to use as a small-scale increment.
+Consider an auxiliary mixture with two shifts indexed by $b=2$
+and $b=-2$, each of probability one half. Put
+$L_b(z)=e^{zb-b^2}$ and
+\[
+ H(z)=1+\frac12L_2(z)+\frac12L_{-2}(z).
+\]
+The term $1$ is an additional contribution at the origin. Define
+$B(z)$ as the weighted average of the three points $0,2,-2$,
+with weights proportional to $1,L_2(z)/2,L_{-2}(z)/2$.
+For $z=4$ the weights for $2$ and $-2$ are proportional to
+$e^4/2$ and $e^{-12}/2$, respectively. Hence
+\[
+ B(4)=\frac{e^4-e^{-12}}{1+(e^4+e^{-12})/2},
+ \qquad
+ 4-2B(4)=\frac{8(1+e^{-12})}{2+e^4+e^{-12}}.
+\]
+The residual $Z-2B(Z)$ therefore takes values of magnitude
+approximately $0.141$, far smaller than four. By symmetry the
+value at $z=-4$ is the negative of that at $z=4$.
+The correction moves the selected value toward the origin. The point
+$B(z)$ is a convex combination of the available shifts and therefore lies
+in $[-2,2]$. The actual shift subtracted from $Z$ is $2B(Z)$.
+
+The example does not prove that this particular mixture works for
+all input laws. In the proof of Lemma~\ref{lem:repair}, the mixture
+is chosen using the whole law of the input, not adjusted separately
+for each projection direction. The objective is to find one
+continuous map $B$ which has a controlled correction and whose
+residual passes every fixed directional test. The translated-mixture
+argument is what gives that uniform directional statement.
+
+\begin{lemma}[Finite-mixture correction]\label{lem:repair}
+Let $Z$ be a measurable random vector in a Euclidean space $H$.
+Suppose that $1\le M<\infty$ and
+\begin{equation}\label{eq:offset}
+ \E\exp(2\ip{Z}{b}-\norm b^2)\le M\qquad(b\in H).
+\end{equation}
+There is a continuous map $B:H\to H$ such that
+\begin{align}
+ \E\exp\big(\norm{B(Z)}^2/2\big)&\le 1+M,\label{eq:strong}\\
+ \E\exp\big(\ip{Z-2B(Z)}{u}-\norm u^2\big)&\le6
+                    \qquad(u\in H).\label{eq:resid}
+\end{align}
+In particular $Z-2B(Z)$ has weak scale $3$. Both tests use
+deterministic vectors. There is no centering or density assumption on $Z$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1. Choose a mixture under the law of the input.}
+For $b,z\in H$ define $L_b(z)=\exp(\ip{z}{b}-\norm b^2)$. The reason
+for this kernel is the translation identity
+\begin{equation}\label{eq:shift}
+ \frac{L_{b+u}(z)}{L_b(z)}
+ =\exp(\ip{z-2b}{u}-\norm u^2),
+\end{equation}
+which follows by expanding $\norm{b+u}^2$. The right side already
+has the form of the directional test for the residual. We will
+average it in $b$ with weights chosen using $z$.
+
+A finite prior $\pi$ is a probability measure on finitely many points
+of $H$. Thus integrals against $\pi$ are finite weighted sums. Define
+\[
+ H_\pi(z)=1+\int L_b(z)\,d\pi(b),\qquad J(\pi)=\E\log H_\pi(Z).
+\]
+The extra $1=L_0(z)$ will keep every denominator at least one.
+The hypothesis gives
+$\E L_b(Z)^2=e^{-\norm b^2}\E e^{2\ip Z b-\norm b^2}\le M e^{-\norm b^2}$.
+Jensen's inequality for the square of the finite average yields
+\[
+ \E H_\pi(Z)^2\le2+2\int\E L_b(Z)^2\,d\pi(b)
+              \le2+2M\le4M .
+\]
+In particular $0\le J(\pi)\le4M$ because $0\le\log t\le t^2$ for
+$t\ge1$. The set of priors is nonempty since it contains a unit
+mass at zero. Set $t=1/(16M)$ and fix a deterministic $\pi$ with
+$J(\pi)>\sup_q J(q)-t$, where $q$ ranges over the finite priors.
+Approximate maximization suffices: the same prior is fixed
+before choosing any direction $u$.
+
+\emph{Step 2. Compare this one prior with every competitor.}
+For a finite prior $q$ let $R_q=H_q(Z)/H_\pi(Z)$. Since
+$0\le R_q\le H_q(Z)$, the ratio is integrable and
+$\E(R_q-1)^2\le\E[R_q^2+1]\le5M$. The convex combination
+$(1-t)\pi+tq$ is also a finite prior, and its $H$ function is the
+same convex combination of the two $H$ functions. Dividing by
+$H_\pi$ gives $1+t(R_q-1)$. For $v\ge-1/2$,
+\[
+ \log(1+v)\ge 1-\frac1{1+v}
+   = v-\frac{v^2}{1+v}\ge v-2v^2.
+\]
+The first inequality is $\log a\le a-1$ at $a=(1+v)^{-1}$. Here
+$t(R_q-1)\ge-t\ge-1/16$. The choice of $\pi$ and the square bound imply
+\[
+ t\ge J((1-t)\pi+tq)-J(\pi)
+  =\E\log(1+t(R_q-1))
+  \ge t(\E R_q-1)-10Mt^2 .
+\]
+Dividing by $t$ gives the uniform ratio bound
+\begin{equation}\label{eq:numeraire}
+ \E\frac{H_q(Z)}{H_\pi(Z)}
+ \le 2+10Mt=\frac{21}{8}<3
+ \qquad\text{for every finite prior }q .
+\end{equation}
+No differentiation under an integral or existence of an exact
+maximizer is required.
+
+\emph{Step 3. Use translated competitors to control the residual.}
+Write $\delta_0$ for a unit mass at the origin of $H$. For fixed $z$
+give the atoms weights proportional to their contributions to
+$H_\pi(z)$, including the extra atom at zero. The resulting probability
+measure and its mean are
+\[
+ \rho_z(db)=\frac{\delta_0(db)+L_b(z)\pi(db)}{H_\pi(z)},\qquad
+ B(z)=\int b\,\rho_z(db).
+\]
+The map $B$ is continuous because the sums are finite, the kernels
+are continuous, and the denominator is positive. Now fix $u$ and let
+$q$ be the law obtained by translating $(\delta_0+\pi)/2$ by $u$.
+In particular
+$2(H_q(z)-1)=L_u(z)+\int L_{b+u}(z)\,d\pi(b)$.
+Jensen's inequality for the exponential and \eqref{eq:shift} give
+\begin{align*}
+ e^{\ip{z-2B(z)}{u}-\norm u^2}
+ &\le \int \frac{L_{b+u}(z)}{L_b(z)}\,\rho_z(db)\\
+ &=\frac{L_u(z)+\int L_{b+u}(z)\,d\pi(b)}{H_\pi(z)}
+   =\frac{2(H_q(z)-1)}{H_\pi(z)}.
+\end{align*}
+The term $L_u$ comes from translating the extra atom as well.
+Average over $z=Z$ and use \eqref{eq:numeraire} to get
+\eqref{eq:resid}. The competitor depends on $u$, but $B$ is unchanged.
+
+\emph{Step 4. Bound the length of the correction.}
+Apply Jensen to the convex function $b\mapsto e^{\norm b^2/2}$ under
+the same weights. Dropping the denominator, which is at least one,
+we get
+\[
+ e^{\norm{B(z)}^2/2}
+ \le\frac{1+\int e^{\ip z b-\norm b^2/2}\,d\pi(b)}{H_\pi(z)}
+ \le1+\int e^{\ip z b-\norm b^2/2}\,d\pi(b).
+\]
+For each atom, \eqref{eq:offset} at $b/2$ bounds
+$\E e^{\ip Z b-\norm b^2/4}$ by $M$. The integrand above has a
+larger quadratic penalty, so its mean is also at most $M$. This
+proves \eqref{eq:strong}. Finally, for a fixed unit vector $v$ take
+$u=tv$ in \eqref{eq:resid} and apply Lemma~\ref{lem:scalar}.
+For $X=\ip{Z-2B(Z)}{v}$ this gives
+$\E e^{X^2/8}\le6\sqrt2<64$. Let $R=|X|/3$. Since
+$X^2/9\le X^2/8$, we have $\E e^{R^2}\le64$, and
+$|X|=3R\le3(1+R)$. This proves the weak scale of the residual.
+\end{proof}
+
+\subsection{Why a Gaussian mixture appears}
+Let $\phi$ be the density of a centered Gaussian with covariance twice
+the identity on $H$. Since $\phi(z)$ is proportional to
+$e^{-\norm z^2/4}$, one has $L_b(z)=\phi(z-2b)/\phi(z)$. In an
+auxiliary experiment draw $b$ from $(\delta_0+\pi)/2$, then observe
+$2b$ plus Gaussian noise of density $\phi$. The observation has density
+$\phi(z)H_\pi(z)/2$. Bayes' rule assigns the weights $\rho_z$ to the
+possible $b$'s, so $2B(z)$ is the posterior mean of the shift
+\cite[(1.6)--(1.7)]{sg}. This interpretation explains the formula.
+The proof integrates against the actual law of $Z$, which need not
+be the law of any such observation.
+
+The correction also has a simple convex-geometric description:
+$B(z)$ is in the convex hull of the origin and the finitely many
+points in the support of $\pi$. This is immediate from its
+representation as the mean of the probability measure $\rho_z$.
+If the prior is supported in a ball of radius $r$, every such
+barycenter has norm at most $r$, by convexity of the ball. Translating
+the prior by a vector $u$ leaves the finite configuration of points
+unchanged except for its position. Equation~\eqref{eq:shift}
+measures the resulting change in Gaussian weight, while
+\eqref{eq:numeraire} bounds that change in expectation. This is the
+geometric content of the residual estimate: a convex average of
+shifts controls projections in all deterministic test directions.
+The quantitative bound still relies on the mixture optimization in
+the proof, not on convexity alone.
+
+One can visualize the corrected representative as a point obtained
+by moving the selected output in a direction assembled from these
+finite shifts. The correction need not be a vector that the process
+itself ever attains. This extra freedom is useful. Selecting a
+genuine smallest element controls its length but can give poor
+directional tails; selecting a fixed deterministic index avoids
+that directional selection effect but may yield a large length.
+The representative in Lemma~\ref{lem:anchor} is allowed to lie
+between or outside the observed outputs, provided it satisfies the
+two stated bounds. The proof estimates products of these auxiliary
+vectors rather than claiming that they are observed measurements.
+
+\subsection{Two supplementary facts}
+The next two observations describe how much a correction can cost
+and what hypothesis it implies. The proof of the matrix bounds uses
+only Lemma~\ref{lem:repair}.
+
+\begin{remark}[A deterministic displacement bound]\label{rem:capped}
+We can impose $\norm{B(z)}\le\sqrt{\log M}$ for every $z$, keeping
+\eqref{eq:strong} and \eqref{eq:resid}. In Step~1 optimize only over
+finite priors supported in the closed ball of this radius. This class
+contains $\delta_0$ and is closed under convex combinations, so Step~2
+gives the bound by $3$ for all competitors in the class. A translated
+competitor need not belong to it. To handle that issue, take a single
+point $b$ outside the ball. Then $\E L_b(Z)^2\le M e^{-\norm b^2}\le1$,
+and Cauchy--Schwarz gives
+\[
+ \E\frac{1+L_b(Z)}{H_\pi(Z)}\le1+\E L_b(Z)\le2.
+\]
+The ratio bound by $3$ thus holds for every point mass. Averaging in
+the point gives it for every finite $q$, including the translated
+competitor of Step~3. The mean $B(z)$ belongs to the ball by convexity.
+This argument includes $M=1$.
+
+The order of this radius is necessary for large $M$. On the real line take $Z=z$
+constant with $\norm z=\sqrt{\log M}$. Since
+$2\ip z b-\norm b^2=\norm z^2-\norm{z-b}^2$, the hypothesis holds.
+In \eqref{eq:resid} put $u=(z-2B(z))/2$. This forces
+$\norm{z-2B(z)}\le2\sqrt{\log 6}$, hence
+$\norm{B(z)}\ge\sqrt{\log M}/2-\sqrt{\log 6}$.
+\end{remark}
+
+\begin{remark}[A converse up to scale]\label{rem:reverse}
+Suppose $Z=W+2B$ for random vectors $W,B$ with
+$\E e^{\norm B^2/2}\le1+M$ and $\E e^{\ip W u-\norm u^2}\le6$
+for all $u$. Cauchy--Schwarz gives
+\[
+ \E e^{2\ip Z b/\sqrt{24}}
+ \le \big(\E e^{4\ip W b/\sqrt{24}}\big)^{1/2}
+     \big(\E e^{8\ip B b/\sqrt{24}}\big)^{1/2}.
+\]
+The first expectation is bounded by $6e^{16\norm b^2/24}$.
+For the second, $8\ip B b/\sqrt{24}\le\norm B^2/2+32\norm b^2/24$
+by completing the square. The two square roots contribute the
+combined factor $e^{(16+32)\norm b^2/48}=e^{\norm b^2}$, giving
+\[
+ \E e^{2\ip Z b/\sqrt{24}-\norm b^2}\le\sqrt{6(1+M)} .
+\]
+Thus, the decomposition implies a rescaled version of the input
+hypothesis even if the two terms are dependent.
+\end{remark}

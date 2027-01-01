@@ -1,0 +1,302 @@
+\section{Applications}\label{sec:extendedapplications}
+
+The consequences in Section~\ref{sec:applications} apply to any fixed
+bounded collection of coefficient vectors. This section develops
+applications in which the geometry of the collection provides
+an explicit scale. We then explain how the reference may be extended
+from independent columns to independent groups of columns. All
+claims below are written consequences or extensions of the preceding
+proof, rather than new formal verification claims.
+
+\subsection{Finite data sets and distance preservation}
+
+Take a fixed finite set $\mathcal X$ of $N\ge2$ distinct vectors in
+$\R^n$. In dimension reduction, one often wants the images of all
+pairs to retain their distances. The motivation in \cite[Section~1]{pv}
+is to obtain one probability estimate that covers the entire given
+set. Rather than use its difference set directly, normalize each
+nonzero difference before drawing the matrix:
+\[
+ T=\{(p-q)/\norm{p-q}:p,q\in\mathcal X,\ p\ne q\}.
+\]
+There are at most $N(N-1)$ unit vectors in $T$. The Gaussian complexity
+of this finite set has a simple bound. If $M=|T|$ and $t>0$, then
+\[
+ \E e^{t\max_{z\in T}|\ip{g}{z}|}
+ \le \sum_{z\in T}\E\big(e^{t\ip{g}{z}}+e^{-t\ip{g}{z}}\big)
+ =2M e^{t^2/2}.
+\]
+Each inner product is a standard normal, so the last equality follows
+by completing the square in its density. No independence between
+these inner products is needed. Jensen's inequality and taking
+logarithms give $\gamma(T)\le\log(2M)/t+t/2$.
+Choosing $t=\sqrt{2\log(2M)}$ gives
+$\gamma(T)\le\sqrt{2\log(2M)}\le C\sqrt{\log N}$.
+Using the same tail consequence as in Section~\ref{sec:applications},
+with radius one, yields with probability at least $1-\varepsilon$
+\[
+ |\norm{Ap-Aq}-\norm{D(p-q)}|\le \eta\norm{p-q},\qquad
+ \eta=CK\big(\sqrt{\log N}+\sqrt{\log(2/\varepsilon)}\big),
+\]
+for every pair. Homogeneity converts the unit-vector bounds back to
+the displayed distances. If every observed gain is at least $a>0$,
+the relative error in the weighted distance is at most $\eta/a$ for
+all distinct pairs, including very close ones. The normalization
+of the deterministic difference set avoided the minimum-separation
+condition that was necessary for an additive error estimate alone.
+To compare with the original Euclidean distances, one must still
+control the gains separately as in Section~\ref{sec:applications}.
+In particular, if $|D_{ii}-1|\le b$ for every $i$, the relative
+Euclidean distance error is at most $b+\eta$. This conclusion is
+conditional on the observed gain event; the main theorem supplies
+only the interaction estimate. It is not a new optimal dimension
+reduction rate for arbitrary column laws.
+
+\subsection{Sparse sensing and stability in the presence of noise}
+
+A common assumption in compressed sensing is that a signal uses only
+a small number of coordinates. Stable reconstruction from incomplete
+and inaccurate measurements is a central problem in this subject;
+see, for example, \cite{crt}. Our theorem supplies a comparison
+with the observed coordinate gains, which need not agree. It is
+useful to quantify this comparison on sparse vectors before asking
+whether those gains are individually well controlled.
+
+For integers $1\le k\le n$ let
+\[
+ T_k=\{x\in\R^n:\norm{x}=1,\ \#\{i:x_i\ne0\}\le k\}.
+\]
+This is a deterministic set: we prescribe all possible supports before
+drawing the matrix. We first derive its Gaussian complexity. For a
+fixed support $J$ with $k$ elements, the largest absolute inner product
+of a Gaussian vector $g$ with a unit vector on $J$ is $\norm{g_J}$,
+by Cauchy--Schwarz with equality in the direction of $g_J$.
+Every smaller support is contained in one of size $k$. Hence
+\[
+ \gamma(T_k)=\E\max_{|J|=k}\norm{g_J}.
+\]
+There are $M=\binom nk$ supports, and for a standard Gaussian vector
+on one such support, integration of the Gaussian density gives
+$\E e^{\norm{g_J}^2/4}=2^{k/2}$. If
+$W=\max_{|J|=k}\norm{g_J}^2$, then
+\[
+ e^{\E W/4}\le\E e^{W/4}
+ \le\sum_{|J|=k}\E e^{\norm{g_J}^2/4}=M2^{k/2}.
+\]
+The first inequality is Jensen's inequality; the second replaces a
+maximum by the sum of its nonnegative terms. Taking logarithms gives
+$\E W\le4\log\binom nk+2k\log2$. Jensen's inequality for the square
+root gives $\gamma(T_k)=\E\sqrt W\le\sqrt{\E W}$.
+Using $\log\binom nk\le k\log(en/k)$ yields
+\[
+ \gamma(T_k)\le\sqrt{\E W}
+ \le C\sqrt{k\log(en/k)}.
+\]
+Thus, the geometry of the sparse signal class enters through the
+support size and the number of possible supports, rather than through
+the full ambient dimension.
+
+Apply the tail result of Section~\ref{sec:applications}, with
+$\rad T_k=1$. For each $0<\varepsilon<1$ there is a universal constant
+$C$ such that, with probability at least $1-\varepsilon$,
+\begin{equation}\label{eq:sparseapplication}
+ \big|\norm{Ax}-\norm{Dx}\big|\le \eta_k\norm{x}
+ \quad\text{for every $k$-sparse $x$},\qquad
+ \eta_k=CK\big(\sqrt{k\log(en/k)}+\sqrt{\log(2/\varepsilon)}\big).
+\end{equation}
+The assertion extends from unit vectors to all sparse vectors by
+homogeneity, including the zero vector. In particular, no random
+choice of a support is inserted into the theorem.
+
+This yields an elementary stability criterion in weighted
+coordinates. Suppose $x_0$ and $\widehat x$ are both $s$-sparse,
+let $k=\min(2s,n)$, and suppose $y=Ax_0+\xi$ with
+$\norm\xi\le\delta$. If $\widehat x$ fits the observations within
+$\delta+\tau$, where $\tau\ge0$, then the difference
+$h=\widehat x-x_0$ is $k$-sparse and
+\[
+ \norm{Ah}\le\norm{A\widehat x-y}+\norm{y-Ax_0}
+ \le2\delta+\tau.
+\]
+On the event \eqref{eq:sparseapplication} we therefore have
+$\norm{Dh}\le2\delta+\tau+\eta_k\norm h$. If the smallest observed
+column length is $a>\eta_k$, then $\norm{Dh}\ge a\norm h$, so that
+\begin{equation}\label{eq:sparse-stability}
+ \norm{\widehat x-x_0}\le\frac{2\delta+\tau}{a-\eta_k}.
+\end{equation}
+In the absence of noise and fitting error the right side is zero.
+Hence the measurement map is injective on $s$-sparse vectors on this
+joint event. The inequality does not provide an algorithm for finding
+a sparse fit, nor does it assert that the required gain condition
+holds automatically. Unlike a statement of ordinary restricted
+isometry, it permits large differences between the observed gains.
+The latter are deliberately left separate from the interaction error.
+
+For a low-dimensional illustration, take the measured columns
+$A_1=(1,0)$ and $A_2=(1,1)$. They have different lengths. At the
+coefficient difference $h=(1,-1)$, the actual measurement is
+$Ah=(0,-1)$ with length one. The reference is
+$Dh=(1,-\sqrt2)$ with length $\sqrt3$. The discrepancy is
+$1-\sqrt3$ and the cross term is $Q_h=-2$. The reference retained
+both gains exactly; the loss in measured length is due to the
+alignment of the two columns. This example shows which effect is
+bounded in \eqref{eq:sparseapplication}. It is a displayed realization,
+not a separate probability assertion about the two deterministic columns.
+
+\subsection{Sparse random measurements with variable column gains}
+
+Consider an $m$-by-$n$ matrix with independent entries
+$A_{ji}=\epsilon_{ji}B_{ji}/\sqrt{mp}$, where the $\epsilon_{ji}$ are fair
+signs, $B_{ji}$ are Bernoulli variables equal to one with probability
+$p\in(0,1]$, and $m\ge1$. All signs and Bernoulli variables are
+mutually independent. This model is related to the approximate sparse
+matrix model of \cite[Section~2]{pv}, but the realized columns here
+are not normalized after drawing the matrix. The columns are centered
+and independent. For a fixed unit output direction $v$, condition on
+the masks $B_{ji}$. Comparing the power series of $\cosh$ and the
+Gaussian moment generating function, as in Example~\ref{ex:iid}, gives
+\[
+ \E_{\epsilon} e^{t\ip{A_i}{v}}
+ =\prod_j\cosh(tB_{ji}v_j/\sqrt{mp})
+ \le e^{t^2/(2mp)}.
+\]
+The last expression does not depend on the masks, so the bound also
+holds under the full law. The Gaussian integration used in
+Example~\ref{ex:iid} now yields $K\le 2/\sqrt{mp}$.
+
+The diagonal entries are $D_{ii}=\sqrt{N_i/(mp)}$ with
+$N_i=\sum_jB_{ji}$. The following calculation gives a separate estimate
+for the gains. For $|t|\le1$, independence and
+$\log(1+u)\le u$ for $u>-1$ imply
+\[
+ \log\E e^{t(N_i-mp)}
+ =m\log(1+p(e^t-1))-tmp
+ \le mp(e^t-1-t)\le mp t^2.
+\]
+The last inequality follows by the exponential power series at
+$|t|\le1$. For $0<b<1$, Markov's inequality at $t=b/2$ and then
+at $t=-b/2$ gives
+$\Prb\{|N_i-mp|>bmp\}\le2e^{-b^2mp/4}$.
+Taking the union over columns bounds the event of any failing gain by
+$2n e^{-b^2mp/4}$. On the complementary event,
+\[
+ |D_{ii}-1|=\frac{|N_i/(mp)-1|}{\sqrt{N_i/(mp)}+1}\le b.
+\]
+Combining this with \eqref{eq:sparseapplication} by another union
+bound, with probability at least $1-\varepsilon-2n e^{-b^2mp/4}$
+we have
+\[
+ (1-b-\eta_k)\norm x\le\norm{Ax}
+ \le(1+b+\eta_k)\norm x
+ \quad\text{for every $k$-sparse $x$}.
+\]
+When $b+\eta_k<1$, this gives an ordinary restricted norm estimate.
+Squaring the two bounds gives the corresponding restricted isometry
+estimate of squared norms. This is a sufficient estimate, not an
+optimized sampling rate. In this model a larger expected number
+$mp$ of nonzero entries helps both parts, but the required constants
+in the two probability estimates may be very different. The important
+point is the separation of the two mechanisms: counting nonzero
+entries bounds the gains, and the column-interaction theorem bounds
+the residual distortion. No conditioning on the observed gains is
+used to infer an interaction bound.
+
+\subsection{Different directional scales for different coordinates}
+
+Suppose the independent centered columns instead satisfy individual
+bounds $\norm{A_i}_{\psi_2}\le K_i$ for deterministic $K_i\ge0$.
+The same matrix may have directions of very different statistical
+variability. Let $W=\diag(K_1,\ldots,K_n)$. For $K_i>0$ define
+$\widetilde A_i=A_i/K_i$; for $K_i=0$ define $\widetilde A_i=0$.
+Indeed $A_i=0$ almost surely in the latter case by the projection
+assumption. Define
+$\widetilde D=\diag(\norm{\widetilde A_1},\ldots,\norm{\widetilde A_n})$.
+Since each $K_i$ is nonnegative, $\norm{A_i}=K_i\norm{\widetilde A_i}$
+holds almost surely. Thus $A=\widetilde A W$ and
+$D=\widetilde D W$ almost surely.
+The normalized columns in this argument are rescaled by deterministic
+bounds, not by their own random lengths. They remain independent,
+centered, and have directional subgaussian norms at most one.
+Consequently, apply Theorem~\ref{thm:main} to the prescribed set $WT$:
+\begin{equation}\label{eq:weighted-application}
+ \E\sup_{x\in T}\big|\norm{Ax}-\norm{Dx}\big|
+ \le C_*\,\gamma(WT).
+\end{equation}
+In addition, Theorem~\ref{thm:osc} applies to $WS$ with its width and
+diameter in place of those of $S$. This can be more informative than
+using the largest directional bound on every coordinate.
+For instance, for $T=\{(1,1)\}$ in two coefficient dimensions,
+$\gamma(WT)=\sqrt{2/\pi}\sqrt{K_1^2+K_2^2}$. Applying the common-scale
+bound would give the larger or equal complexity term
+$\sqrt{2/\pi}\sqrt2\max(K_1,K_2)$. For a test set supported entirely
+on coordinates with small $K_i$, the benefit can be greater. Equation
+\eqref{eq:weighted-application} is an exact consequence of the theorem
+under deterministic bounds; arbitrary data-selected rescalings are
+not justified by this argument.
+
+\subsection{Measurements organized into independent groups}\label{sec:blockapplication}
+
+In some measurement models several coordinates may share a random
+source, while disjoint groups are independent. A natural reference
+then preserves all interactions inside each group and removes the
+interactions between groups. The same proof supplies the following
+extension, stated with its assumptions explicitly.
+
+Fix a deterministic partition $J_1,\ldots,J_r$ of $[n]$ and write
+$A^{(j)}$ for the random linear map formed by the columns indexed by
+$J_j$. Assume these maps are mutually independent and centered, and
+that for all deterministic coefficient vectors $z\in\R^{J_j}$ and
+unit output vectors $v$,
+\[
+ \norm{\ip{A^{(j)}z}{v}}_{\psi_2}\le K\norm z.
+\]
+Define the realized reference
+\begin{equation}\label{eq:blockreference}
+ R(x)=\left(\sum_{j=1}^r\norm{A^{(j)}x_{J_j}}^2\right)^{1/2},
+ \qquad Q_x^{\rm b}=\norm{Ax}^2-R(x)^2.
+\end{equation}
+We claim, for every fixed bounded coefficient set $T$,
+\begin{equation}\label{eq:blockapplication}
+ \E\sup_{x\in T}\big|\norm{Ax}-R(x)\big|\le C K\gamma(T).
+\end{equation}
+Here the universal constant can be taken as in the main theorem.
+To verify the claim, put $Y_j(x)=A^{(j)}x_{J_j}$. Expanding the square
+of the sum gives $Q_x^{\rm b}=\sum_{i\ne j}\ip{Y_i(x)}{Y_j(x)}$.
+Randomly split the groups, rather than the individual columns, into
+$U_x=\sum_{j\in I}Y_j(x)$ and $V_x=\sum_{j\notin I}Y_j(x)$.
+The calculation of Section~\ref{sec:cuts} holds for any finite family
+of vectors, with $Y_j(x)$ playing the role of $x_jA_j$:
+\[
+ Q_x^{\rm b}=4\Ec\ip{U_x}{V_x},\qquad
+ \Ec(\norm{U_x}+\norm{V_x})^2\le\norm{Ax}^2+R(x)^2.
+\]
+For a fixed split the processes are independent. For a fixed pair
+$x,y$ and direction $v$, the centered random variables
+$\ip{A^{(j)}(x-y)_{J_j}}{v}$ are independent across groups, with
+subgaussian scales bounded by $K\norm{(x-y)_{J_j}}$. The sum of the
+squares of these scale bounds is at most $K^2\norm{x-y}^2$. The
+scalar moment generating function proof of Lemma~\ref{lem:scalar}
+therefore gives the same weak increment scale as before. Applying
+Theorem~\ref{thm:product} and the expectation calculation of
+Section~\ref{sec:cuts}, then passing to countable dense subsets as in
+that section, proves \eqref{eq:blockapplication}. The same substitution
+in the normalized quadratic tail argument gives the tail estimate
+of Theorem~\ref{thm:osc} with $Q^{\rm b}_x$ and
+$e_x=\norm{Ax}+R(x)$ in its ratio. This is a written extension of
+that proof, not a separate formal verification claim.
+
+For a concrete three-coordinate example, suppose the first two
+columns are $\epsilon e_1$ and $\epsilon e_1$ with the same fair sign,
+and the third is $\eta e_2$ with an independent fair sign.
+Group the first two columns together. The coefficient vector
+$x=(1,-1,0)$ gives length zero both before and after the grouped
+reference; the diagonal reference would give $\sqrt2$. The shared
+sign means that the independent-column theorem cannot be applied
+directly. The grouped directional condition holds here because
+$|z_1+z_2|\le\sqrt2\norm z$ and the other group is a single bounded
+sign. Since the two groups happen to point along perpendicular axes,
+$R(x)=\norm{Ax}$ for every coefficient vector in this example.
+More generally, \eqref{eq:blockapplication} controls the residual
+cross-group interactions. The open question is how much dependence
+between groups can be tolerated, and with what reference; see
+Section~\ref{sec:open}.

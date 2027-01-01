@@ -1,0 +1,385 @@
+\section{Chaining with corrected representatives}\label{sec:products}
+
+We now prove Theorem~\ref{thm:product}. We use \emph{chaining} in
+the following concrete sense. Starting with the finite set $S$, split
+each nonsingleton cell into smaller cells, its children. Continue until
+each cell is a singleton. Every point belongs to a nested sequence
+from the root $S$ down to its singleton. We compare successive
+representatives along this sequence. There are three tasks. We must
+control the number of comparisons, construct a representative with
+both estimates from Section~\ref{sec:results}, and show that the sum
+of product increments still permits division at the endpoints.
+
+\subsection*{A small partition tree}
+
+To make the nested cells tangible, let
+$a=1/64$ and use the deterministic set $S=\{0,a,1,1+a\}$ on the
+real line. The greedy partition of Appendix~\ref{app:geometry},
+breaking ties in increasing coordinate order, first separates it
+into the two cells $\{0,a\}$ and $\{1,1+a\}$: the first core
+can be $\{0\}$, and the removal neighborhood has radius
+$(1+a)/32$, which contains $a$ but not one. The second child is
+formed from the remaining two points. At the next level each of
+these cells splits into singletons. The entire tree is
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(310,97)
+\put(95,80){\makebox(120,13){$\{0,a,1,1+a\}$}}
+\qbezier(155,78)(120,66)(79,55)
+\qbezier(155,78)(195,66)(232,55)
+\put(38,41){\makebox(82,13){$\{0,a\}$}}
+\put(190,41){\makebox(84,13){$\{1,1+a\}$}}
+\qbezier(79,39)(62,29)(38,16)
+\qbezier(79,39)(95,29)(117,16)
+\qbezier(232,39)(215,29)(194,16)
+\qbezier(232,39)(250,29)(272,16)
+\put(18,2){\makebox(40,13){$\{0\}$}}
+\put(97,2){\makebox(40,13){$\{a\}$}}
+\put(174,2){\makebox(40,13){$\{1\}$}}
+\put(243,2){\makebox(58,13){$\{1+a\}$}}
+\end{picture}
+\end{center}
+The parent diameter is $1+a$; each child has diameter $a$,
+which is smaller than $(1+a)/16$. In one input dimension the
+two extreme points determine the width, since a scalar Gaussian
+is positive or negative with equal probabilities. Hence
+\[
+ w(S)=\frac{1+a}{\sqrt{2\pi}},\qquad
+ w(\{0,a\})=w(\{1,1+a\})=\frac{a}{\sqrt{2\pi}}.
+\]
+Here also $L(S)=a/\sqrt{2\pi}$, since a subset of diameter at
+most $(1+a)/16$ cannot meet both children. A singleton has width
+and diameter zero. For a general finite set the geometry need not
+be so simple; the deterministic inequality below is a substitute
+for this explicit calculation.
+
+To estimate a difference at two endpoints, a product constructed
+at the root is compared with the product at a child and then at
+its descendant. Each branch ends at an actual output pair. The
+same root product is used on both branches, so it disappears
+when subtracting the two approximations. The remaining estimates
+must be proportional to the endpoint lengths or to a geometric
+correction cost. The partition lemma ensures that successive
+geometric costs do not have to be added independently at every
+level.
+
+\subsection{How the partition controls the sum}
+Recall $L,F,G$ from \eqref{eq:potential}. In the next lemma $z$ and
+$u$ are nonnegative numbers. We will substitute values of random
+budgets into this deterministic inequality.
+
+\begin{lemma}[Deterministic partition]\label{lem:partition}
+For every nonempty finite $S$ of diameter $s$, one has
+$64s\le F(S)\le\cg w(S)$. If $s>0$ there is a partition into
+nonempty proper subsets $S_i$, numbered from $i=0$, with
+$\delta_{S_i}\le s/16$ such that
+\begin{equation}\label{eq:step}
+ G(S_i,u)+\tfrac12s(1+u)\le G(S,z)
+ \quad\text{if}\quad z,u\ge0,\quad
+ u\le z+8+2\sqrt{\log(i+1)} .
+\end{equation}
+\end{lemma}
+
+Appendix~\ref{app:geometry} proves this by choosing a small subset of
+largest available width and removing a neighborhood around one of
+its points. The index $i$ records the order of removal. A child removed late
+has many preceding cores whose widths are at least its local width. Gaussian
+comparison then forces a drop in $F$ large enough to accommodate the
+$\sqrt{\log(i+1)}$ cost of combining its budget with the others.
+The term $s(1+u)/2$ in \eqref{eq:step} pays for the comparison between
+parent and child. Both processes use this same deterministic partition.
+
+\subsection{First control one direction over a whole cell}
+
+Before choosing a representative, take a fixed input $t$ in its
+cell and a fixed output direction $v$. The following result
+controls the largest projected displacement relative to $U_t$.
+The maximum is taken over every input in the cell, so it can
+later be applied even when a particular input is selected by
+the observed outputs. What is important is that the direction $v$
+is fixed while deriving this maximum estimate. This is weaker
+than estimating the maximum Euclidean norm of the displacements,
+which would require optimizing over output directions as well.
+\begin{lemma}[Scalar projections]\label{lem:chain}
+On a nonempty finite set $S$ suppose $U_x-U_y$ has weak scale
+$\kappa\norm{x-y}$ for all fixed $x,y\in S$, where $\kappa\ge0$.
+For fixed $t\in S$ and fixed vector $v$ there is a budget $R$ such that almost surely
+\begin{equation}\label{eq:scalar}
+ \max_{x\in S}|\ip{U_x-U_t}{v}|\le2\kappa G(S,R)\norm v .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use induction on the number of points. For a singleton or $v=0$
+take $R=0$. Otherwise write $s=\delta_S$, use
+Lemma~\ref{lem:partition} and fix a point $t_i\in S_i$ for each
+child before observing the process. For $x\in S_i$ insert $U_{t_i}$
+between $U_x$ and $U_t$. By induction, the projection of the first
+difference has magnitude at most $2\kappa G(S_i,R_i)\norm v$ for
+all $x\in S_i$ with one budget $R_i$. For the second difference,
+\eqref{eq:weak} in direction $v/\norm v$ gives the bound
+$\kappa s(1+R'_i)\norm v$ since $\norm{t_i-t}\le s$.
+
+Combine $R_i,R'_i$ with equal weights and then combine all the
+resulting child budgets using \eqref{eq:pool} with weights
+$1/((i+1)(i+2))$. Denote the final budget by $z$. Both original
+budgets at child $i$ are bounded by
+$u_i=z+2+2\sqrt{\log(i+1)}$. Since $G$ increases in its second
+argument, the sum of the two bounds is at most
+\[
+ 2\kappa\norm v\big(G(S_i,u_i)+s(1+u_i)/2\big)
+ \le2\kappa\norm v G(S,z)
+\]
+by \eqref{eq:step}. This works for every child at once, proving
+\eqref{eq:scalar}.
+\end{proof}
+
+\subsection{From a selected output to a representative}
+We will choose the shortest output in a cell. First we show that
+the correction works for any measurable selection. The proof uses
+the maximum in \eqref{eq:scalar} \emph{before} making the selection.
+No projection estimate at a random index is assumed.
+
+\begin{lemma}[Representative]\label{lem:anchor}
+Under the hypotheses of Lemma~\ref{lem:chain} with $\kappa>0$, let
+$Y$ be a measurable vector with value in $\{U_x:x\in S\}$ at each
+outcome. There are a vector $P$ and a budget $R$, both measurable
+with respect to $(Y,(U_x)_{x\in S})$, such that
+\begin{align}
+ \norm{P-Y}&\le32\kappa G(S,R),\label{eq:proxysize}\\
+ P-U_x&\ \text{has weak scale }32\kappa\delta_S
+                 \quad\text{for each fixed }x\in S.\label{eq:proxydir}
+\end{align}
+For a singleton we can take $P=Y$. If $Y$ is an output of least norm
+chosen by a fixed tie rule, $P$ depends only on the $U$ family and
+\begin{equation}\label{eq:min}
+ \norm P\le\norm{U_x}+32\kappa G(S,R)
+                      \quad\text{simultaneously for }x\in S .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a singleton take $P=Y$ and $R=0$. Otherwise write $s=\delta_S>0$
+and fix a deterministic reference point $t\in S$. Define the scale
+$r$, normalized displacement $Z$ and width parameter $a$ by
+\[
+ r=4\kappa s,\qquad Z=(Y-U_t)/r,\qquad a=F(S)/s .
+\]
+Here $Z$ denotes the input of Lemma~\ref{lem:repair}, distinct from
+the matrix errors $Z_x$. For each fixed $b$, Lemma~\ref{lem:chain}
+gives a budget $R_b$ with
+\[
+ 2\ip Z b
+ \le\frac2r\max_{x\in S}|\ip{U_x-U_t}{b}|
+ \le\frac{4\kappa}{r}\big(F(S)+s R_b\big)\norm b
+ =(a+R_b)\norm b .
+\]
+The scalar quadratic $ct-t^2$ is at most $c^2/4$. Thus
+$2\ip Z b-\norm b^2\le(a+R_b)^2/4\le a^2+R_b^2$.
+The last inequality follows from $(a+R_b)^2\le2(a^2+R_b^2)$.
+After exponentiation and integration we obtain \eqref{eq:offset}
+with $M=64e^{a^2}$. This may be an enormous factor. The point of
+Lemma~\ref{lem:repair} is that it disappears from the directional
+estimate for the residual.
+
+With $B$ supplied by that lemma put $P=Y-2rB(Z)$. Then
+$P-U_t=r(Z-2B(Z))$ has weak scale $3r$. For a fixed $x$,
+$U_t-U_x$ has weak scale at most $\kappa s$. The sum rule following
+\eqref{eq:pool} gives weak scale
+$2(3r+\kappa s)=26\kappa s\le32\kappa s$ for $P-U_x$.
+
+To bound the displacement define $R\ge0$ by
+\[
+ e^{R^2}=1+\frac{\exp(\norm{B(Z)}^2/2)}{2e^{a^2}} .
+\]
+The right side has mean at most $1+(1+64e^{a^2})/(2e^{a^2})<64$
+by \eqref{eq:strong}. Moreover
+$\norm{B(Z)}^2/2\le\log 2+a^2+R^2$ by taking logs, so
+$\norm{B(Z)}\le2(1+a+R)$. Consequently
+\[
+ \norm{P-Y}=2r\norm{B(Z)}
+ \le16\kappa\big(s+F(S)+sR\big)
+ \le32\kappa G(S,R)
+\]
+because $s\le F(S)$. The function $B$ is continuous and is fixed by
+a choice made using the law of $Z$. Thus, the displayed constructions
+have the asserted measurability. To take a least-norm output, order
+the points of $S$ in advance and use the first minimizer. Its event
+of selection is a finite intersection of measurable strict and weak
+comparisons of lengths. Now $\norm Y\le\norm{U_x}$ for every $x$,
+and the triangle inequality proves \eqref{eq:min}.
+\end{proof}
+
+Alternatively, Remark~\ref{rem:capped} gives the deterministic
+bound $\norm{P-Y}\le8\kappa\sqrt{F(S)^2+s^2\log64}\le9\kappa F(S)$
+using $F(S)\ge64s$. The random bound \eqref{eq:proxysize} suffices
+for the proof below.
+
+\subsection{Comparing products along the partition}
+
+Why does independence enter at this stage rather than at the
+final division? For fixed $x,y$ and independent process families,
+\[
+ \ip{U_x-U_y}{V_x}+\ip{U_y}{V_x-V_y}
+ =\ip{U_x}{V_x}-\ip{U_y}{V_y}.
+\]
+The first increment is independent of its $V$ multiplier;
+the second is independent of its $U$ multiplier. If $V_x$ has
+large length, its contribution is correspondingly large, but the
+directional estimate multiplies it by its actual length. We need
+this structure when $x$ and $y$ are replaced by representatives
+at different scales. Constructing the $U$-representative using
+only $U$ and the $V$-representative using only $V$ preserves the
+same independence at the level of those auxiliary random vectors.
+A representative selected using both families would not have
+this guarantee.
+In each cell let $P_U$ and $P_V$ denote the representatives from
+Lemma~\ref{lem:anchor} using least-norm outputs of the two processes
+separately. They need not come from the same index. Their product is
+a common reference for every point in the cell. Fix the partition,
+the ordering for ties, the reference points and the law-dependent
+correction maps for all cells before the induction. This ensures that
+the same child representatives occur in the edge identity and the
+inductive estimate.
+
+\begin{lemma}[Product relative to a common reference]\label{lem:bilinear}
+Under the hypotheses of Theorem~\ref{thm:product}, there is one budget
+$R$ such that, almost surely, simultaneously for all $x\in S$,
+\begin{equation}\label{eq:bil}
+ |C_x-\ip{P_U}{P_V}|\le256\kappa G(S,R)
+                       \big(m_x+128\kappa G(S,R)\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Induct on the cardinality of $S$. On a singleton both representatives
+equal the corresponding outputs, so the claim holds with $R=0$.
+Otherwise let $s=\delta_S$ and choose the partition of
+Lemma~\ref{lem:partition}. Write $P_{U,i},P_{V,i}$ for the
+representatives in child $S_i$.
+
+\emph{Compare child and parent through a fixed point.}
+Fix $t_i\in S_i$ deterministically. The differences
+$P_{U,i}-U_{t_i}$ and $P_U-U_{t_i}$ both have weak scale at most
+$32\kappa s$ by \eqref{eq:proxydir}. Subtract them using the sum rule
+to get weak scale $2(32\kappa s+32\kappa s)=128\kappa s$
+for $P_{U,i}-P_U$. The same argument
+with $V_{t_i}$ gives this scale for $P_{V,i}-P_V$. Using the same
+fixed point in each pair of differences eliminates the process value
+without testing a random index.
+
+\emph{Keep the opposite multiplier independent.}
+The algebraic identity on the edge from $S$ to $S_i$ is
+\begin{equation}\label{eq:edge}
+ \ip{P_{U,i}}{P_{V,i}}-\ip{P_U}{P_V}
+ =\ip{P_{U,i}-P_U}{P_{V,i}}+\ip{P_U}{P_{V,i}-P_V}.
+\end{equation}
+This uses the same bilinear expansion as \cite[(2.12)]{bm}, with
+an exchange of the two factors. Here each
+approximating vector is selected and corrected using just its own
+process. The first increment depends only on the $U$ tuple, and its multiplier
+only on the independent $V$ tuple. The roles reverse in the second
+term. By \eqref{eq:opposite} the two absolute values are bounded by
+\[
+ 128\kappa s(1+R_1)\norm{P_{V,i}},\qquad
+ 128\kappa s(1+R_2)\norm{P_U}
+\]
+with two budgets for this child.
+
+\emph{Obtain one bound for every point.}
+There are five budgets to combine at child $i$. Two are those just
+obtained, one comes from the induction hypothesis in $S_i$, and two
+come from \eqref{eq:min} for $P_{V,i}$ and $P_U$. Pair them in at most
+three successive rounds, carrying a leftover budget forward in a round
+with an odd number. Each pairing adds at most one to the comparison
+with its resulting budget. Combine the child budgets by \eqref{eq:pool}
+with the same weights as in Lemma~\ref{lem:chain}. If $z$ denotes the
+final budget then all five variables for child $i$ are bounded by
+$u=z+4+2\sqrt{\log(i+1)}$. Their mutual dependence is unrestricted.
+
+For this child set $f=G(S_i,u)$ and $g=G(S,z)$. Inequality
+\eqref{eq:step} gives $f+s(1+u)/2\le g$. Since $f,s,u\ge0$, this gives $f\le g$ and $su\le2g$.
+Also $F(S)\le G(S,z)=g$ because $z\ge0$, so
+$G(S,u)=F(S)+su\le3g$. For $x\in S_i$ the two size estimates yield
+\[
+ \norm{P_U}+\norm{P_{V,i}}
+ \le \norm{U_x}+96\kappa g+\norm{V_x}+32\kappa f
+ \le m_x+128\kappa g .
+\]
+The child estimate and the two terms of \eqref{eq:edge} therefore give
+\begin{align*}
+ |C_x-\ip{P_U}{P_V}|
+ &\le256\kappa f(m_x+128\kappa f)
+       +128\kappa s(1+u)(m_x+128\kappa g)\\
+ &\le256\kappa\big(f+s(1+u)/2\big)(m_x+128\kappa g)\\
+ &\le256\kappa g(m_x+128\kappa g).
+\end{align*}
+Although $f$ and $u$ depend on the child, the final bound uses the
+same $g$ for every child. The set and its partition tree are finite,
+so the finitely many almost-sure estimates hold on a single event of
+probability one. This completes the induction.
+\end{proof}
+
+\subsection{Cancellation and division}
+
+There are two cases, depending on the total endpoint length. A bound for an
+unnormalized product difference has a term linear in the endpoint
+lengths and a term quadratic in the geometric correction cost.
+If the sum of endpoint lengths is at least that cost, then the
+quadratic contribution can be absorbed into the linear term.
+If the sum is smaller, dividing the quadratic contribution
+directly would be ineffective. Instead the elementary bound
+$|\ip{u}{v}|\le(\norm u+\norm v)^2/4$ bounds each original
+product by the square of its own endpoint scale. In that regime
+the small denominator is accompanied by a comparably small
+numerator. The proof below combines the two estimates, including
+the case of zero denominator, without ever using the largest
+output norm over the whole set.
+\begin{proof}[Proof of Theorem~\ref{thm:product}]
+Use the budget from Lemma~\ref{lem:bilinear} and put $t=\kappa G(S,R)$.
+For a pair $x,y$ let $d=m_x+m_y$. Subtract the two errors relative
+to the same root product and apply the triangle inequality. We obtain
+\[
+ |C_x-C_y|\le256t(m_x+128t)+256t(m_y+128t)=256t(d+256t).
+\]
+We never need to estimate the root product by itself. It could even
+lack a finite first moment.
+
+When $d\ge t$, the last bound is at most $256\cdot257\,td$.
+When $d<t$, division of the $t^2$ term by $d$ would give a poor
+bound. Instead use
+$|C_x|\le\norm{U_x}\norm{V_x}\le m_x^2/4$ and the same inequality
+at $y$ to get
+\[
+ |C_x-C_y|\le(m_x^2+m_y^2)/4\le d^2/4\le td/4 .
+\]
+Here $m_x,m_y$ are nonnegative, so $m_x^2+m_y^2\le(m_x+m_y)^2=d^2$.
+The condition $d<t$ implies $d^2\le td$.
+Thus $|C_x-C_y|\le\cp td$ for every pair since $256\cdot257<\cp$.
+At $d=0$ both products vanish. Division for $d>0$ followed by the
+maximum gives \eqref{eq:product}, with the bounds on $F$ supplied
+by Lemma~\ref{lem:partition}.
+
+For clarity, the proof can be carried out on the product of the
+two tuple laws. To return to the original probability space we need
+no additional randomness there. For $\delta_S>0$ the quantity
+\[
+ R_*=\frac{(B_S/(\cp\kappa)-F(S))_+}{\delta_S}
+\]
+is a measurable function of the tuples. It is at most $R$ almost
+surely on the product space, hence is a budget there. Independence gives the same
+joint law on the original space. Therefore the expectation of
+$e^{R_*^2}$ is the same on both spaces and is at most $64$.
+The positive part in the definition ensures
+$B_S/(\cp\kappa)\le F(S)+\delta_S R_*$.
+This is the required inequality on the original space. For $\delta_S=0$
+take zero. Finally, the maximum of $r^p e^{-r^2}$ on $r\ge0$ is
+$(p/(2e))^{p/2}$. Thus $\norm R_p\le64^{1/p}\sqrt{p/(2e)}$
+for any budget. The triangle inequality in \eqref{eq:product} proves
+the asserted moment bound.
+\end{proof}
+
+\begin{remark}[Where independence is used]
+The two representatives in \eqref{eq:edge} must be constructed
+separately. Otherwise the multiplier could reveal information about
+the increment being tested. Once each projection has been estimated,
+the budgets and the endpoint lengths may be dependent. Combining the
+budgets and dividing by the endpoint lengths are pointwise operations.
+\end{remark}

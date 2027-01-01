@@ -1,0 +1,96 @@
+\subsection*{How the proof works: from finite fields to a family of frames}
+
+We outline the mechanism of the proof in concrete terms before carrying out its algebraic and analytic steps. Each of the following observations either motivates a calculation in the subsequent sections or gives an elementary example of that calculation. They do not replace the full proofs.
+
+\subh{A finite-group kernel supplies the phase pattern}
+The smallest alternating character kernel can be seen on the three-element field \(\F_3=\{0,1,2\}\). Addition and multiplication are taken modulo three. Its quadratic character is
+\[
+ \chi_3(0)=0,\qquad \chi_3(1)=1,\qquad \chi_3(2)=-1,
+\]
+because one is the only nonzero square. The function \(K(x)=\ii\chi_3(x)\) gives the translation matrix
+\[
+ [K]=\begin{pmatrix}
+ 0&-\ii&\ii\\\ii&0&-\ii\\-\ii&\ii&0
+ \end{pmatrix}.
+\]
+It has zero diagonal, is Hermitian, and satisfies \(K^2=3I_3-J_3\), where \(J_3\) has every entry one. For example the diagonal entries of \(K^2\) are two because each is the sum of the squared magnitudes of two unit entries; its off-diagonal entries are all \(-1\), as follows by multiplying the displayed matrix. Also \(K\mathbf1=0\). The orientation rule \(u\to v\) when \(K(u-v)=\ii\) produces the directed three-cycle \(0\to2\to1\to0\). A \emph{tournament} in general is a directed graph in which exactly one of the two orientations is chosen for every pair of distinct vertices.
+
+For every finite field of order \(q\equiv3\pmod4\), the quadratic character has the same oddness under negation, and the character sum in Section~\ref{sec:prelim} proves its analogous square identity. This is why these fields supply the two factors of our construction. The more general alternating kernels in the theorem are abstract functions satisfying precisely the identities needed in the multiplication, whether or not they arise from these particular characters.
+
+\subh{Two phase axes and the interior}
+On a product group \(U\times V\), a nonzero difference has one of three types: its second coordinate is zero, its first coordinate is zero, or both are nonzero. In \eqref{eq:A}, the first two terms prescribe the phases on the two coordinate axes. The last term prescribes the values of the interior as products of phases attached to the two factors. Each alternating kernel has only the three values zero and \(\pm\ii\), so only nine classes of differences occur, including the zero difference. Figure~\ref{fig:phase-geometry} displays the three nonzero types and their two-sheet signature entries. The four unit phases thus specify every entry regardless of the dimension.
+
+The unit-circle conditions alone do not guarantee a frame. As a deliberately inadequate example, use two copies of \(\F_3\) and set all four phases equal to one. The resulting matrix \(A\) in \eqref{eq:A} is \(J_9-I_9\). It has unit-modulus off-diagonal entries, but
+\[
+ A^2=(J_9-I_9)^2=8I_9+7(J_9-I_9),
+\]
+so the real part of its square is not \(8I_9\). Direct substitution into \eqref{eq:four} similarly gives \(E_0=E_1=E_2=7\) and \(E_3=0\). This example illustrates why the nonlinear balancing equations are indispensable; it is not a solution of the construction.
+
+\subh{Why there are only four equations}
+For a single group of order \(m\), let \(R=J-I\), as in the preliminaries. Since \(J^2=mJ\), expansion gives
+\[
+ R^2=(J-I)^2=(m-1)I+(m-2)R.
+\]
+The vanishing sum of \(K\) gives \(RK=-K\), while its conference-type identity is \(K^2=(m-1)I-R\). Therefore products of \(I,R,K\) stay in their three-dimensional linear span. This drastic algebraic simplification persists on the product group, where there are nine basis tensors. Taking entrywise real parts eliminates every term containing an odd number of the pure imaginary kernels. Five real tensors remain:
+\[
+ I_U\otimes I_V,\quad I_U\otimes R_V,\quad
+ R_U\otimes I_V,\quad R_U\otimes R_V,\quad K\otimes L_0.
+\]
+The coefficient of the first is already prescribed by the unit-circle constraints. This explains why the remaining four coefficients are precisely the four scalar compatibility equations in \eqref{eq:four}. Furthermore the off-diagonal tensor supports are distinct on the axes, and the two interior tensors can be separated by reversing one nonzero coordinate. Thus vanishing of the four coefficients is necessary as well as sufficient; Section~\ref{sec:equiv} provides the full calculation.
+
+The special companion matrix \(\cn A+\ii I\) then connects these small equations to the much larger conference matrix. It supplies the phases \(\pm\ii\) between the two copies at each location (the twins) and conjugates the off-diagonal entries between the two sheets. Abelian convolution makes \(A\) commute with its entrywise conjugate, and the two imaginary diagonal terms cancel in the product
+\[
+ (\cn A+\ii I)(\cn A-\ii I)=\cn A^{\,2}+I .
+\]
+The conference-square condition consequently reduces to the real-part equation in \eqref{eq:companion}. In this way the balancing equations enforce all the tight-frame constraints rather than only approximate equiangularity.
+
+\subh{From an algebraic signature to actual generating vectors}
+A circulant matrix is a matrix whose rows and columns are indexed by a cyclic group and whose entry depends only on their index difference. For example the function \(u(0)=1,u(1)=2,u(2)=3\) on \(\Z_3\) gives
+\[
+ [u]=\begin{pmatrix}1&3&2\\2&1&3\\3&2&1\end{pmatrix}.
+\]
+Its three columns are exactly the three cyclic translations of one vector, although they do not form an ETF. On a general finite abelian group, a character is a homomorphism from the group to the unit circle; the characters play the role of the Fourier modes of a circulant matrix. Convolution acts diagonally on these modes.
+
+The two companion sheets give a two-dimensional Fourier block for every character. At an exact solution of the four equations the Gram block has trace two and rank one, so it factors into the two complex Fourier coefficients of the two generating functions. This is the finite-dimensional reason why two functions suffice. Recovering the two functions by Fourier inversion is the synthesis in Section~\ref{sec:equiv}. The special algebra of the two alternating kernels makes even that synthesis simpler, since just nine tensor projections suffice, as shown in Section~\ref{sec:direct}. If the group orders are distinct primes, the Chinese remainder isomorphism identifies the product group with one cyclic group of order \(mn\); the two translation families then become two ordinary circulant blocks.
+
+\subh{Why separation and triangle phases certify nonproduct structure}
+A frame can be optimal with repeated phase patterns, as Example 3 showed. The proofs excluding off-diagonal templates must therefore preserve information beyond the modulus of the entries. The conditions \eqref{eq:triples} and \eqref{eq:squares} have separate purposes. Requiring the real part of each triple product of labels to be nonzero prevents a product of three labels from being purely imaginary. This keeps triangles involving the special twin entry from coinciding in phase with triangles involving only ordinary inter-location entries. Requiring the squared axial labels to avoid signed coincidences distinguishes the two coordinate directions and their orientations, even though the other entries are all unit phases.
+
+If the phases are written as complex exponentials, the first test says that the sum of any three label arguments cannot be \(\pi/2\) modulo \(\pi\); the second test similarly restricts doubled arguments. For example, a unit label equal to \(\exp(\ii\pi/6)\) would violate the first test, since its cube is \(\ii\). This elementary observation explains the angular inequalities of Section~\ref{sec:angles}: they are designed to keep every relevant sum away from these forbidden angles.
+
+With three or more blocks, a repeated template forces occurrences of the same triangle phase in each other block at the same inner index. The geometric proof preceding this outline shows why separating a twin pair contradicts that multiplicity. The additional axial restrictions force the two directions of the grid to remain in the same block, which is impossible for a nontrivial partition. With only two blocks the multiplicity argument by itself has no force; instead the two opposite cross blocks must use compatible internal labelings and phases. Multiplying their associated cross entries makes the diagonal rephasings factor as one product of row and column phases, leading to a rank-one condition. The proofs in Sections~\ref{sec:multiple} and \ref{sec:two} deal with these two cases separately. Thus the exclusion covers arbitrary switching and enumeration, not just the visible arrangement of the two sheets.
+
+\subh{Why the existence proof must treat several limiting directions}
+Solving the four equations numerically for a fixed dimension would not prove a family for infinitely many dimensions. In particular a solution valid when the ratio of the two orders is close to one need not persist as that ratio tends to zero. To obtain a threshold in the larger order independent of the smaller, introduce
+\[
+ h=m^{-1/2},\qquad r=\sqrt{m/n},\qquad hr=n^{-1/2}.
+\]
+Large \(n\) means small \(hr\); it does not compel either \(h\) or \(r\) separately to approach zero in one prescribed way. If \(m\) is fixed, \(r\) tends to zero while \(h\) remains fixed. If the two orders grow comparably, \(h\) tends to zero but \(r\) can remain positive. These two cases motivate the two boundary faces.
+
+There is a third regime where both \(h\) and \(r\) tend to zero. Writing
+\[
+ \ell=h+r,\qquad s=\frac r{h+r}
+ =\frac{m}{m+\sqrt n}
+\]
+retains information about the direction of approach even when \(\ell\) tends to zero. For example, if positive real parameters satisfy \(n\sim m^2\), then \(s\to1/2\); if \(n\sim m^2/4\), then \(s\to2/3\). These are the two exceptional directions found by the separation calculation. The examples illustrate possible scalings of the equations rather than asserting that any specified sequence of prime powers realizes them.
+
+The proof in Sections~\ref{sec:boundary} and \ref{sec:uniform} constructs simple limiting roots; simplicity means that the derivative with respect to the unknowns is invertible. The implicit function theorem permits continuation of a simple root to a nearby solution of the full rescaled system. However a strict separation inequality may converge to equality at the boundary, so ordinary continuation is not enough. Dividing the relevant differences by their vanishing scales exposes nonzero limiting quantities. The outer limiting solution works in most corner directions, and a different inner limiting solution treats the two exceptional ones. A compactness argument then combines their neighborhoods and those of the boundary faces into one neighborhood of \(hr=0\). This is the source of the absolute existential threshold in Theorem~\ref{thm:uniform}. It is not a numerical estimate of the smallest admissible larger order.
+
+\subh{Why classification needs more than counting roots}
+For a fixed smaller order, the ratio parameter tends to zero as the larger order grows. The circle constraints allow sign changes that normalize four real coordinates, and the limiting rescaled equations have eight distinct simple roots for the stated range of the smaller order. The implicit function theorem continues each into an actual nearby solution; compactness excludes additional normalized solutions for all sufficiently large larger orders.
+
+Different scalar solutions do not necessarily give inequivalent geometric frames. To prove that these eight do, the classification uses a quantity defined intrinsically from triangle phases, which can be read from the squared axial labels. Some of the competing solutions share a limiting value, so their first-order rates of change must be compared rather than their limits alone. The distinct rates established in Section~\ref{sec:branches} separate the solution branches. The existence of the eight roots, the distinguishing invariant, and the proof concerning their complements together produce the sixteen switching classes in Theorem~\ref{thm:eight}, for each ordered pair of input tournament classes. This numerical count is a classification within the four-phase model and its complements only; it neither counts all redundancy-two ETFs of a dimension nor claims sixteen classes in every dimension.
+
+\subh{Why a separate exact certificate is useful}
+The uniform theorem gives an existential threshold, not a certified solution for each specific parameter pair. The example with orders seven and seventy-one, hence dimension \(497=7\cdot71\), is established independently of that threshold. In particular its frame has \(994\) unit columns, coherence \(1/\sqrt{993}\), and no nontrivial common template.
+
+The certificate uses a basic quantitative fixed-point argument. To illustrate this idea in one real dimension, the function \(T(x)=(1+x)/3\) sends \([0,1]\) into itself and decreases distances by a factor of \(1/3\). Its unique fixed point is \(1/2\). More generally, if a map has Lipschitz constant \(L<1\) and a fixed point \(x_*\), then the triangle inequality gives
+\[
+ \norm{x-x_*}
+ \le\norm{x-T(x)}+L\norm{x-x_*},
+ \qquad
+ \norm{x-x_*}\le\frac{\norm{x-T(x)}}{1-L}.
+\]
+Thus a rigorous bound on the residual of a trial point certifies its distance from the true fixed point. The finite frame certificate implements this same principle in eight real coordinates, bounding the contraction by rational and integer inequalities throughout a cube. Its verified phase bounds exclude all forbidden product coincidences. The integer data and error propagation are supplied in the appendices so the result does not rest on trusting a rounded numerical root.
+
+Taken together, these mechanisms explain the main contribution: a four-phase reduction with a uniform construction, a way to distinguish genuinely new structural output from the particular repeated-block families being compared, and a way to translate input tournament isomorphism classes into distinct frame classes. The construction is therefore both an existence method and a structural description, within the stated hypotheses.

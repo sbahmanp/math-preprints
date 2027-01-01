@@ -1,0 +1,12 @@
+name = "skewpairs"
+version = "5.0.0"
+defaultTargets = ["SkewPairs"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "1ccd71f89cbbd82ae7d097723ce1722ca7b01c33"
+
+[[lean_lib]]
+name = "SkewPairs"
+roots = ["Convolution", "FieldKernels", "QCoeff", "QLocal", "JBound", "JMul", "JFixed", "JExpr", "JData", "QSRaw", "JTest", "Transform", "Factor", "Frames", "QTensor", "QBuild", "QSpins", "QSTiles", "Reindex", "JExact", "JPhase", "JDisc", "DGap", "DEst", "JStable", "SBlock", "STwin", "SSpine", "SDiv", "SPair", "SColor", "SSigns", "SGram", "SWitness", "Parity", "NoProduct", "Characters", "Conference", "Transport", "Witness497", "Main", "Matched", "TwinParity", "FullObstruction", "TwoCriterion", "Compatibility", "Balances", "EnergyConverse", "FourEquations", "CertifiedRoot", "Closed", "ProductAudit", "StatementAudit", "Direct", "BranchLocal", "QSField", "QFixed", "QGeneral", "TPersist", "QSSmooth", "QSShape", "QSLeading", "QZLeading", "QSSeed", "QZSeed", "QSKernel", "QSUndo", "QSEnergy", "Outer", "Angular", "Angles", "Axes", "Waves", "Barriers", "Keep", "TopShape", "SideShape", "Drift", "Radial", "Patch", "Ordinary", "Eliminate", "Direction", "Uniform", "ThreeBlocks", "Triangle", "AllAxes", "SkewPairs", "Powers", "Family", "Arithmetic", "Progression", "Columns", "Abundant", "Faithful", "Peak", "Recover", "RecoverAxes", "RecoverKernels", "Batch", "Bound", "Classify", "Exhaust", "Increment", "Paths", "Physical", "RateOrder", "Rates", "Separate", "SideClass", "SideOpen", "SideRoots", "SideTests", "SignedScale", "Chroma", "Classes", "Complement", "Duality", "Faces", "Normalize", "Relate", "Rigidity", "SignOrbit", "Signs", "Sixteen", "CoreRows", "CoreReject", "CoreWords", "FlatPair", "GraphReject", "PowerReject", "PairGauge", "PairLocal", "PairSplit", "PairOrientation", "PairCycle", "PairHand", "TradeEnergy", "TradeSet", "TradeBound", "TradeMatch", "TradeOpposite", "TradeUnique", "TradeGraph", "TradeSigns", "TradeMove", "TradeCriterion", "TradeVertical", "TradeLocal", "TradeGap", "TradeTransport", "TradeRepeat", "TradeFiber", "TradePairProduct", "TradeSlice", "TradeSpin", "TradeThree", "TradeLine", "TradeOpposition", "TradeStationary", "TradeFamily", "TradePowers"]

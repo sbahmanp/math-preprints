@@ -1,0 +1,359 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{Why compare random measurement lengths?}
+
+Suppose a signal is described by $n$ numbers, while the measurement
+system produces only $m$ numbers. A linear measurement uses a matrix
+$A\in\R^{m\times n}$ to convert a signal $x$ into $Ax$. In many
+settings one hopes to preserve the length of a signal, or the distance
+between two signals of interest, despite reducing the number of
+coordinates. If $p,q$ are two signals, their measured distance is
+$\norm{Ap-Aq}=\norm{A(p-q)}$. Thus controlling lengths on the
+difference set of a prescribed signal class controls all its measured
+distances at once. In compressed sensing that class may consist of
+sparse signals, in dimension reduction it may be a finite collection
+of points, and in randomized sketching it may arise from the inputs
+to a numerical computation. These are standard motivations for norm
+deviation estimates; see \cite[Section~1]{pv}. The present theorem is
+about the comparison of norms, rather than an algorithm for any one
+of those tasks.
+
+Why use a random matrix? A random measurement rule can permit a
+single probability estimate for an entire specified set of signals
+without requiring a specially designed deterministic matrix for
+each signal. The difficult part is the word \emph{entire}: a bound at one prescribed
+vector does not control the largest error over a set. A complexity measure
+of the coefficient set quantifies the cost of controlling that error
+simultaneously.
+
+Most familiar near-isometry statements compare $\norm{Ax}$ with
+a fixed multiple of $\norm x$. In the independent-column model,
+however, observing a single coordinate gives a direct measurement
+of its gain, namely the length of the corresponding column.
+When gains vary across coordinates, a more informative reference
+for their combined effect retains the observed gains and removes
+only the interactions between columns. We therefore compare $\norm{Ax}$ with $\norm{Dx}$, where $D$ is the
+diagonal matrix of observed column lengths. It depends on the realized
+matrix; the expectation is over the law of $A$.
+
+This distinction matters. A bound relative to $D$ separates the
+error due to column interactions from the variation in the
+individual gains. It does not alone say that the original Euclidean
+distances have been preserved: for that conclusion one must also
+control the gains themselves. We make both the consequence and
+this limitation explicit in Section~\ref{sec:applications}.
+
+\subsection{What does a column length tell us?}
+Let $A_i$ be the measurement vector associated with the $i$th
+coordinate. For a signal $x=(x_1,\ldots,x_n)\in\R^n$ the measurement
+is the vector $Ax=\sum_{i=1}^n x_i A_i$. Here $A$ is a real matrix
+with columns $A_i\in\R^m$, and $\norm{\cdot}$ denotes Euclidean length.
+If only the $i$th coordinate is nonzero, the measured length is exactly
+$|x_i|\norm{A_i}$. For general coefficients we predict the length by taking the square
+root of the sum of the squared individual contributions, namely
+$\norm{Dx}$, where
+\[
+ D=\diag(\norm{A_1},\ldots,\norm{A_n}),\qquad
+ \norm{Dx}=\left(\sum_{i=1}^n x_i^2\norm{A_i}^2\right)^{1/2}.
+\]
+Geometrically, $D$ puts the observed columns on mutually orthogonal
+axes in $\R^n$. If the original columns are orthogonal, the prediction
+is exact for every signal.
+
+For two unit columns and $x=(1,1)$, the predicted length is $\sqrt2$.
+Two identical columns give length $2$, and two opposite columns give
+length zero. Both departures from $\sqrt2$ arise from the same source,
+the cross term in the square of the length. In general, writing
+$\ip{\cdot}{\cdot}$ for the Euclidean inner product, we have
+\[
+ Q_x:=\norm{Ax}^2-\norm{Dx}^2
+     =\sum_{i\ne j}x_i x_j\ip{A_i}{A_j}.
+\]
+We also write $Z_x:=\norm{Ax}-\norm{Dx}$ for the signed error in
+length. Multiplying this difference by the sum of the lengths gives
+$Q_x$; they therefore describe the same error on different scales.
+\Needspace{12\baselineskip}
+For a signal supported on its first two coordinates, write
+$u=x_1A_1$ and $v=x_2A_2$. The diagram compares
+their sum with the sum of perpendicular vectors of the same lengths.
+The original sum forms a diagonal of a parallelogram; the replacement
+sum forms a diagonal of a rectangle.
+\begin{center}
+\includegraphics[width=0.92\textwidth]{sum-vectors.pdf}
+
+\small The diagonal lengths differ because $\ip uv$ contributes
+to $\norm{u+v}^2$ but not to the squared orthogonal sum.
+The arrows represent vectors with the same individual lengths in both panels.
+\end{center}
+
+The sum counts both orders of each pair. If independent columns
+$A_i,A_j$ are integrable and have mean zero, then
+$\E|\ip{A_i}{A_j}|\le\E\norm{A_i}\,\E\norm{A_j}<\infty$.
+Independence and Fubini's theorem give
+$\E\ip{A_i}{A_j}=\ip{\E A_i}{\E A_j}=0$ for $i\ne j$.
+Thus $\E Q_x=0$.
+When the columns have finite second moments, as they will below,
+this gives $\E\norm{Ax}^2=\E\norm{Dx}^2$ at one fixed signal. The question is how large the \emph{absolute error in length}
+can be uniformly over a given set of signals.
+
+The role of the angle can also be seen without any probabilistic
+assumptions. For two unit vectors meeting at an angle
+$\theta\in[0,\pi]$, the squared length is
+$\norm{u+v}^2=\norm u^2+\norm v^2+2\ip uv=2+2\cos\theta$.
+Taking the nonnegative square root gives the measured length
+$2\cos(\theta/2)$, while the orthogonal
+reference is always $\sqrt2$. Figure~\ref{fig:angle-length} plots
+these exact expressions. The vertical distance between the curves is the absolute error for this
+two-vector example. It is not a statistical estimate or a bound for a
+random matrix.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.87\textwidth]{angle-length.pdf}
+\caption{Exact two-vector example. The measured length equals the
+orthogonal reference at a right angle, exceeds it for acute angles,
+and falls below it for obtuse angles. Above the dashed line the signed error is positive; below it the error is negative.}
+\label{fig:angle-length}
+\end{figure}
+
+\subsection{What was already known, and what changes?}
+
+Plan and Vershynin \cite[Theorem~1.3]{pv} considered independent,
+centered random columns that have Euclidean length one almost
+surely and uniformly bounded directional subgaussian norm $K$.
+Their mean-deviation estimate is
+\[
+ \E\sup_{x\in T}\big|\norm{Ax}-\norm x\big|
+ \le CK\gamma(T).
+\]
+Their Corollary~1.4 extends the estimate to columns with a common
+deterministic length $\lambda$: the reference becomes
+$\lambda\norm x$. Here $C$ is a universal numerical constant,
+and $\gamma(T)$ is defined below. Their Theorem~4.1 controls
+increments of $\norm{Ax}-\norm x$ between fixed coefficient
+vectors before using a comparison argument to control a supremum.
+The linear dependence on $K$ is especially useful in the
+fixed-length sparse matrix models analyzed in their Section~2.
+
+The obstruction from Bernoulli-masked columns was already noted in
+\cite[Remark~1.5]{pv}. The following elementary sign-vector version
+shows why the original reference cannot remain fixed when column lengths vary. Take one column
+$A_1=B(\epsilon_1,\ldots,\epsilon_m)$, where $B$ equals zero or one
+with equal probabilities and the independent fair signs $\epsilon_j$
+are independent of $B$. The argument in Example~\ref{ex:iid} gives
+$K\le2$. At $x=e_1$, the measured length is zero or $\sqrt m$,
+each with probability one half. For any fixed $\lambda\ge0$,
+\[
+ \E\ab{\norm{Ae_1}-\lambda}=
+ \tfrac12(\lambda+\ab{\sqrt m-\lambda})\ge\tfrac12\sqrt m.
+\]
+Meanwhile $\gamma(\{e_1\})=\sqrt{2/\pi}$. Thus no bound of the
+form $CK\gamma(\{e_1\})$ for an error relative to a fixed gain
+can hold uniformly in $m$. With the realized diagonal, by contrast,
+\[
+ \norm{Ae_i}=\norm{De_i}=\norm{A_i}
+\]
+on every outcome, including a zero column. This is the smallest
+possible example of what the reference change accomplishes.
+
+The distinction is also natural in sparse measurement models.
+For example, if each matrix entry independently takes the values
+$1,-1,0$ with probabilities $p/2,p/2,1-p$, a column has a
+random number $N_i$ of nonzero entries and its observed length
+is $\sqrt{N_i}$. Choosing exactly $s$ nonzero entries in each
+column, with magnitude one and independent centered signs, makes
+the length instead equal to $\sqrt s$ on every outcome. The first
+model has random diagonal gains; the second has a common fixed
+gain. Both models are among the motivations explored in
+\cite[Corollaries~2.1 and~2.2]{pv}. In the approximate model our
+reference uses the realized length $\sqrt{N_i}$ rather than a fixed length. Thus, the
+new result addresses fluctuations of the gains without treating
+each observed column as already normalized. It does not by itself
+prove that the approximate-sparse model has the same Euclidean
+embedding error as the exactly-sparse one.
+
+\subsection{The question}
+Fix a bounded set $T\subset\R^n$ before observing the matrix. We assume
+that the columns are mutually independent and centered, and that their
+projections onto fixed unit vectors have subgaussian norm at most $K$.
+This last requirement bounds the tails of each scalar projection
+at a common scale, as defined in Section~\ref{sec:model}. Let $g$ have
+$n$ independent standard normal coordinates. Plan and Vershynin
+\cite[Conjecture 6.1, p.~17]{pv} ask whether there is a finite constant
+$C(K)$, independent of the dimensions and of the column laws, such that
+\begin{equation}\label{eq:target}
+ \E\sup_{x\in T}\ab{\norm{Ax}-\norm{Dx}}
+ \ \le\ C(K)\,\underbrace{\E\sup_{x\in T}\ab{\ip{g}{x}}}_{\displaystyle\gamma(T)} .
+\end{equation}
+The two expectations use the matrix law and the Gaussian law,
+respectively. The absolute Gaussian complexity $\gamma(T)$ measures
+how large a single random linear functional can be on $T$, allowing
+either sign. For a single vector $x$ it is $\sqrt{2/\pi}\norm{x}$.
+For the unit ball it is $\E\norm g$ by Cauchy--Schwarz. Thus the set
+enters the estimate through its geometry.
+
+Theorem~\ref{thm:main} proves \eqref{eq:target} with $C(K)$ a universal
+multiple of $K$. The diagonal is computed anew for each matrix realization.
+The direction of a column may depend on its length. Indeed, its length
+can identify the entire vector, as Example~\ref{ex:encode} shows.
+Conditioning on those lengths can therefore destroy the mean-zero
+property on which a proof for fixed lengths might rely.
+
+\input{worked-examples}
+
+\subsection{Why nearby signals can have very different errors}
+For the signed error $Z_x$, a natural approach
+is to estimate $Z_x-Z_y$ at the scale $K\norm{x-y}$ and sum increments
+along finer and finer approximations to each signal. This is effective
+for columns of a common deterministic length \cite[Theorem 4.1 and Corollary 1.4]{pv}.
+Even unequal \emph{deterministic} lengths cause a problem.
+
+Let $r\ge1$ be an integer and let $v_0,\ldots,v_r$ be an orthonormal
+basis of $\R^{r+1}$. A fair sign takes the values $1$ and $-1$ with
+equal probabilities. Use mutually independent fair signs
+$\epsilon_1,\epsilon_2,\eta_1,\ldots,\eta_r$ and take the three columns
+\[
+ A_1=\epsilon_1v_0,\qquad A_2=\epsilon_2v_0,\qquad
+ A_3=\sum_{j=1}^r\eta_j v_j .
+\]
+Their lengths are $1,1,\sqrt r$, and every unit projection has
+subgaussian norm at most two by the computation in
+Example~\ref{ex:iid}. Take $x=(1,1,0)$ and $y=(1,1,r^{-1/2})$.
+When the first two signs are opposite, $Ax=0$ and $Ay=A_3/\sqrt r$.
+On this event, of probability one half, the lengths are
+\[
+ \begin{array}{c|cccc}
+ t &\norm{At}&\norm{Dt}&Z_t& Q_t\\ \hline
+ x&0&\sqrt2&-\sqrt2&-2\\
+ y&1&\sqrt3&1-\sqrt3&-2 .
+ \end{array}
+\]
+As $r$ grows, $\norm{x-y}$ tends to zero while $Z_y-Z_x$ remains
+$1+\sqrt2-\sqrt3$ on that event. Yet $Q_y-Q_x$ vanishes because the added column is orthogonal to the
+other two. In fact, the only quantity that changed in the formula
+$Z_t=Q_t/(\norm{At}+\norm{Dt})$ was the denominator.
+
+\subsection{Contributions and proof strategy}
+The example suggests subtracting the two quadratic discrepancies first.
+For each endpoint $x$ set $e_x=\norm{Ax}+\norm{Dx}$, the scale that
+converts $Q_x$ to an error in length. Our first estimate controls
+\[
+ \sup_{x,y\in S}\frac{|Q_x-Q_y|}{\max(e_x,e_y)}
+\]
+for a fixed bounded nonempty set $S$. We assign value zero when both
+scales vanish. The bound uses only a Gaussian width and the diameter of
+$S$, both unchanged by translation. Taking $S=T\cup\{0\}$ and keeping
+$y=0$ recovers the desired error because $Q_0=e_0=0$ in this notation.
+Section~\ref{sec:limits} identifies the extra term that controls
+increments of $Z$ itself.
+
+The order of operations is important. First expand squared
+norms, so that the same diagonal terms cancel exactly at each
+endpoint. Next take the difference of the remaining cross terms.
+Only then divide by a common length. In the example above the
+quadratic errors agree, so this operation gives zero, exactly
+recording the absence of a change in cross terms. The unequal
+denominators are accounted for separately in the signed-error
+analysis. In particular, the new increment quantity is not
+claimed to be the absolute increment of a conventional scalar
+process.
+
+Our second estimate concerns an inner product of two independent
+vector processes. To see why it enters, split the columns at random
+into two groups. The inner product of the two partial sums contains
+only cross terms. Averaging over splits recovers every term in $Q_x$
+with the same weight. For a fixed split the partial sums are independent under the matrix
+law. With the matrix held fixed, the mean square of the sum of their
+lengths over all splits is controlled by $e_x^2$. The challenge is to keep the lengths
+at the particular endpoints $x,y$ throughout the product estimate.
+Using the largest output anywhere in the set could lose an arbitrarily
+large factor.
+
+The key step reconciles two ways of choosing a representative for a
+small group of nearby signals. A fixed signal gives good control of
+projections of increments. Choosing the output of least Euclidean length after seeing
+the data gives the size control needed for division, but that choice
+can make an increment large in a fixed direction. We correct the selected vector using a finite
+mixture of Gaussian shifts. The correction has a controlled length,
+and the corrected vector has good directional estimates relative to
+each fixed signal in the group. A deterministic greedy partition then controls the sum of the
+product increments across all scales.
+
+Section~\ref{sec:related} compares earlier methods.
+Sections~\ref{sec:model} and~\ref{sec:results} give the precise assumptions
+and results. Sections~\ref{sec:convexgeometry} and~\ref{sec:chords}
+describe their convex-geometric and Gram-matrix interpretations. Section~\ref{sec:cuts} derives the matrix estimates from the
+product theorem. Sections~\ref{sec:selection} and~\ref{sec:products}
+prove that theorem, with the Gaussian partition proved in
+Appendix~\ref{app:geometry}. Sections~\ref{sec:limits}--\ref{sec:open}
+examine the scope of the results and state further questions.
+Appendix~\ref{app:diagnostics} illustrates the estimates with
+explicit finite examples and calculations.
+
+\section{Related work}\label{sec:related}
+
+\subsection{Lengths and interactions between columns}
+For unit lengths the comparison matrix is the identity. For common
+length $a$ it is $a$ times the identity. Plan and Vershynin
+\cite[Theorem 1.3 and Corollary 1.4]{pv} prove uniform bounds in these
+settings. For $a>0$ the common-length result follows by applying
+the unit case to $A/a$ with projection bound $K/a$ and multiplying
+the resulting error by $a$. For $a=0$ every output is zero.
+Diao, Hu, Ulyanov and Wang \cite[Theorem 1.2]{diao} allow
+more general projection tails with unit column lengths. Bartl and
+Mendelson \cite[Theorem 1.5]{bm} study squared distortion for independent
+copies of a symmetric isotropic vector under assumptions on fluctuations
+of its length and on projection moments. Their main statement requires
+the effective dimension of the set, as defined there, to be at least
+the logarithm of the number of columns. They discuss smaller sets in
+Section~2.7 of that paper. We use their identity for splitting the
+off-diagonal sum \cite[(2.8)]{bm} and compare their expansion across
+scales \cite[(2.12)]{bm} with the one in Section~\ref{sec:products}.
+Here the length comparison uses each realized column separately,
+without a concentration assumption on its length.
+
+The numerator $Q_x$ already appears in sparse singular-value bounds.
+For vectors of length one with at most $k$ nonzero coordinates,
+Adamczak, Litvak, Pajor and Tomczak-Jaegermann
+\cite[(3.2)--(3.3) and Theorem 3.2]{alpt} estimate the supremum of
+$|Q_x|$ with a probability bound involving the longest column.
+Gu\'edon, Litvak, Pajor and Tomczak-Jaegermann
+\cite[(6), Theorem 2.1 and Section 5.1]{glpt} use disjoint blocks
+and retain a global maximum column length in their estimate.
+The coefficient of the longest column can be zero. The signal's
+denominator can then be small even if the global maximum is large.
+This explains the need to estimate the quotient locally.
+
+The proof below derives the deterministic split identity and requires only the unconditional projection bounds on the original columns.
+
+\subsection{Products and successive approximations}
+Krahmer, Mendelson and Rauhut \cite[Lemma 3.2 and (3.1)--(3.3)]{kmr}
+and Dirksen \cite[Lemma 6.3]{dirksen} expand a product along successive
+approximations. In each summand they estimate the increment of one
+factor with the independent opposite factor fixed. We use that
+independence in both orders. Their global bound on the opposite
+factor suits their target. For our quotient the opposite factor must
+remain comparable to the outputs at the endpoint being approximated.
+Hu and Simchi-Levi \cite[Corollary 5.4]{hs} obtain pointwise bounds
+for Gaussian chaos using deterministic tensor metrics and prior
+measures. Our normalizing factors depend on both realized processes.
+
+The greedy construction in Appendix~\ref{app:geometry} follows the
+two-scale growth argument in Talagrand \cite[Section 2]{tal}.
+It compares Gaussian maxima on separated groups of points, as in
+van Handel \cite[Problem 6.4]{rvhnotes}. We prove the particular
+finite partition inequality needed here, including its constants.
+
+\subsection{A mixture chosen by expected log likelihood}
+In mixture estimation one can test a proposed mixing distribution by
+moving a small amount of mass toward a competing distribution and
+examining the change in expected log likelihood
+\cite[(4.1) and Theorem 4.1A(c), p.~89]{lindsay}, \cite[(6)--(7)]{pw}.
+Gaussian mixtures also give posterior means in denoising
+\cite[(1.6)--(1.7)]{sg}. A related optimization over distributions
+appears in rate--distortion theory \cite[Section 2.3]{yemn}.
+In Section~\ref{sec:selection} we use a finite change in the objective
+to obtain one mixture that works for every direction. The data law
+may even be discrete. The Gaussian model supplies the algebra of
+the correction, while every expectation in its proof uses the given
+data law.

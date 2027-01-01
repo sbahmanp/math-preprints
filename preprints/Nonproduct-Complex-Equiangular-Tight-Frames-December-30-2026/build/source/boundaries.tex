@@ -1,0 +1,171 @@
+\section{Two regular boundary problems}\label{sec:boundary}
+
+\subsection{Rescaling}
+Set
+\[
+ h=m^{-1/2},\qquad r=\sqrt{m/n},\qquad
+ (x,y,z,t,a,b,c,w)=(x,y,rq,t,hu,b,rhv,w).
+\]
+Our unknown is \(p=(x,y,q,t,u,b,v,w)\). Define an eight-component system whose first four entries are the four unit-circle equations from \eqref{eq:phases} written as residuals (with constant term \(-1\)). Its remaining four entries are
+\[
+ (F_0,F_1,F_2,F_3)=(h^2 E_0,(rh)^2E_1,E_2,E_3).
+\]
+This defines a polynomial map \(\Sc(h,r,p)\) even at \(hr=0\). In detail, put
+\[
+ k=1-2h^2,\quad k'=1-2r^2h^2,\quad d'=1-r^2h^2,\quad
+ G=ku^2-b^2,\qquad W=k'v^2-w^2 .
+\]
+Then
+\begin{equation}\label{eq:scaled}
+\begin{aligned}
+ F_0&=k'q^2-h^2t^2+(1-h^2)\big[(a^2+b^2)W+2c(xa+yb)\big],\\
+ F_1&=kr^2x^2-r^2h^2y^2+d'\big[(c^2+w^2)G+2a(zc+tw)\big],\\
+ F_2&=2rxq+GW+2rv(kxu-hyb)+2u(k'qv-htw),\\
+ F_3&=yt+2abcw-w(xb+ya)-b(zw+tc).
+\end{aligned}
+\end{equation}
+For \(hr\ne0\), the change of variables is invertible, and neither rescaling of a residual is zero. Thus \(\Sc=0\) is equivalent to the original system at \(m=h^{-2},n=(rh)^{-2}\), even if one of the parameters is negative. A simple zero will mean one whose Jacobian in the eight coordinates of \(p\) is invertible. The implicit function theorem gives a continuous, locally unique graph of zeros near each such point, with both parameters free. For differentiations below the graph is smooth, since the map is polynomial.
+
+\subsection{The face at zero height}
+On the face \(h=0\), fix \(0<r\le1\). Use the circle equations to select the local positive branches \(b=w=1\). These equations have nonzero pivots. Put \(H=rx+q+uv\). After this substitution, the identity
+\[
+ F_2+F_0+F_1=H^2-1
+\]
+allows replacement of the \(F_2\) row by \(H-1\) at a root with \(H=1\). After using the two circle pivots, the six reduced residuals, with this row replacement, are
+\begin{equation}\label{eq:top}
+ x^2+y^2-1,\quad r^2q^2+t^2-1,\quad q^2+v^2-1,\quad
+ r^2x^2+u^2-1,\quad H-1,\quad yt-x-rq .
+\end{equation}
+
+\begin{lemma}\label{lem:top}
+For every \(0<r\le1\) there is a simple zero on the face \(h=0\) with \(x,y,t,u,v>0,\ b=w=1,\ q=-j\) and \(0<j<3/8\). It satisfies all strict tests of \secs{sec:angles}.
+\end{lemma}
+\begin{proof}
+For \(0\le X\le1\), let \(j(X)\) be the nonnegative root of
+\[
+ (2-X^2)j^2+2(1-X)j-2X(1-X)=0 .
+\]
+The quadratic formula makes \(j(X)\) continuous. The polynomial as a function of \(j\) is strictly increasing for \(j>0\); its values at \(j=0,1\) are nonpositive and positive, respectively. Hence \(j(X)\in[0,1)\), with strict positivity for \(0<X<1\). The function
+\[
+ x-rj(rx)-\sqrt{1-x^2}\sqrt{1-r^2j(rx)^2}
+\]
+is negative at \(x=0\) and positive at \(x=1\). Take an interior zero and set \(j=j(rx)\), \(q=-j\). Use the positive roots for \(y,t,v,u\) in the first four entries of \eqref{eq:top}. The quadratic gives
+\[
+ (uv)^2=(1-r^2x^2)(1-j^2)=(1-rx+j)^2 .
+\]
+Both \(uv\) and \(1-rx+j\) are positive, so taking positive square roots gives \(uv=1-rx+j\), hence \(H=1\). The final residual vanishes by the choice of \(x\).
+
+For simplicity, differentiate the six rows of \eqref{eq:top} in the order \(x,y,q,t,u,v\). The matrix at this zero is
+\[
+ \begin{pmatrix}
+ 2x&2y&0&0&0&0\\
+ 0&0&-2r^2j&2t&0&0\\
+ 0&0&-2j&0&0&2v\\
+ 2r^2x&0&0&0&2u&0\\
+ r&0&1&0&v&u\\
+ -1&t&-r&y&0&0
+ \end{pmatrix}.
+\]
+To show that its kernel is zero, use the first four rows and the
+positivity of \(y,t,u,v\) to solve for four increments:
+\[
+ dy=-x\,dx/y,\quad dt=r^2j\,dq/t,\quad
+ dv=j\,dq/v,\quad du=-r^2x\,dx/u .
+\]
+Substitute these into the fifth and sixth rows, then multiply the
+resulting equations by \(uv\) and \(-yt\), respectively. This gives
+\(C_1dx+D_1dq=0\) and \(A_1dx+B_1dq=0\), where
+\[
+ \begin{aligned}
+ A_1&=yt+xt^2,& B_1&=ry(t-yrj),\\
+ C_1&=ruv-r^2xv^2,& D_1&=uv+u^2j .
+ \end{aligned}
+\]
+We have \(x>rj\), so \(y<t\), \(B_1\ge0\) and \(D_1>0\). Also
+\[
+ A_1-rB_1=(1-r^2)yt+xt^2+r^3y^2j>0,\qquad
+ rD_1-C_1=ru^2j+r^2xv^2\ge0 .
+\]
+Consequently
+\[
+ A_1D_1-B_1C_1=(A_1-rB_1)D_1+B_1(rD_1-C_1)>0 .
+\]
+The two reduced equations therefore imply \(dx=dq=0\). The four
+formulas above imply \(dy=dt=dv=du=0\), so the displayed Jacobian
+is invertible. The removed pivots and the derivative \(2H\) are
+nonzero, proving simplicity.
+
+To check separation, the identity
+\[
+ (1+j)^2+(rxv-u)^2=(rx+uv)^2+(rxv-u)^2=1+v^2=2-j^2
+\]
+implies \((1+j)^2\le2-j^2\), so
+\(j\le(\sqrt3-1)/2<3/8\). If \(y\le1/2\), then \(x>86/100\) and \(rj=x-yt>36/100\). Thus \(t<94/100\) and \(x=rj+yt<3/8+47/100<86/100\), a contradiction. Because \(t^2=1-(rj)^2>(1-rj)^2\) for \(0<rj<1\),
+we have \(t>1-rj\). Thus \(x=rj+yt>y+rj(1-y)>y\). It follows that
+\[
+ \pi/6<T<\pi/4,\qquad \abs B<\pi/8,\qquad A=C=0 ,
+\]
+using \(3/8<\sin(\pi/8)\). Equations \eqref{eq:window} and \eqref{eq:gap} hold, and \eqref{eq:jump}--\eqref{eq:cross} follow from \(x>y\) and \(z=-rj\ne0\).
+\end{proof}
+
+\subsection{The face at zero ratio}
+On the face \(r=0\), take the positive choices \(t=w=1\) and eliminate these variables by their two circle equations. Denote by \(C_a=a^2+b^2-1\) the third circle residual. Use the rows
+\[
+ x^2+y^2-1,\quad C_a,\quad F_0-(1-h^2)(v^2-1)C_a,\quad
+ F_1+C_a,\quad F_2-(v^2-1)F_1,\quad F_3 .
+\]
+On this face, after the indicated row operations, the last four residuals become
+\begin{equation}\label{eq:side}
+ \begin{aligned}
+ &q^2+(1-h^2)v^2-1,\qquad ((1+h)u-1)((1-h)u+1),\\
+ &2uv(q-hv),\qquad (1-hu)y-xb .
+ \end{aligned}
+\end{equation}
+For \(-1/3<h\le3/5\) choose
+\begin{equation}\label{eq:center}
+ u=\frac1{1+h},\quad a_0=hu=\frac h{1+h},\quad
+ x=\sqrt{\frac{1-a_0}2},\quad y=\sqrt{\frac{1+a_0}2},\quad b=2xy .
+\end{equation}
+Then \(1-a_0=u\), \(b^2=1-a_0^2\), \(yu=xb\), and the remaining choices are
+\begin{equation}\label{eq:modes}
+ (q,v)=(\epsilon,0)\quad\text{or}\quad(q,v)=(\epsilon h,\epsilon),
+ \qquad \epsilon\in\{1,-1\}.
+\end{equation}
+We refer to these two types of root as outer and inner, respectively.
+
+\begin{lemma}\label{lem:side}
+All four choices in \eqref{eq:modes} give simple zeros. Suppose in addition that
+\begin{equation}\label{eq:range}
+ h\in(-1/3,2/5]\ \cup\ [1/2,3/5],\qquad h\ne0 .
+\end{equation}
+Every one of these zeros has a neighborhood in which all solutions with \(r\ne0\) have separated labels.
+\end{lemma}
+\begin{proof}
+The reduced determinant, for columns \(x,y,q,u,b,v\), factors as
+\[
+ 32bu\big(by+(1-hu)x\big)\big((q-hv)^2-v^2\big)
+          \big(h+(1-h^2)u\big).
+\]
+Indeed, order the variables in the pairs \((u,b),(q,v),(x,y)\)
+and order the rows by their associated pairs in \eqref{eq:side}
+together with the two circle residuals. This makes the Jacobian
+block triangular. Its three diagonal-block determinants, up to row
+ordering signs, are
+\[
+ \begin{aligned}
+ &-4b\big(h+(1-h^2)u\big),\
+ &4u\big((q-hv)^2-v^2\big),\
+ &2\big((1-hu)x+by\big).
+ \end{aligned}
+\]
+Multiplication gives the stated factorization, up to the sign from
+reordering the rows and columns. At the selected roots,
+\(h+(1-h^2)u=h+1-h=1\),
+\((q-hv)^2-v^2\) is \(1\) at the outer roots and \(-1\)
+at the inner roots. Also \(u,b,x,y,1-hu>0\), so all
+remaining factors are nonzero. This calculation also establishes simplicity at \(h=0\), which we will need when treating the intersection of the two boundary faces.
+
+At these points \(B=C=0\) and \(\Delta=A=\arcsin a_0\) by \(y^2-x^2=a_0\) with \(0<T<\pi/2\). For negative \(h\) in \eqref{eq:range}, \(-\pi/6<A<0\) and \(T=\pi/4+A/2\) give \eqref{eq:window} and the first option of \eqref{eq:gap}. For \(0<h\le2/5\), we have \(a_0\le2/7<\sin(\pi/10)\) and the same conclusions. For \(1/2\le h\le3/5\), we have \(1/3\le a_0\le3/8\), so \(\pi/10<A<\pi/6\) and the second option applies. Thus the angle inequalities are strict in all three ranges.
+
+The tests for \(\delta,\mu\) and \eqref{eq:cross} follow at once from \(a_0\ne0\), \(b>0\), \(\delta=a_0,\ \mu=2ba_0\) and \(z=c=0\). For the remaining tests use \(e=r,\ Q=q,\ V=hv\) in \eqref{eq:divided}. At the outer roots, \(Q=\epsilon,\ V=0\) and \(P=4by\epsilon\). At the inner roots \(Q=V=\epsilon h\ne0\) and \(P/(RV)=4yu\), which exceeds one since \(y>1/2\) and \(u>1/2\). The three divided tests hold in each case. Continuity preserves all these strict conditions nearby, proving the assertion by Lemmas~\ref{lem:angle} and \ref{lem:drift}.
+\end{proof}

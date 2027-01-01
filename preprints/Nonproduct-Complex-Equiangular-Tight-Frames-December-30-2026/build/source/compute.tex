@@ -1,0 +1,20 @@
+\section{Certified coordinates for the finite witness}\label{sec:coordinates}
+All denominators and error bounds in this appendix concern the single example of Theorem~\ref{thm:finite}. We retain the coordinate order of \eqref{eq:phases}.
+
+\subsection{Computing the four phases}
+To obtain rigorous coordinates, take a trial vector \(q/Q\) in the cube with \(q\in\Z^8\), \(Q>0\). Define \(N=pQ+Lq\) and \(P=(DQ)^4\mathcal F(N/(DQ))\in\Z^8\). The error of coordinate \(j\) of \(N/(DQ)\) is bounded by
+\begin{equation}\label{eq:compute}
+ \frac{\norm{L_{j,*}}_1}{D}\,\frac{2\su P}{\Lambda Q^4} .
+\end{equation}
+This follows from \eqref{eq:posterior}. Starting at \(q=0\), replace \(q\) by the nearest integer vector to \(q-P/(\Lambda Q^3)\), resolving ties toward the smaller integer, and clip each component to \([-Q,Q]\). Only the final residual and membership of the cube are used for acceptance. Alternatively, exact rational iteration of \(\Phi\) converges by the contraction. The following values are rounded to twelve decimal places.
+\[
+\begin{array}{cc@{\qquad}cc}
+ x&0.508030657961& y&0.861338987026\\
+ z&0.094243880873& t&0.995549140383\\
+ a&0.272821675888& b&0.962064620057\\
+ c&0.110187113470& w&0.993910861207
+\end{array}
+\]
+For the displayed coordinates and the more precise generator calculation below, take \(Q=10^{64}\) and perform five iterations of the specified integer rule. Applying \eqref{eq:compute} to the final residual and including decimal rounding certifies the displayed coordinates. For an entry of the matrix, reduce the index difference modulo \(7,71\), evaluate the two characters, and use \eqref{eq:A} and \eqref{eq:companion}. Equation~\eqref{eq:direct} then gives the generating vectors without any Fourier sums.
+
+\input{values}

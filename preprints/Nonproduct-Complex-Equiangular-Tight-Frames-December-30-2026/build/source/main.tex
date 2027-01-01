@@ -1,0 +1,80 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{lmodern,amssymb,array,booktabs,xurl,xcolor}
+\usepackage[expansion=false]{microtype}
+\definecolor{ink}{RGB}{21,63,92}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Nonproduct Complex Equiangular Tight Frames},
+pdfsubject={Frame theory},pdfauthor={Saeid Bahmanpour}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\sg}{\mathcal B}
+\newcommand{\dd}{\delta}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cn}[1]{\overline{#1}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\su}[1]{\lVert #1\rVert_\infty}
+\newcommand{\rr}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\secs}[1]{Section~\ref{#1}}
+\newcommand{\subh}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\pad}{\mkern2mu}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\calO}{\mathcal O}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\ssig}{\operatorname{sgn}}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\Sc}{\mathcal S}
+\title[Nonproduct complex frames]{Nonproduct Complex Equiangular Tight Frames}
+\author{Saeid Bahmanpour}
+\address{Independent Researcher}
+\date{30 December 2026}
+\begin{document}
+\begin{abstract}
+Whenever they exist, equiangular tight frames attain the Welch lower bound on the largest pairwise correlation. Their tightness gives exact reconstruction from frame coefficients. Finding structured examples at redundancy two matters for both extremal geometry and the design of benchmark signal dictionaries. We construct complex equiangular tight frames of redundancy two in dimensions that are products of two prime-power orders congruent to three modulo four. The construction applies whenever the larger order exceeds an absolute threshold independent of the smaller order. The frames consist of the translates of two generating vectors; when the orders are distinct primes, the translates are cyclic shifts. Even after rephasing and permuting the vectors, no partition into equally sized blocks with at least two blocks and at least two sites per block makes every off-diagonal block a scalar multiple of one matrix. We obtain the construction by reducing the conference-matrix identity to four scalar equations for four unit phases. We prove uniform existence by studying limits of the rescaled equations and treating the exceptional directions separately. For fixed separated phases and orders greater than three, the frame determines both input tournaments up to isomorphism. For each fixed smaller order at least eleven, and all sufficiently large larger orders, the model has exactly eight normalized solutions. Including their Naimark complements gives sixteen distinct switching classes for each ordered pair of input tournament isomorphism classes. We also give a separate exact integer certificate for an individual finite parameter pair. We discuss consequences for reconstruction and sparse dictionaries, including a limitation of the construction for amplitude-only measurements. The classification concerns only the stated model and does not establish new performance guarantees for particular applications.
+\end{abstract}
+\maketitle
+\input{intro}
+\input{basics}
+\input{geometry}
+\input{proof-roadmap}
+\input{construction}
+\input{switching}
+\input{angles}
+\input{boundaries}
+\input{uniform}
+\input{rigidity}
+\input{branches}
+\input{applications}
+\input{signal-applications}
+\input{outlook}
+\section*{Use of generative AI tools}
+ChatGPT and Codex (OpenAI) were used extensively in developing the mathematical ideas and written proofs, preparing the manuscript, searching the literature, and conducting automated review. Formal proof checks were performed using Lean 4. The mathematical arguments and finite arithmetic data are presented in the text and appendices. Automated review is not independent human peer review.
+\appendix
+\input{certificate}
+\input{compute}
+\input{verification-scope}
+\input{references}
+\end{document}

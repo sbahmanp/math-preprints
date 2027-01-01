@@ -1,0 +1,45 @@
+\section{Recovering the two tournaments from the lines}\label{sec:rigidity}
+
+Assume \(m,n>3\), and continue to use separated phases. For pairwise distinct sites write
+\[
+ \tau(s,t,v)=B_{sv}\cn{B_{tv}}\cn{B_{st}} .
+\]
+The diagonal phase factors contributed by the three sites cancel in this product, so it is unchanged by diagonal switching. Conjugating the whole matrix conjugates the products. We will allow a bijection between two site sets to preserve all triple products or to conjugate all of them.
+
+\begin{lemma}[Intrinsic pairing]\label{lem:intrinsic}
+For fixed distinct \(s,t\), every value of \(\tau(s,t,v)\) as \(v\ne s,t\) varies occurs at least twice if and only if \(t=s'\).
+\end{lemma}
+\begin{proof}
+For a nontwin pair, the ratio at \(s'\) differs from all other ratios by the argument in Lemma~\ref{lem:paired}: ratios away from the two locations are distinguished by \eqref{eq:safe}, and the remaining twin column has the opposite sign. The factor \(\cn{B_{st}}\) does not affect equality. For twins at location \(x\), take any other location \(y\). Each nonzero value of the first input occurs \((m-1)/2\) times
+by negation, and each nonzero value of the second occurs \((n-1)/2\)
+times. Both counts are at least two since \(m,n>3\). At least one component of \(x-y\) is nonzero. Vary it to another difference with the same input value and keep the same sheet for the third site. All entries in the triple product are unchanged, proving repetition.
+\end{proof}
+
+Consequently a bijection as above maps twins to twins and induces a bijection on locations. Direct substitution into \eqref{eq:companion} gives, for \(s,t\) at distinct locations \(x,y\),
+\begin{equation}\label{eq:recover}
+ \rr\tau(s,s',t)=\im(A(x-y)^2),\qquad
+ \im\tau(s,s',t)=-\epsilon_s\epsilon_t\,\rr(A(x-y)^2).
+\end{equation}
+In particular, the real-valued function on ordered pairs of locations in the first equality is intrinsic. This holds even when comparing different phase choices.
+
+\begin{lemma}[Recovering directions]\label{lem:recover}
+Suppose the two signatures use the same separated phases. A bijection that preserves or conjugates all triple products is the product of two tournament isomorphisms on locations and the identity on sheets. Only preservation is possible.
+\end{lemma}
+\begin{proof}
+For unit complex numbers \(d_1,d_2\), equality of imaginary parts implies \(d_1=d_2\) or \(d_1=-\cn{d_2}\). Apply this to the two squared labels in the first equality of \eqref{eq:recover}. If the source edge is axial with label \(v_i\), the second
+possibility would give \(v_i^2=-\overline{v_j^2}=-v_{j'}^2\),
+where \(v_{j'}=\overline{v_j}\) is another label in the list.
+This contradicts \eqref{eq:squares}. The first one forces the same index, hence the same axis and orientation.
+
+The second coordinate of the induced bijection is therefore constant when only the first input varies, and the first is constant when only the second varies. It follows that the induced bijection is \((u,v)\mapsto(g(u),k(v))\) for bijections \(g,k\). Preservation of the axial labels makes them tournament isomorphisms, so every entry of \(A\) is preserved by the location bijection. This also rules out exchanging axes when the orders coincide.
+
+On an axial edge \(\rr(A(x-y)^2)\ne0\), since otherwise the squares of conjugate labels would be negatives. Apply the second equality in \eqref{eq:recover} to positive sites at the ends of each axial edge. Conjugation of all triple products would reverse the sign of their imaginary parts and would therefore place the two images on opposite sheets. Three distinct locations on one axis cannot be assigned to two sheets so that every pair lies on opposite sheets. Preservation puts the images on the same sheet, hence on a common sheet throughout by connectivity. If that sheet were negative, each of the three signature entries in the product for a triple of positive sites at distinct locations would acquire a minus sign. The product would be multiplied by $(-1)^3=-1$, contradicting preservation of its nonzero value. Thus all sheets are preserved.
+\end{proof}
+
+Conversely any two tournament isomorphisms acting by their product and preserving sheets carry the signature entry by entry. This proves the recovery assertion of Theorem~\ref{thm:eight}. For a fixed signature the diagonal switching remaining after such a permutation must be scalar, since every off-diagonal entry is nonzero. Hence the group of projective unitary permutations of the lines is exactly the product in the theorem. This group has odd order. A nonidentity involution of a finite set has a transposition cycle. An automorphism of a tournament cannot have such a cycle, because interchanging its two vertices reverses the directed edge between them. Cauchy's theorem then gives odd order. In particular, a regular unitary action on all \(2mn\) lines is impossible.
+
+We will use one more switching invariant. By \eqref{eq:recover},
+\begin{equation}\label{eq:width}
+ \omega=\max_{x\ne y}\abs{\im(A(x-y)^2)}
+\end{equation}
+is preserved by both types of bijection, including comparisons across phase choices. When the maximum comes from the first axis, \(1-\omega^2=(y^2-x^2)^2=\delta^2\), using the phase coordinates of \eqref{eq:phases}.
